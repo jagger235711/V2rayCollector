@@ -113,8 +113,8 @@ class TelegramCrawlerSpider(scrapy.Spider):
             # 'ss': r'(?m)(?<![\w-])(ss://[^\s<>#]+)',#直接放弃ss节点，可用概率较低
             'vmess': r'(?m)(?<![\w-])(vmess://[^\s<>#]+)',
             'trojan': r'(?m)(?<![\w-])(trojan://[^\s<>#]+)',
-            'vless': r'(?m)(?<![\w-])(vless://(?:(?!=reality)[^\s<>#])+(?=[\s<>#]))',
-            'hysteria2': r'(?m)(?<![\w-])(hysteria2://[^\s<>#]+)'
+            'vless': r'(?m)(?<![\w-])(vless://[^\s<>#]+)',
+            'hysteria2': r'(?m)(?<![\w-])((?:hysteria2|hy2)://[^\s<>#]+)'
         }
    
 
