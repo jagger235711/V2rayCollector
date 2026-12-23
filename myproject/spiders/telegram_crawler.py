@@ -1,4 +1,3 @@
-import logging
 import scrapy
 import re
 import base64
@@ -9,25 +8,22 @@ import pandas as pd
 from urllib.parse import urlparse
 from ..items import ProxyItem
 
-# 设置根日志记录器的等级
-logging.basicConfig(level=logging.ERROR)
 
 class TelegramCrawlerSpider(scrapy.Spider):
     name = "telegram_crawler"
     allowed_domains = ["t.me"]
     channelsPath=os.path.dirname(os.path.abspath(__file__)).split("myproject")[0]+'resource/channels.csv'
-    logging.info("channelsPath:"+channelsPath)
     
     # start_urls = []  # 通过构造函数传入实际URL
     # 读取csv文件 将第一列转为list
     async def start(self):
-        logging.info("os.getcwd"+os.getcwd())
+        self.logger.info("channelsPath: %s", self.channelsPath)
+        self.logger.info("cwd: %s", os.getcwd())
         start_urls=pd.read_csv(self.channelsPath, usecols=[0], header=None)[0].tolist()
         for url in start_urls:
             yield scrapy.Request(self.change_url_to_telegram_web_url(url))
     
     custom_settings = {
-        'LOG_LEVEL': 'ERROR',
         'RETRY_TIMES': 3,
         'DOWNLOAD_TIMEOUT': 30,
     }

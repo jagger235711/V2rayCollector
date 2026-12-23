@@ -3,15 +3,14 @@ import os
 import shutil
 from datetime import datetime
 
+logger = logging.getLogger(__name__)
+
 class ProxyPipeline:
     def open_spider(self, spider):
-        # 判断是否在 GitHub Actions 环境中
-        IS_GITHUB_ACTIONS = os.environ.get('GITHUB_ACTIONS') == 'true'
-        self.results_dir = os.path.dirname(os.path.abspath(__file__)).split("myproject")[0]+'results'    
-        
-        
+        self.results_dir = os.path.dirname(os.path.abspath(__file__)).split("myproject")[0]+'results'
+
         # 每次都新建results目录
-        logging.info("results_dir:"+ self.results_dir)
+        logger.info("results_dir: %s", self.results_dir)
         shutil.rmtree(self.results_dir,ignore_errors=True)
         os.makedirs(self.results_dir)
         
