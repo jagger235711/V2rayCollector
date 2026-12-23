@@ -166,7 +166,7 @@ jobs:
           job_count=0
           batch_index=1
 
-          for ((i = 1; i < total; i += MAX_PER_BATCH)); do
+          for ((i = 0; i < total; i += MAX_PER_BATCH)); do
             batch=("${links[@]:i:MAX_PER_BATCH}")
             process_batch "$batch_index" "${batch[@]}" &
             job_count=$((job_count + 1))
