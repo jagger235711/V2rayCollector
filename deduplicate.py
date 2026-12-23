@@ -1,10 +1,27 @@
+import argparse
 import csv
-import requests
 import logging
+import requests
+import shutil
+import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from functools import partial
 from requests.exceptions import RequestException
+
+from myproject.log import setup
+
+logger = logging.getLogger(__name__)
+
+
+def _parse_args(argv=None):
+    parser = argparse.ArgumentParser(description="对订阅 URL 列表去重并做可用性检查")
+    parser.add_argument("input_file")
+    parser.add_argument("output_file")
+    parser.add_argument("--log-level", dest="log_level", default=None,
+                        help="CRITICAL/ERROR/WARNING/INFO/DEBUG，默认取 V2C_LOG_LEVEL")
+    return parser.parse_args(argv)
+
 
 def deduplicate_file(input_path, output_path):
     seen = {}
@@ -12,12 +29,6 @@ def deduplicate_file(input_path, output_path):
     successful_count = 0
     total_urls = 0
     header = None
-
-    logging.basicConfig(
-        format='%(asctime)s [%(levelname)s] %(message)s',
-        level=logging.ERROR,
-        datefmt='%Y-%m-%d %H:%M:%S'
-    )
 
     def check_url(row):
         nonlocal successful_count
@@ -29,15 +40,15 @@ def deduplicate_file(input_path, output_path):
             
             if response.status_code == 200:
                 if elapsed > 1:  # 超过1秒视为慢速
-                    logging.warning(f"⚠️ {url} is slow (took {elapsed:.2f}s)")
+                    logger.warning("⚠️ %s is slow (took %.2fs)", url, elapsed)
                     return (False, row)
-                logging.info(f"✅ {url} is reachable (took {elapsed:.2f}s)")
+                logger.info("✅ %s is reachable (took %.2fs)", url, elapsed)
                 return (True, row)
             else:
-                logging.warning(f"❌ {url} returned {response.status_code}")
+                logger.warning("❌ %s returned %s", url, response.status_code)
                 return (False, row)
         except RequestException as e:
-            logging.error(f"URLException {url}: {str(e)}")
+            logger.error("URLException %s: %s", url, str(e))
             return (False, row)
 
     with open(input_path, 'r', encoding='utf-8') as f:
@@ -54,7 +65,7 @@ def deduplicate_file(input_path, output_path):
             rows=rows
             
         total_urls = len(rows)
-        logging.info(f"Total URLs to process: {total_urls}")
+        logger.info("Total URLs to process: %s", total_urls)
 
         with ThreadPoolExecutor(max_workers=10) as executor:
             future_to_row = {executor.submit(check_url, row): row for row in rows}
@@ -68,9 +79,9 @@ def deduplicate_file(input_path, output_path):
                             seen[url] = data
                             successful_count +=1
                 except Exception as exc:
-                    logging.error(f"Unexpected error processing {row}: {exc}")
+                    logger.error("Unexpected error processing %s: %s", row, exc)
 
-    logging.info(f"✅ Completed {input_path}: {successful_count}/{total_urls} URLs valid")
+    logger.info("✅ Completed %s: %s/%s URLs valid", input_path, successful_count, total_urls)
     with open(output_path, 'w', newline='', encoding='utf-8') as f:
         # 如果有表头先写入表头
         if header:
@@ -81,16 +92,11 @@ def deduplicate_file(input_path, output_path):
 
 if __name__ == '__main__':
     print(f"Starting deduplication main function process...")
-    import sys
-    import os
-    import shutil
+    args = _parse_args()
+    setup(args.log_level)
     
-    if len(sys.argv) != 3:
-        print("Usage: python deduplicate.py <input_file> <output_file>")
-        sys.exit(1)
-        
-    input_path = sys.argv[1]
-    output_path = sys.argv[2]
+    input_path = args.input_file
+    output_path = args.output_file
     
     # 创建备份
     backup_path = f"{input_path}.bak"
