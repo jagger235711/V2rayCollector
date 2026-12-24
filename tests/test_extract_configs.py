@@ -7,8 +7,9 @@ r"""vless / hy2 抽取规则的回归测试（P0-2）。
 """
 
 import pytest
+from scrapy.http import HtmlResponse, Request
 
-from myproject.spiders.telegram_crawler import TelegramCrawlerSpider
+from myproject.spiders.telegram_crawler import TelegramCrawlerSpider, _find_protocol_starts
 
 VLESS_REALITY = (
     "vless://11111111-2222-3333-4444-555555555555@example.com:443"

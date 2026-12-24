@@ -5,8 +5,60 @@ import json
 import time
 import os
 import pandas as pd
-from urllib.parse import urlparse
 from ..items import ProxyItem
+
+
+_SCHEME_START_PATTERN = re.compile(
+    r'(?<![\w-])(?P<scheme>hysteria2|hysteria|vmess|vless|trojan|juicity|tuic|hy2|ss)://',
+    re.IGNORECASE,
+)
+
+
+def _find_protocol_starts(text: str) -> list[re.Match[str]]:
+    return list(_SCHEME_START_PATTERN.finditer(text))
+
+
+# URI 末尾字符也可能属于用户名、查询值或外围标点；为模糊尾部保留候选变体。
+_URI_END_PUNCTUATION = ".,;:!?)]}'，。；：！？、【】「」"
+_HARD_URI_BOUNDARY_PATTERN = re.compile(r'[\s<>"#]')
+
+_CJK_BOUNDARY_PUNCTUATION = frozenset('，。；：！？、【】「」')
+
+
+def _uri_end_variants(candidate: str, has_fragment: bool) -> list[str]:
+    """Return the full URI candidate and, for an ambiguous suffix, one trimmed form."""
+    if has_fragment:
+        return [candidate]
+
+    for index, char in enumerate(candidate):
+        if char in _CJK_BOUNDARY_PUNCTUATION:
+            candidate = candidate[:index + 1]
+            break
+
+    scheme_end = candidate.find('://') + 3
+    trimmed = candidate.rstrip(_URI_END_PUNCTUATION)
+    if trimmed != candidate and len(trimmed) > scheme_end:
+        return [candidate, trimmed]
+    return [candidate]
+
+
+_BASE64_CHARS = set('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=-_')
+
+
+def _clean_vmess(s: str) -> str:
+    """vmess 配置为 base64 载荷，截断到首个非 base64 字符"""
+    scheme_end = len('vmess://')
+    prefix = s[:scheme_end]
+    if prefix.lower() != 'vmess://':
+        return s
+    rest = s[scheme_end:]
+    end = 0
+    for ch in rest:
+        if ch in _BASE64_CHARS:
+            end += 1
+        else:
+            break
+    return prefix + rest[:end] if end else ''
 
 
 class TelegramCrawlerSpider(scrapy.Spider):
@@ -65,10 +117,11 @@ class TelegramCrawlerSpider(scrapy.Spider):
         self.logger.info(f"Found {len(messages)} messages on page")
         
         for message in messages:
-            text = message.get()
-            self.logger.debug(f"Processing message: {text[:100]}...")
-            # 提取代理配置
-            configs = self.extract_configs(text)
+            hrefs = message.css('a::attr(href)').getall()
+            text = message.xpath('string(.)').get(default='')
+            self.logger.debug(f"Processing message text: {text[:100]}...")
+            configs = [config for href in hrefs for config in self.extract_configs(href)]
+            configs.extend(self.extract_configs(text))
             self.logger.debug(f"Extracted {len(configs)} configs from message")
             
             for config in configs:
@@ -93,40 +146,30 @@ class TelegramCrawlerSpider(scrapy.Spider):
 
     def extract_configs(self, text):
         configs = []
-        # 使用go的正则表达式模式
-        # pattern_telegram_user = r'(?:@)(\w{4,})'
-        # pattern_url = r'(?i)\b((?:https?:(?:/{1,3}|[a-z0-9%])|[a-z0-9.\-]+[.](?:com|net|org|edu|gov|mil|aero|asia|biz|cat|coop|info|int|jobs|mobi|museum|name|post|pro|tel|travel|xxx|ac|ad|ae|af|ag|ai|al|am|an|ao|aq|ar|as|at|au|aw|ax|az|ba|bb|bd|be|bf|bg|bh|bi|bj|bm|bn|bo|br|bs|bt|bv|bw|by|bz|ca|cc|cd|cf|cg|ch|ci|ck|cl|cm|cn|co|cr|cs|cu|cv|cx|cy|cz|dd|de|dj|dk|dm|do|dz|ec|ee|eg|eh|er|es|et|eu|fi|fj|fk|fm|fo|fr|ga|gb|gd|ge|gf|gg|gh|gi|gl|gm|gn|gp|gq|gr|gs|gt|gu|gw|gy|hk|hm|hn|hr|ht|hu|id|ie|il|im|in|io|iq|ir|is|it|je|jm|jo|jp|ke|kg|kh|ki|km|kn|kp|kr|kw|ky|kz|la|lb|lc|li|lk|lr|ls|lt|lu|lv|ly|ma|mc|md|me|mg|mh|mk|ml|mm|mn|mo|mp|mq|mr|ms|mt|mu|mv|mw|mx|my|mz|na|nc|ne|nf|ng|ni|nl|no|np|nr|nu|nz|om|pa|pe|pf|pg|ph|pk|pl|pm|pn|pr|ps|pt|pw|py|qa|re|ro|rs|ru|rw|sa|sb|sc|sd|se|sg|sh|si|sj|Ja|sk|sl|sm|sn|so|sr|ss|st|su|sv|sx|sy|sz|tc|td|tf|tg|th|tj|tk|tl|tm|tn|to|tp|tr|tt|tv|tw|tz|ua|ug|uk|us|uy|uz|va|vc|ve|vg|vi|vn|vu|wf|ws|ye|yt|yu|za|zm|zw)/)(?:[^\s()<>{}\[\]]+|\([^\s()]*?\([^\s()]+\)[^\s()]*?\)|\([^\s]+?\))+(?:\([^\s()]*?\([^\s()]+\)[^\s()]*?\)|\([^\s]+?\)|[^\s`!()\[\]{};:\'".,<>?«»“”‘’])|(?:(?<!@)[a-z0-9]+(?:[.\-][a-z0-9]+)*[.](?:com|net|org|edu|gov|mil|aero|asia|biz|cat|coop|info|int|jobs|mobi|museum|name|post|pro|tel|travel|xxx|ac|ad|ae|af|ag|ai|al|am|an|ao|aq|ar|as|at|au|aw|ax|az|ba|bb|bd|be|bf|bg|bh|bi|bj|bm|bn|bo|br|bs|bt|bv|bw|by|bz|ca|cc|cd|cf|cg|ch|ci|ck|cl|cm|cn|co|cr|cs|cu|cv|cx|cy|cz|dd|de|dj|dk|dm|do|dz|ec|ee|eg|eh|er|es|et|eu|fi|fj|fk|fm|fo|fr|ga|gb|gd|ge|gf|gg|gh|gi|gl|gm|gn|gp|gq|gr|gs|gt|gu|gw|gy|hk|hm|hn|hr|ht|hu|id|ie|il|im|in|io|iq|ir|is|it|je|jm|jo|jp|ke|kg|kh|ki|km|kn|kp|kr|kw|ky|kz|la|lb|lc|li|lk|lr|ls|lt|lu|lv|ly|ma|mc|md|me|mg|mh|mk|ml|mm|mn|mo|mp|mq|mr|ms|mt|mu|mv|mw|mx|my|mz|na|nc|ne|nf|ng|ni|nl|no|np|nr|nu|nz|om|pa|pe|pf|pg|ph|pk|pl|pm|pn|pr|ps|pt|pw|py|qa|re|ro|rs|ru|rw|sa|sb|sc|sd|se|sg|sh|si|sj|Ja|sk|sl|sm|sn|so|sr|ss|st|su|sv|sx|sy|sz|tc|td|tf|tg|th|tj|tk|tl|tm|tn|to|tp|tr|tt|tv|tw|tz|ua|ug|uk|us|uy|uz|va|vc|ve|vg|vi|vn|vu|wf|ws|ye|yt|yu|za|zm|zw)\b/?(?!@)))'
-        # pattern_shadowsocks = r"(?<![\w-])(ss://[^\s<>#]+)"
-        # pattern_trojan = r"(?<![\w-])(trojan://[^\s<>#]+)"
-        # pattern_vmess = r"(?<![\w-])(vmess://[^\s<>#]+)"
-        # pattern_vless = r"(?<![\w-])(vless://(?:(?!=reality)[^\s<>#])+(?=[\s<>#]))"
-        # pattern_reality = r"(?<![\w-])(vless://[^\s<>#]+?security=reality[^\s<>#]*)"
-        # pattern_tuic = r"(?<![\w-])(tuic://[^\s<>#]+)"
-        # pattern_hysteria = r"(?<![\w-])(hysteria://[^\s<>#]+)"
-        # pattern_hysteria_ver2 = r"(?<![\w-])(hy2://[^\s<>#]+)"
-        # pattern_juicity = r"(?<![\w-])(juicity://[^\s<>#]+)"
-        regex_patterns = {
-            # 'ss': r'(?m)(?<![\w-])(ss://[^\s<>#]+)',#直接放弃ss节点，可用概率较低
-            'vmess': r'(?m)(?<![\w-])(vmess://[^\s<>#]+)',
-            'trojan': r'(?m)(?<![\w-])(trojan://[^\s<>#]+)',
-            'vless': r'(?m)(?<![\w-])(vless://[^\s<>#]+)',
-            'hysteria2': r'(?m)(?<![\w-])((?:hysteria2|hy2)://[^\s<>#]+)'
-        }
-   
+        starts = _find_protocol_starts(text)
 
-        # 实现类似go的ExtractConfig逻辑
-        for proto, pattern in regex_patterns.items():
-            matches = re.findall(pattern, text)
-            for match in matches:
-                if isinstance(match, tuple):  # 处理分组匹配
-                    match = match[0]
-                # 排除长度小于20的匹配
-                if len(match) < 20:
-                    continue
-                
-                config = match
-                configs.append({'type': proto, 'config': config})
-                
+        for index, start in enumerate(starts):
+            next_start = starts[index + 1].start() if index + 1 < len(starts) else len(text)
+            scope = text[start.start():next_start]
+            scheme_length = start.end() - start.start()
+            boundary = _HARD_URI_BOUNDARY_PATTERN.search(scope[scheme_length:])
+            has_fragment = boundary is not None and scope[scheme_length + boundary.start()] == '#'
+            candidate = scope[:scheme_length + boundary.start()] if boundary else scope
+
+            if len(candidate) <= scheme_length:
+                continue
+            proto = start.group('scheme').lower()
+            normalized_proto = 'hysteria2' if proto == 'hy2' else proto
+
+            if proto == 'vmess':
+                variants = [_clean_vmess(candidate)]
+            else:
+                variants = _uri_end_variants(candidate, has_fragment)
+
+            for config in variants:
+                if config:
+                    configs.append({'type': normalized_proto, 'config': config})
+
         return configs
    
     def change_url_to_telegram_web_url(self,input_str):
