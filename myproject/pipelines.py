@@ -4,7 +4,7 @@ import shutil
 from collections import Counter
 from typing import TextIO
 
-from myproject import PROJECT_ROOT
+from myproject import RESULTS_DIR
 from myproject.protocols import MIXED_EXCLUDED_PROTOCOLS, PROTOCOLS
 
 logger = logging.getLogger(__name__)
@@ -16,7 +16,7 @@ class ProxyPipeline:
     items_by_protocol: Counter[str]
 
     def __init__(self) -> None:
-        self.results_dir = str(PROJECT_ROOT / 'results')
+        self.results_dir = str(RESULTS_DIR)
         self.protocol_files = {}
         self.items_by_protocol = Counter[str]()
 

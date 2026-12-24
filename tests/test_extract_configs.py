@@ -300,7 +300,7 @@ def test_empty_channel_file_logs_and_skips(spider, tmp_path, caplog):
 
 
 def test_pipeline_writes_new_protocols_to_protocol_and_mixed_files(tmp_path, monkeypatch, caplog):
-    monkeypatch.setattr(pipeline_module, "PROJECT_ROOT", tmp_path)
+    monkeypatch.setattr(pipeline_module, "RESULTS_DIR", tmp_path / "results")
     pipeline = ProxyPipeline()
     items = [
         {"type": "hysteria", "config": "hysteria://test-node"},
@@ -333,7 +333,7 @@ def test_pipeline_writes_new_protocols_to_protocol_and_mixed_files(tmp_path, mon
 
 
 def test_extracted_socks_and_anytls_stay_out_of_mixed_txt(spider, tmp_path, monkeypatch):
-    monkeypatch.setattr(pipeline_module, "PROJECT_ROOT", tmp_path)
+    monkeypatch.setattr(pipeline_module, "RESULTS_DIR", tmp_path / "results")
     text = (
         "configv2rayngsocks://user@example.com:1080\n"
         "Luxembourganytls://11111111-2222-3333-4444-555555555555@example.com:443?alpn=h2\n"

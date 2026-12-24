@@ -7,7 +7,7 @@ from urllib.parse import quote
 
 import pandas as pd
 import scrapy
-from .. import PROJECT_ROOT
+from .. import PROJECT_ROOT, RESULTS_DIR
 from ..items import ProxyItem
 from ..protocols import ALIASES, PROTOCOLS
 
@@ -100,8 +100,11 @@ class TelegramCrawlerSpider(scrapy.Spider):
         self.config_ids = {protocol: 0 for protocol in PROTOCOLS}
         self._crawl_counts: Counter[str] = Counter()
         self._candidate_counts: Counter[str] = Counter()
-        raw_path = os.environ.get("TELEGRAM_RAW_TEXT_PATH", "results/telegram_raw_text.jsonl")
-        self._raw_text_path: str = raw_path if os.path.isabs(raw_path) else str(PROJECT_ROOT / raw_path)
+        raw_path = os.environ.get("TELEGRAM_RAW_TEXT_PATH")
+        if raw_path is None:
+            self._raw_text_path: str = str(RESULTS_DIR / "telegram_raw_text.jsonl")
+        else:
+            self._raw_text_path = raw_path if os.path.isabs(raw_path) else str(PROJECT_ROOT / raw_path)
         self._raw_text_written: bool = False
         self._parsed_messages: int = 0
 
