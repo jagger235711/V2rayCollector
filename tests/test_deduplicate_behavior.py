@@ -95,3 +95,24 @@ def test_csv_quoting_preserved_in_deduplicated_output(tmp_path, monkeypatch):
 
     with output.open(newline="", encoding="utf-8") as f:
         assert list(csv.reader(f)) == rows
+
+
+def test_deduplicate_output_uses_lf_only_line_endings(tmp_path, monkeypatch):
+    source = tmp_path / "input.csv"
+    output = tmp_path / "output.csv"
+    rows = [
+        ["https://a.example.com/?x=1,y=2", "note, with comma"],
+        ["https://b.example.com", "second"],
+        ["https://dead.example.com", "dropped"],
+        ["https://a.example.com/?x=1,y=2", "note, with comma"],
+    ]
+    with source.open("w", newline="", encoding="utf-8") as f:
+        csv.writer(f, lineterminator="\n").writerows(rows)
+    monkeypatch.setattr(deduplicate.requests, "get", _fake_get)
+
+    deduplicate.deduplicate_file(str(source), str(output))
+
+    raw = output.read_bytes()
+    assert b"\r" not in raw
+    with output.open(newline="", encoding="utf-8") as f:
+        assert list(csv.reader(f)) == rows[:2]

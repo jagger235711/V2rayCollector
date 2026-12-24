@@ -36,6 +36,7 @@ fi
 
 echo "读取资源列表..."
 mapfile -t links < "$RESOURCE_FILE"
+links=("${links[@]%$'\r'}")  # 兼容 CRLF 输入，避免 %0D 进入订阅 URL
 total=${#links[@]}
 echo "" > "$RESULT_FILE"
 TMP_BATCH_DIR=$(mktemp -d)

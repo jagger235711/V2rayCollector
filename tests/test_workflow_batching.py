@@ -48,7 +48,7 @@ rmdir "$slot"
 """
 
 
-def _run_batch_stage(tmp_path, links, fail_url_substr=None):
+def _run_batch_stage(tmp_path, links, fail_url_substr=None, line_ending="\n"):
     bin_dir = tmp_path / "bin"
     results_dir = tmp_path / "results"
     resource_dir = tmp_path / "resource"
@@ -60,7 +60,9 @@ def _run_batch_stage(tmp_path, links, fail_url_substr=None):
     (bin_dir / "curl").write_text(CURL_STUB, encoding="utf-8")
     (bin_dir / "docker").chmod(0o755)
     (bin_dir / "curl").chmod(0o755)
-    (resource_dir / "subList.csv").write_text("\n".join(links) + "\n", encoding="utf-8")
+    (resource_dir / "subList.csv").write_text(
+        line_ending.join(links) + line_ending, encoding="utf-8"
+    )
 
     curl_log = tmp_path / "curl.log"
     concurrency_dir = tmp_path / "concurrency"
@@ -144,3 +146,17 @@ def test_batch_stage_fails_when_all_batches_fail(tmp_path):
 
     assert result.returncode != 0
     assert "All 1 batches failed" in result.stdout
+
+
+def test_batch_stage_strips_cr_from_crlf_resource_file(tmp_path):
+    links = [f"l{i}" for i in range(7)]
+
+    result, result_file, curl_log, _, _, _ = _run_batch_stage(
+        tmp_path, links, line_ending="\r\n"
+    )
+
+    assert result.returncode == 0, result.stderr
+    request_urls = curl_log.read_text(encoding="utf-8").splitlines()
+    assert request_urls
+    assert all("%0D" not in url and "%0d" not in url for url in request_urls)
+    assert [link for batch in _batches_from_result(result_file) for link in batch] == links

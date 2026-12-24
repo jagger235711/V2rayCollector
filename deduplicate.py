@@ -77,7 +77,7 @@ def deduplicate_file(input_path, output_path):
     temp_path = f"{output_path}.tmp"
     try:
         with open(temp_path, 'w', newline='', encoding='utf-8') as f:
-            writer = csv.writer(f)
+            writer = csv.writer(f, lineterminator='\n')
             # 按原始顺序写入去重后的可用内容
             for row, ok in zip(rows, reachable):
                 if not ok:
