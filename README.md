@@ -89,7 +89,8 @@
 ├─ mixed.txt                 # 原始混合节点
 ├─ mixed_base64.txt          # subconverter 批次结果
 ├─ mixed_tested.json         # 测速结果(JSON)
-├─ mixed_tested.txt          # 测速后节点
+├─ mixed_tested.txt          # 测速后节点（通用格式）
+├─ mixed_tested_clash.yaml   # 测速后节点（Clash 订阅格式）
 ├─ telegram_raw_text.jsonl   # 爬取的频道原始文本
 ├─ vmess.txt/vless.txt/...   # 按协议分类
 备份文件 (*.bak) 位于 resource/

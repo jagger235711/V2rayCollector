@@ -136,16 +136,13 @@ jobs:
           ${{ env.TOOLS_DIR }}/speedTest_singtools/singtools test -i ${{ env.RESULTS_DIR }}/mixed.txt -c ${{ env.TOOLS_DIR }}/speedTest_singtools/config.json -o ${{ env.RESULTS_DIR }}/mixed_tested.json -e fatal -f ""
           if [ ! -f "${{ env.RESULTS_DIR }}/mixed_tested.json" ]; then exit 1; fi
 
-      - name: Convert to mixed with base64encode
+      - name: Convert tested nodes to mixed and Clash
         run: |
-          if [ ! -f "${{ env.RESULTS_DIR }}/mixed_tested.json" ]; then exit 1; fi
-          full_url="http://localhost:$SUBCONVERTER_PORT/sub?target=mixed&url=/subconverter/results/mixed_tested.json"
-          echo "正在请求: $full_url"
-          if ! curl -v -o ${{ env.RESULTS_DIR }}/mixed_tested.txt "$full_url"; then
-            echo "curl failed: $(docker exec "$SUBCONVERTER_CONTAINER" ls -l /subconverter/results)"
-            exit 1
-          fi
-          if [ ! -s "${{ env.RESULTS_DIR }}/mixed_tested.txt" ]; then exit 1; fi
+          set -e
+          export RESULTS_DIR="${{ env.RESULTS_DIR }}"
+          export SUBCONVERTER_PORT="${{ env.SUBCONVERTER_PORT }}"
+          export SUBCONVERTER_CONTAINER="${{ env.SUBCONVERTER_CONTAINER }}"
+          bash "${{ env.TOOLS_DIR }}/convert_tested.sh"
 
       - name: Commit Changes
         run: |
@@ -175,7 +172,7 @@ jobs:
             git stash pop
           fi
 
-          git add ${{ env.RESULTS_DIR }}/*.txt ${{ env.RESULTS_DIR }}/*.json ${{ env.RESULTS_DIR }}/*.jsonl
+          git add ${{ env.RESULTS_DIR }}/*.txt ${{ env.RESULTS_DIR }}/*.yaml ${{ env.RESULTS_DIR }}/*.json ${{ env.RESULTS_DIR }}/*.jsonl
           git add ${{ env.RESOURCE_DIR }}/*.csv
           if git diff --cached --quiet; then
             echo "No changes to commit"
