@@ -298,7 +298,6 @@ jobs:
 
           git config --local user.email "actions@github.com"
           git config --local user.name "GitHub Actions"
-          git pull --ff-only origin "$target_branch"
           git add ${{ env.RESULTS_DIR }}/*.txt ${{ env.RESULTS_DIR }}/*.json
           git add ${{ env.RESOURCE_DIR }}/*.csv
           if git diff --cached --quiet; then
@@ -306,6 +305,7 @@ jobs:
           else
             git commit -m "$(date '+%Y-%m-%d %H:%M:%S') Collected${PARTIAL_BATCH_SUMMARY:+ (partial: $PARTIAL_BATCH_SUMMARY batches failed)}"
           fi
+          git pull --rebase origin "$target_branch"
 
       - name: Push Changes
         uses: ad-m/github-push-action@master
