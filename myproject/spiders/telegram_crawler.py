@@ -105,11 +105,14 @@ class TelegramCrawlerSpider(scrapy.Spider):
         }
         self._crawl_counts: Counter[str] = Counter()
         self._candidate_counts: Counter[str] = Counter()
-        self._raw_text_path: str = os.environ.get("TELEGRAM_RAW_TEXT_PATH", "telegram_raw_text.jsonl")
+        self._raw_text_path: str = os.environ.get("TELEGRAM_RAW_TEXT_PATH", "results/telegram_raw_text.jsonl")
+        self._raw_text_written: bool = False
 
     def _save_raw_text(self, hrefs: list[str], text: str) -> None:
-        with open(self._raw_text_path, "a", encoding="utf-8") as raw_file:
+        mode = "a" if self._raw_text_written else "w"
+        with open(self._raw_text_path, mode, encoding="utf-8") as raw_file:
             print(json.dumps({"hrefs": hrefs, "text": text}, ensure_ascii=False), file=raw_file)
+        self._raw_text_written = True
 
     def closed(self, reason: str) -> None:
         crawler = getattr(self, "crawler", None)
