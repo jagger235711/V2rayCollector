@@ -25,7 +25,7 @@ env:
   # INPUT_CHANNELS: $GITHUB_WORKSPACE/resource/channels.csv
   
   # 输出目录配置
-  RESOULTS_DIR: $GITHUB_WORKSPACE/results
+  RESULTS_DIR: $GITHUB_WORKSPACE/results
   # OUTPUT_MIXED: $GITHUB_WORKSPACE/results/mixed.txt
   # OUTPUT_TESTED: $GITHUB_WORKSPACE/results/mixed_tested.json
   
@@ -56,8 +56,8 @@ jobs:
 
       - name: Cleanup results directory
         run: |
-          rm -rf ${{ env.RESOULTS_DIR }}/*
-          mkdir -p ${{ env.RESOULTS_DIR }}
+          rm -rf ${{ env.RESULTS_DIR }}/*
+          mkdir -p ${{ env.RESULTS_DIR }}
 
       - name: Set up Python
         uses: actions/setup-python@v4
@@ -123,7 +123,7 @@ jobs:
           CONTAINER_PORT=25500
           HOST_PORT=25500
           IMAGE_NAME="asdlokj1qpi23/subconverter:latest"
-          RESULT_DIR="${{ env.RESOULTS_DIR }}"
+          RESULT_DIR="${{ env.RESULTS_DIR }}"
           RESOURCE_FILE="${{ env.RESOURCE_DIR }}/subList.csv"
           RESULT_FILE="${RESULT_DIR}/mixed_base64.txt"
           MAX_PER_BATCH=5
@@ -255,32 +255,32 @@ jobs:
           # echo "----------------"
           # ls -R $GITHUB_WORKSPACE
           # echo "----------------"
-          base64 -d ${{ env.RESOULTS_DIR }}/mixed_base64.txt >> ${{ env.RESOULTS_DIR }}/mixed.txt
+          base64 -d ${{ env.RESULTS_DIR }}/mixed_base64.txt >> ${{ env.RESULTS_DIR }}/mixed.txt
 
       - name: Clean mixed.txt content
         run: |
-          if [ ! -f "${{ env.RESOULTS_DIR }}/mixed.txt" ]; then exit 1; fi
-          cat "${{ env.RESOULTS_DIR }}/mixed.txt" | sed 's/^[ \t]*//;s/[ \t]*$//' | sed '/^$/d' > "${{ env.RESOULTS_DIR }}/mixed.txt.tmp"
-          mv "${{ env.RESOULTS_DIR }}/mixed.txt.tmp" "${{ env.RESOULTS_DIR }}/mixed.txt"
-          echo "清理后统计：$(wc -l ${{ env.RESOULTS_DIR }}/mixed.txt) 行 $(wc -c ${{ env.RESOULTS_DIR }}/mixed.txt) 字节"
+          if [ ! -f "${{ env.RESULTS_DIR }}/mixed.txt" ]; then exit 1; fi
+          cat "${{ env.RESULTS_DIR }}/mixed.txt" | sed 's/^[ \t]*//;s/[ \t]*$//' | sed '/^$/d' > "${{ env.RESULTS_DIR }}/mixed.txt.tmp"
+          mv "${{ env.RESULTS_DIR }}/mixed.txt.tmp" "${{ env.RESULTS_DIR }}/mixed.txt"
+          echo "清理后统计：$(wc -l ${{ env.RESULTS_DIR }}/mixed.txt) 行 $(wc -c ${{ env.RESULTS_DIR }}/mixed.txt) 字节"
 
       - name: Speedtest
         run: |
-          if [ ! -f "${{ env.RESOULTS_DIR }}/mixed.txt" ]; then exit 1; fi
+          if [ ! -f "${{ env.RESULTS_DIR }}/mixed.txt" ]; then exit 1; fi
           chmod +x ${{ env.TOOLS_DIR }}/speedTest_singtools/singtools
-          ${{ env.TOOLS_DIR }}/speedTest_singtools/singtools test -i ${{ env.RESOULTS_DIR }}/mixed.txt -c ${{ env.TOOLS_DIR }}/speedTest_singtools/config.json -o ${{ env.RESOULTS_DIR }}/mixed_tested.json -e fatal -f ""
-          if [ ! -f "${{ env.RESOULTS_DIR }}/mixed_tested.json" ]; then exit 1; fi
+          ${{ env.TOOLS_DIR }}/speedTest_singtools/singtools test -i ${{ env.RESULTS_DIR }}/mixed.txt -c ${{ env.TOOLS_DIR }}/speedTest_singtools/config.json -o ${{ env.RESULTS_DIR }}/mixed_tested.json -e fatal -f ""
+          if [ ! -f "${{ env.RESULTS_DIR }}/mixed_tested.json" ]; then exit 1; fi
 
       - name: Convert to mixed with base64encode
         run: |
-          if [ ! -f "${{ env.RESOULTS_DIR }}/mixed_tested.json" ]; then exit 1; fi
+          if [ ! -f "${{ env.RESULTS_DIR }}/mixed_tested.json" ]; then exit 1; fi
           full_url="http://localhost:25500/sub?target=mixed&url=/subconverter/results/mixed_tested.json"
           echo "正在请求: $full_url"
-          if ! curl -v -o ${{ env.RESOULTS_DIR }}/mixed_tested.txt "$full_url"; then
+          if ! curl -v -o ${{ env.RESULTS_DIR }}/mixed_tested.txt "$full_url"; then
             echo "curl failed: $(docker exec subconverter_container ls -l /subconverter/results)"
             exit 1
           fi
-          if [ ! -s "${{ env.RESOULTS_DIR }}/mixed_tested.txt" ]; then exit 1; fi
+          if [ ! -s "${{ env.RESULTS_DIR }}/mixed_tested.txt" ]; then exit 1; fi
 
       - name: Commit Changes
         run: |
@@ -298,8 +298,8 @@ jobs:
           git config --local user.email "actions@github.com"
           git config --local user.name "GitHub Actions"
           git pull --ff-only origin "$target_branch"
-          git add ${{ env.RESOULTS_DIR }}/*
-          git add ${{ env.RESOURCE_DIR }}/*
+          git add ${{ env.RESULTS_DIR }}/*
+          git add ${{ env.RESOURCE_DIR }}/*.csv
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
