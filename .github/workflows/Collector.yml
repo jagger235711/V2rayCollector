@@ -165,7 +165,9 @@ jobs:
             local batch=("$@")
             local batch_url
             batch_url=$(IFS='|'; echo "${batch[*]}")
-            local request_url="http://localhost:${HOST_PORT}/sub?target=mixed&url=$batch_url"
+            local encoded_urls
+            encoded_urls=$(python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe="|"))' "$batch_url")
+            local request_url="http://localhost:${HOST_PORT}/sub?target=mixed&url=$encoded_urls"
             local temp_file="${TMP_BATCH_DIR}/batch_${index}.txt"
             
             echo "🔧 批次 $index 请求: $request_url"
