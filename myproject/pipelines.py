@@ -62,7 +62,12 @@ class ProxyPipeline:
 
     def process_item(self, item, spider):
         config = item['config'] + '\n'
-        self.protocol_files[item['type']].write(config)
+        protocol = item['type']
+        target = self.protocol_files.get(protocol)
+        if target is None:
+            logger.warning("No protocol file for %s; writing to mixed only", protocol)
+        else:
+            target.write(config)
         self.protocol_files['mixed'].write(config)
-        self.items_by_protocol[item['type']] += 1
+        self.items_by_protocol[protocol] += 1
         return item
