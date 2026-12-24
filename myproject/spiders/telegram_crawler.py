@@ -1,3 +1,5 @@
+import json
+import os
 import re
 import time
 from collections import Counter
@@ -96,22 +98,20 @@ class TelegramCrawlerSpider(scrapy.Spider):
         self.config_ids = {protocol: 0 for protocol in PROTOCOLS}
         self._crawl_counts: Counter[str] = Counter()
         self._candidate_counts: Counter[str] = Counter()
-        # 不再保存频道原始文本，保留原逻辑备查
-        # raw_path = os.environ.get("TELEGRAM_RAW_TEXT_PATH")
-        # if raw_path is None:
-        #     self._raw_text_path: str = str(RESULTS_DIR / "telegram_raw_text.jsonl")
-        # else:
-        #     self._raw_text_path = raw_path if os.path.isabs(raw_path) else str(PROJECT_ROOT / raw_path)
-        # self._raw_text_written: bool = False
+        raw_path = os.environ.get("TELEGRAM_RAW_TEXT_PATH")
+        if raw_path is None:
+            self._raw_text_path: str = str(RESULTS_DIR / "telegram_raw_text.jsonl")
+        else:
+            self._raw_text_path = raw_path if os.path.isabs(raw_path) else str(PROJECT_ROOT / raw_path)
+        self._raw_text_written: bool = False
         self._parsed_messages: int = 0
 
-    # 不再保存频道原始文本，原方法注释保留以备需要时恢复
-    # def _save_raw_text(self, hrefs: list[str], text: str) -> None:
-    #     os.makedirs(os.path.dirname(self._raw_text_path), exist_ok=True)
-    #     mode = "a" if self._raw_text_written else "w"
-    #     with open(self._raw_text_path, mode, encoding="utf-8") as raw_file:
-    #         print(json.dumps({"hrefs": hrefs, "text": text}, ensure_ascii=False), file=raw_file)
-    #     self._raw_text_written = True
+    def _save_raw_text(self, hrefs: list[str], text: str) -> None:
+        os.makedirs(os.path.dirname(self._raw_text_path), exist_ok=True)
+        mode = "a" if self._raw_text_written else "w"
+        with open(self._raw_text_path, mode, encoding="utf-8") as raw_file:
+            print(json.dumps({"hrefs": hrefs, "text": text}, ensure_ascii=False), file=raw_file)
+        self._raw_text_written = True
 
     def closed(self, reason: str) -> None:
         crawler = getattr(self, "crawler", None)

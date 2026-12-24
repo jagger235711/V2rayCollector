@@ -91,6 +91,7 @@
 ├─ mixed_tested.json         # 测速结果(JSON)
 ├─ mixed_tested.txt          # 测速后节点（通用格式）
 ├─ mixed_tested_clash.yaml   # 测速后节点（Clash 订阅格式）
+├─ telegram_raw_text.jsonl   # 爬取的频道原始文本
 ├─ vmess.txt/vless.txt/...   # 按协议分类
 备份文件 (*.bak) 位于 resource/
 ```
@@ -122,6 +123,7 @@ V2rayCollector/
 │   ├── mixed.txt                      # 混合节点列表
 │   ├── mixed_base64.txt               # subconverter 批次结果
 │   ├── mixed_tested.json              # 测速结果
+│   ├── telegram_raw_text.jsonl        # 频道原始文本
 │   └── vmess.txt / vless.txt / ...    # 按协议分类
 │
 ├── tool/                              # 第三方工具
@@ -291,6 +293,7 @@ https://raw.githubusercontent.com/user/repo/main/subscribe
 | `hysteria2.txt` / `hysteria.txt` / `tuic.txt` / `juicity.txt` | 对应协议节点 |
 | `socks.txt` / `anytls.txt` | 对应协议节点（不进入 `mixed.txt`） |
 | `mixed.txt` | 除 `socks`、`anytls`、`juicity` 外的所有节点 |
+| `telegram_raw_text.jsonl` | 爬取的频道原始文本 |
 
 ### 备份文件
 
