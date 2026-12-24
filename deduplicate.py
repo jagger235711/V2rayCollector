@@ -71,7 +71,7 @@ def deduplicate_file(input_path, output_path):
                 index = future_to_index[future]
                 try:
                     reachable[index] = future.result()
-                except Exception as exc:
+                except RequestException as exc:
                     logger.error("Unexpected error processing %s: %s", rows[index], exc)
 
     temp_path = f"{output_path}.tmp"

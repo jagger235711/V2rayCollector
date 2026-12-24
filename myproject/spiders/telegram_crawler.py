@@ -53,8 +53,6 @@ def _clean_vmess(s: str) -> str:
     """vmess 载荷可为 base64 或 user@host:port 形式，截断到首个非 URI 字符"""
     scheme_end = len('vmess://')
     prefix = s[:scheme_end]
-    if prefix.lower() != 'vmess://':
-        return s
     rest = s[scheme_end:]
     if not rest or rest[0] in '?#':
         return ''
@@ -73,7 +71,7 @@ class TelegramCrawlerSpider(scrapy.Spider):
 
     async def start(self):
         try:
-            start_urls = pd.read_csv(self.channelsPath, usecols=[0], header=None)[0].tolist()
+            start_urls = pd.read_csv(self.channels_path, usecols=[0], header=None)[0].tolist()
         except pd.errors.EmptyDataError:
             start_urls = []
 
@@ -95,7 +93,7 @@ class TelegramCrawlerSpider(scrapy.Spider):
     def __init__(self, config_names="", *args, **kwargs):
         super(TelegramCrawlerSpider, self).__init__(*args, **kwargs)
         self.config_names = config_names
-        self.channelsPath = str(PROJECT_ROOT / 'resource' / 'channels.csv')
+        self.channels_path = str(PROJECT_ROOT / 'resource' / 'channels.csv')
         self.seen_configs: set[str] = set()  # 用于去重
         self.config_ids = {protocol: 0 for protocol in PROTOCOLS}
         self._crawl_counts: Counter[str] = Counter()
@@ -109,9 +107,7 @@ class TelegramCrawlerSpider(scrapy.Spider):
         self._parsed_messages: int = 0
 
     def _save_raw_text(self, hrefs: list[str], text: str) -> None:
-        parent = os.path.dirname(self._raw_text_path)
-        if parent:
-            os.makedirs(parent, exist_ok=True)
+        os.makedirs(os.path.dirname(self._raw_text_path), exist_ok=True)
         mode = "a" if self._raw_text_written else "w"
         with open(self._raw_text_path, mode, encoding="utf-8") as raw_file:
             print(json.dumps({"hrefs": hrefs, "text": text}, ensure_ascii=False), file=raw_file)

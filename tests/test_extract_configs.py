@@ -287,7 +287,7 @@ def test_parse_logs_aggregate_counts_without_message_text(spider, caplog):
 def test_empty_channel_file_logs_and_skips(spider, tmp_path, caplog):
     channel_file = tmp_path / "channels.csv"
     channel_file.write_text("")
-    spider.channelsPath = str(channel_file)
+    spider.channels_path = str(channel_file)
 
     async def collect_requests():
         return [request async for request in spider.start()]

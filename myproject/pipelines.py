@@ -35,7 +35,7 @@ class ProxyPipeline:
                 self.protocol_files[name] = open(
                     os.path.join(self.results_dir, f'{name}.txt'), 'a'
                 )
-        except Exception:
+        except OSError:
             self._close_files()
             raise
 
