@@ -34,9 +34,10 @@ def deduplicate_file(input_path, output_path):
 
     def check_url(row):
         url = row[0].strip()
+        response = None
         try:
             start_time = time.time()
-            response = requests.get(url, timeout=REQUEST_TIMEOUT)
+            response = requests.get(url, timeout=REQUEST_TIMEOUT, stream=True)
             elapsed = time.time() - start_time
 
             if response.status_code == 200:
@@ -51,6 +52,9 @@ def deduplicate_file(input_path, output_path):
         except RequestException as e:
             logger.error("URLException %s: %s", url, str(e))
             return (False, row)
+        finally:
+            if response is not None:
+                response.close()
 
     with open(input_path, 'r', encoding='utf-8') as f:
         reader = csv.reader(f)
