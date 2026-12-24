@@ -1,6 +1,7 @@
 import argparse
 import csv
 import logging
+import os
 import requests
 import shutil
 import sys
@@ -12,6 +13,10 @@ from requests.exceptions import RequestException
 from myproject.log import setup
 
 logger = logging.getLogger(__name__)
+
+MAX_WORKERS = 10
+REQUEST_TIMEOUT = 5
+SLOW_THRESHOLD_SECONDS = 1
 
 
 def _parse_args(argv=None):
@@ -31,18 +36,17 @@ def deduplicate_file(input_path, output_path):
     header = None
 
     def check_url(row):
-        nonlocal successful_count
         url = row[0].strip()
         try:
             start_time = time.time()
-            response = requests.get(url, timeout=5)
+            response = requests.get(url, timeout=REQUEST_TIMEOUT)
             elapsed = time.time() - start_time
-            
+
             if response.status_code == 200:
-                if elapsed > 1:  # 超过1秒视为慢速
+                if elapsed > SLOW_THRESHOLD_SECONDS:  # 慢速只告警，仍属可用订阅
                     logger.warning("⚠️ %s is slow (took %.2fs)", url, elapsed)
-                    return (False, row)
-                logger.info("✅ %s is reachable (took %.2fs)", url, elapsed)
+                else:
+                    logger.info("✅ %s is reachable (took %.2fs)", url, elapsed)
                 return (True, row)
             else:
                 logger.warning("❌ %s returned %s", url, response.status_code)
@@ -67,28 +71,40 @@ def deduplicate_file(input_path, output_path):
         total_urls = len(rows)
         logger.info("Total URLs to process: %s", total_urls)
 
-        with ThreadPoolExecutor(max_workers=10) as executor:
-            future_to_row = {executor.submit(check_url, row): row for row in rows}
-            for future in as_completed(future_to_row):
-                row = future_to_row[future]
+        with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+            future_to_index = {
+                executor.submit(check_url, row): index
+                for index, row in enumerate(rows)
+            }
+            reachable = [False] * len(rows)
+            for future in as_completed(future_to_index):
+                index = future_to_index[future]
                 try:
-                    result, data = future.result()
-                    if result:
-                        url = data[0].strip()
-                        if url not in seen:
-                            seen[url] = data
-                            successful_count +=1
+                    reachable[index], _ = future.result()
                 except Exception as exc:
-                    logger.error("Unexpected error processing %s: %s", row, exc)
+                    logger.error("Unexpected error processing %s: %s", rows[index], exc)
+
+    temp_path = f"{output_path}.tmp"
+    try:
+        with open(temp_path, 'w', newline='', encoding='utf-8') as f:
+            # 如果有表头先写入表头
+            if header:
+                f.write(','.join(header) + '\n')
+            # 按原始顺序写入去重后的可用内容
+            for row, ok in zip(rows, reachable):
+                if not ok:
+                    continue
+                url = row[0].strip()
+                if url not in seen:
+                    seen[url] = row
+                    successful_count += 1
+                    f.write(','.join(row) + '\n')
+        os.replace(temp_path, output_path)
+    finally:
+        if os.path.exists(temp_path):
+            os.remove(temp_path)
 
     logger.info("✅ Completed %s: %s/%s URLs valid", input_path, successful_count, total_urls)
-    with open(output_path, 'w', newline='', encoding='utf-8') as f:
-        # 如果有表头先写入表头
-        if header:
-            f.write(','.join(header) + '\n')
-        # 写入去重后的内容
-        for row in seen.values():
-            f.write(','.join(row) + '\n')
 
 if __name__ == '__main__':
     print(f"Starting deduplication main function process...")
@@ -109,5 +125,8 @@ if __name__ == '__main__':
     except Exception as e:
         print(f"Error during deduplication: {str(e)}")
         print(f"Restoring from backup {backup_path}")
-        shutil.move(backup_path, input_path)
+        shutil.copy2(backup_path, input_path)
+        if os.path.abspath(output_path) != os.path.abspath(input_path):
+            shutil.copy2(backup_path, output_path)
+        os.remove(backup_path)
         sys.exit(1)
