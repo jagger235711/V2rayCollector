@@ -89,11 +89,11 @@ class TelegramCrawlerSpider(scrapy.Spider):
         'RETRY_TIMES': 3,
         'DOWNLOAD_TIMEOUT': 30,
     }
-    seen_configs = set()  # 用于去重
 
     def __init__(self, config_names="", *args, **kwargs):
         super(TelegramCrawlerSpider, self).__init__(*args, **kwargs)
         self.config_names = config_names
+        self.seen_configs: set[str] = set()  # 用于去重
         self.config_ids = {
             'ss': 0,
             'vmess': 0,
