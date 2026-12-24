@@ -63,10 +63,9 @@ jobs:
         uses: actions/setup-python@v4
         with:
           python-version: '3.10'
-          cache: 'pip'
-      
+
       - name: Cache pip packages
-        uses: actions/cache@v3
+        uses: actions/cache@v4
         with:
           path: ~/.cache/pip
           key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
@@ -91,13 +90,29 @@ jobs:
         run: |
           scrapy crawl telegram_crawler
 
-      - name: Cache Docker images
-        uses: actions/cache@v3
+      - name: Resolve subconverter image digest
+        id: subconverter-digest
+        run: |
+          digest="$(docker buildx imagetools inspect asdlokj1qpi23/subconverter:latest --format '{{.Manifest.Digest}}')"
+          echo "digest=${digest#sha256:}" >> "$GITHUB_OUTPUT"
+
+      - name: Cache subconverter image
+        id: docker-cache
+        uses: actions/cache@v4
         with:
-          path: ~/.docker/cache
-          key: ${{ runner.os }}-docker-${{ hashFiles('**/Dockerfile') }}
-          restore-keys: |
-            ${{ runner.os }}-docker-
+          path: ~/.docker/cache/subconverter.tar
+          key: ${{ runner.os }}-docker-subconverter-${{ steps.subconverter-digest.outputs.digest }}
+
+      - name: Restore subconverter image
+        if: steps.docker-cache.outputs.cache-hit == 'true'
+        run: docker load -i ~/.docker/cache/subconverter.tar
+
+      - name: Fetch subconverter image
+        if: steps.docker-cache.outputs.cache-hit != 'true'
+        run: |
+          docker pull asdlokj1qpi23/subconverter:latest
+          mkdir -p ~/.docker/cache
+          docker save -o ~/.docker/cache/subconverter.tar asdlokj1qpi23/subconverter:latest
 
       - name: Start subconverter and process URLs (并发版本)
         run: |
@@ -114,7 +129,7 @@ jobs:
           MAX_PER_BATCH=5
           MAX_CONCURRENT=5  # 并发处理的最大批次数
 
-          docker run -d --name $CONTAINER_NAME --restart=always \
+          docker run --pull=never -d --name $CONTAINER_NAME --restart=always \
             -v "$RESULT_DIR:/subconverter/results" \
             -p ${HOST_PORT}:${CONTAINER_PORT} \
             $IMAGE_NAME
