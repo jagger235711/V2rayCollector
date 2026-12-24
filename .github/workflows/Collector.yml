@@ -51,6 +51,8 @@ jobs:
 
       - name: Checkout repository
         uses: actions/checkout@v2
+        with:
+          ref: ${{ github.ref }}
 
       - name: Cleanup results directory
         run: |
@@ -234,15 +236,30 @@ jobs:
 
       - name: Commit Changes
         run: |
+          if [[ "$GITHUB_REF" != refs/heads/* ]]; then
+            echo "::error::Collector commits must run from a branch ref; received $GITHUB_REF"
+            exit 1
+          fi
+          target_branch="${GITHUB_REF#refs/heads/}"
+          checked_out_branch="$(git branch --show-current)"
+          if [[ "$checked_out_branch" != "$target_branch" ]]; then
+            echo "::error::Checked out branch $checked_out_branch does not match workflow ref $target_branch"
+            exit 1
+          fi
+
           git config --local user.email "actions@github.com"
           git config --local user.name "GitHub Actions"
-          git pull origin main
+          git pull --ff-only origin "$target_branch"
           git add ${{ env.RESOULTS_DIR }}/*
           git add ${{ env.RESOURCE_DIR }}/*
-          git commit -m "✔️ $(date '+%Y-%m-%d %H:%M:%S') Collected" || echo "No changes to commit"
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "$(date '+%Y-%m-%d %H:%M:%S') Collected"
+          fi
 
       - name: Push Changes
         uses: ad-m/github-push-action@master
         with:
-          branch: ${{ github.ref }}
+          branch: ${{ github.ref_name }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
