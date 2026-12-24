@@ -5,7 +5,7 @@ on:
       log_level:
         description: "日志等级"
         required: false
-        default: "INFO"
+        default: "WARNING"
         type: choice
         options:
           - DEBUG
@@ -17,7 +17,7 @@ on:
     - cron: "0 4,10,22 * * *"
 
 env:
-  V2C_LOG_LEVEL: ${{ inputs.log_level || 'INFO' }}
+  V2C_LOG_LEVEL: ${{ inputs.log_level || 'WARNING' }}
   # 输入文件配置
   RESOURCE_DIR: $GITHUB_WORKSPACE/resource
 

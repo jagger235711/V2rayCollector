@@ -2,7 +2,7 @@ import logging
 import os
 
 ENV_VAR = "V2C_LOG_LEVEL"
-DEFAULT_LEVEL = "INFO"
+DEFAULT_LEVEL = "WARNING"
 _VALID_LEVELS = ("CRITICAL", "ERROR", "WARNING", "INFO", "DEBUG", "NOTSET")
 _LOG_FORMAT = "%(asctime)s [%(levelname)s] %(message)s"
 _DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
