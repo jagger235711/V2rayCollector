@@ -3,6 +3,7 @@ import os
 import re
 import time
 from collections import Counter
+from urllib.parse import quote
 
 import pandas as pd
 import scrapy
@@ -189,10 +190,10 @@ class TelegramCrawlerSpider(scrapy.Spider):
     def add_config_name(self, config, config_type):
         """添加配置名称，类似go的AddConfigNames函数"""
         if not self.config_names:
-            return config    
-        # 其他协议直接追加名称
+            return config
         self.config_ids[config_type] += 1
-        return f"{config}{self.config_names} - {self.config_ids[config_type]}"
+        name = quote(f"{self.config_names} - {self.config_ids[config_type]}", safe='')
+        return f"{config.split('#', 1)[0]}#{name}"
 
     def extract_configs(self, text):
         configs = []

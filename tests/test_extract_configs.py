@@ -8,12 +8,14 @@ r"""vless / hy2 抽取规则的回归测试（P0-2）。
 
 import asyncio
 import logging
+import urllib.parse
 
 import pytest
 from scrapy.http import HtmlResponse, Request
 
 import myproject.pipelines as pipeline_module
 from myproject.pipelines import ProxyPipeline
+from myproject.protocols import PROTOCOLS
 from myproject.spiders.telegram_crawler import TelegramCrawlerSpider, _find_protocol_starts
 
 VLESS_REALITY = (
@@ -354,3 +356,62 @@ def test_extracted_socks_and_anytls_stay_out_of_mixed_txt(spider, tmp_path, monk
     assert (results / "mixed.txt").read_text(encoding="utf-8") == (
         "trojan://password123@example.com:443?sni=example.com\n"
     )
+
+
+VMESS_BASE64 = "vmess://eyJ2IjoiMiIsImFkZCI6ImV4YW1wbGUuY29tIn0"
+
+
+def _assert_named_uri(uri, expected_scheme, expected_name):
+    assert uri.count("#") == 1
+    parsed = urllib.parse.urlsplit(uri)
+    assert parsed.scheme == expected_scheme
+    assert parsed.netloc
+    assert urllib.parse.unquote(parsed.fragment) == expected_name
+    assert urllib.parse.quote(urllib.parse.unquote(parsed.fragment), safe="") == parsed.fragment
+
+
+def test_add_config_name_appends_encoded_fragment_to_vmess_base64():
+    named_spider = TelegramCrawlerSpider(config_names="My Node #1 & 100%")
+    named = named_spider.add_config_name(VMESS_BASE64, "vmess")
+
+    assert named.startswith(VMESS_BASE64 + "#")
+    _assert_named_uri(named, "vmess", "My Node #1 & 100% - 1")
+
+
+def test_add_config_name_replaces_existing_fragment_on_vless_with_query():
+    named_spider = TelegramCrawlerSpider(config_names="节点 名称/#")
+    named = named_spider.add_config_name(VLESS_REALITY, "vless")
+
+    assert named.count("#") == 1
+    assert "#node-1" not in named
+    _assert_named_uri(named, "vless", "节点 名称/# - 1")
+    assert urllib.parse.parse_qs(urllib.parse.urlsplit(named).query)["security"] == ["reality"]
+
+
+def test_add_config_name_increments_counter_per_protocol():
+    named_spider = TelegramCrawlerSpider(config_names="tag")
+    assert set(named_spider.config_ids) == set(PROTOCOLS)
+
+    first = named_spider.add_config_name(VLESS_PLAIN, "vless")
+    second = named_spider.add_config_name(VLESS_PLAIN, "vless")
+    other = named_spider.add_config_name(VMESS_BASE64, "vmess")
+
+    _assert_named_uri(first, "vless", "tag - 1")
+    _assert_named_uri(second, "vless", "tag - 2")
+    _assert_named_uri(other, "vmess", "tag - 1")
+
+
+def test_parse_with_config_names_emits_encoded_fragment():
+    html = (
+        '<div class="tgme_widget_message_text">'
+        f'<a href="{VLESS_REALITY.replace("&", "&amp;")}">node</a>'
+        '</div>'
+    )
+    request = Request("https://t.me/s/example/1")
+    response = HtmlResponse(request.url, body=html, encoding="utf-8", request=request)
+    named_spider = TelegramCrawlerSpider(config_names="公共 节点 #1")
+
+    items = list(named_spider.parse(response))
+
+    assert len(items) == 1
+    _assert_named_uri(items[0]["config"], "vless", "公共 节点 #1 - 1")
