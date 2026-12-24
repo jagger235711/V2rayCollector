@@ -8,6 +8,11 @@ from myproject import PROJECT_ROOT
 
 logger = logging.getLogger(__name__)
 
+# singtools' subscription parser rejects these schemes during content-type detection
+# (yaml unmarshal of the first line), so keep them in their per-protocol files only.
+MIXED_EXCLUDED_PROTOCOLS = frozenset({'socks', 'anytls', 'juicity'})
+
+
 class ProxyPipeline:
     results_dir: str
     protocol_files: dict[str, TextIO]
@@ -70,6 +75,7 @@ class ProxyPipeline:
             logger.warning("No protocol file for %s; writing to mixed only", protocol)
         else:
             target.write(config)
-        self.protocol_files['mixed'].write(config)
+        if protocol not in MIXED_EXCLUDED_PROTOCOLS:
+            self.protocol_files['mixed'].write(config)
         self.items_by_protocol[protocol] += 1
         return item
