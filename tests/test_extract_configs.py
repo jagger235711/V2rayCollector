@@ -6,9 +6,14 @@ r"""vless / hy2 抽取规则的回归测试（P0-2）。
 3. 协议表缺少 hy2:// 写法，该类节点全部丢失。
 """
 
+import asyncio
+import logging
+
 import pytest
 from scrapy.http import HtmlResponse, Request
 
+import myproject.pipelines as pipeline_module
+from myproject.pipelines import ProxyPipeline
 from myproject.spiders.telegram_crawler import TelegramCrawlerSpider, _find_protocol_starts
 
 VLESS_REALITY = (
@@ -205,3 +210,72 @@ def test_parse_uses_decoded_anchor_href_boundaries(spider):
     items = list(spider.parse(response))
 
     assert [item["config"] for item in items] == [uri]
+
+
+def test_parse_logs_aggregate_counts_without_message_text(spider, caplog):
+    uri = "hysteria2://host.example:443?auth=x&sni=node.example"
+    encoded_uri = uri.replace("&", "&amp;")
+    html = (
+        '<div class="tgme_widget_message_text">'
+        f'<a href="{encoded_uri}">node</a>'
+        '</div>'
+    )
+    request = Request("https://t.me/s/example/1")
+    response = HtmlResponse(request.url, body=html, encoding="utf-8", request=request)
+    spider.seen_configs = set()
+
+    with caplog.at_level(logging.DEBUG, logger="myproject.spiders.telegram_crawler"):
+        list(spider.parse(response))
+        spider.closed("finished")
+
+    assert "telegram_crawl_summary" in caplog.text
+    assert "messages=1" in caplog.text
+    assert "hrefs=1" in caplog.text
+    assert "candidates=1" in caplog.text
+    assert "unique=1" in caplog.text
+    assert uri not in caplog.text
+
+
+def test_empty_channel_file_logs_and_skips(spider, tmp_path, caplog):
+    channel_file = tmp_path / "channels.csv"
+    channel_file.write_text("")
+    spider.channelsPath = str(channel_file)
+
+    async def collect_requests():
+        return [request async for request in spider.start()]
+
+    with caplog.at_level(logging.WARNING, logger="myproject.spiders.telegram_crawler"):
+        requests = asyncio.run(collect_requests())
+
+    assert requests == []
+    assert "No Telegram channels configured" in caplog.text
+
+
+def test_pipeline_writes_new_protocols_to_protocol_and_mixed_files(tmp_path, monkeypatch, caplog):
+    monkeypatch.setattr(
+        pipeline_module,
+        "__file__",
+        str(tmp_path / "myproject" / "pipelines.py"),
+    )
+    pipeline = ProxyPipeline()
+    items = [
+        {"type": "hysteria", "config": "hysteria://test-node"},
+        {"type": "tuic", "config": "tuic://test-node"},
+        {"type": "juicity", "config": "juicity://test-node"},
+    ]
+
+    with caplog.at_level(logging.INFO, logger="myproject.pipelines"):
+        pipeline.open_spider(None)
+        for item in items:
+            assert pipeline.process_item(item, None) is item
+        pipeline.close_spider(None)
+
+    for item in items:
+        path = tmp_path / "results" / f"{item['type']}.txt"
+        assert path.read_text(encoding="utf-8") == item["config"] + "\n"
+
+    mixed = tmp_path / "results" / "mixed.txt"
+    assert mixed.read_text(encoding="utf-8").splitlines() == [item["config"] for item in items]
+    assert "pipeline_summary" in caplog.text
+    assert "items=3" in caplog.text
+    assert "output_bytes=" in caplog.text

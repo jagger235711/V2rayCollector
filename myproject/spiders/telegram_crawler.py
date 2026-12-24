@@ -1,10 +1,10 @@
-import scrapy
-import re
-import base64
-import json
-import time
 import os
+import re
+import time
+from collections import Counter
+
 import pandas as pd
+import scrapy
 from ..items import ProxyItem
 
 
@@ -67,11 +67,19 @@ class TelegramCrawlerSpider(scrapy.Spider):
     channelsPath=os.path.dirname(os.path.abspath(__file__)).split("myproject")[0]+'resource/channels.csv'
     
     # start_urls = []  # 通过构造函数传入实际URL
-    # 读取csv文件 将第一列转为list
     async def start(self):
-        self.logger.info("channelsPath: %s", self.channelsPath)
-        self.logger.info("cwd: %s", os.getcwd())
-        start_urls=pd.read_csv(self.channelsPath, usecols=[0], header=None)[0].tolist()
+        try:
+            start_urls = pd.read_csv(self.channelsPath, usecols=[0], header=None)[0].tolist()
+        except pd.errors.EmptyDataError:
+            start_urls = []
+
+        start_urls = [url.strip() for url in start_urls if isinstance(url, str) and url.strip()]
+        self._crawl_counts["channels"] = len(start_urls)
+        if not start_urls:
+            self.logger.warning("No Telegram channels configured; skipping Telegram crawl")
+            return
+
+        self.logger.info("Telegram channels configured: %d", len(start_urls))
         for url in start_urls:
             yield scrapy.Request(self.change_url_to_telegram_web_url(url))
     
@@ -89,8 +97,33 @@ class TelegramCrawlerSpider(scrapy.Spider):
             'vmess': 0,
             'trojan': 0,
             'vless': 0,
-            'hysteria2': 0
+            'hysteria2': 0,
+            'hysteria': 0,
+            'tuic': 0,
+            'juicity': 0,
         }
+        self._crawl_counts: Counter[str] = Counter()
+        self._candidate_counts: Counter[str] = Counter()
+
+    def closed(self, reason: str) -> None:
+        crawler = getattr(self, "crawler", None)
+        stats = getattr(crawler, "stats", None)
+        pages = stats.get_value("downloader/response_count", 0) if stats else 0
+        counts = self._crawl_counts
+        protocols = dict(sorted(self._candidate_counts.items()))
+        self.logger.info(
+            "telegram_crawl_summary reason=%s pages=%d channels=%d messages=%d hrefs=%d "
+            "candidates=%d unique=%d duplicates=%d by_protocol=%s",
+            reason,
+            pages,
+            counts["channels"],
+            counts["messages"],
+            counts["hrefs"],
+            counts["candidates"],
+            counts["unique"],
+            counts["duplicates"],
+            protocols,
+        )
 
     def parse(self, response):
         self.logger.debug(f"Processing URL: {response.url}")
@@ -112,29 +145,37 @@ class TelegramCrawlerSpider(scrapy.Spider):
         if response.url != response.request.url:
             self.logger.warning(f"Redirected from {response.request.url} to {response.url}")
             
-        # 解析页面内容
         messages = response.css('.tgme_widget_message_text')
-        self.logger.info(f"Found {len(messages)} messages on page")
-        
+        self._crawl_counts["messages"] += len(messages)
+
         for message in messages:
             hrefs = message.css('a::attr(href)').getall()
             text = message.xpath('string(.)').get(default='')
-            self.logger.debug(f"Processing message text: {text[:100]}...")
+            self._crawl_counts["hrefs"] += len(hrefs)
+            self.logger.debug(
+                "Processing message metadata: hrefs=%d text_chars=%d",
+                len(hrefs),
+                len(text),
+            )
             configs = [config for href in hrefs for config in self.extract_configs(href)]
             configs.extend(self.extract_configs(text))
-            self.logger.debug(f"Extracted {len(configs)} configs from message")
-            
+            self._crawl_counts["candidates"] += len(configs)
+
             for config in configs:
-                if config['config'] not in self.seen_configs:
-                    self.seen_configs.add(config['config'])
-                    # 添加配置名称
-                    final_config = self.add_config_name(config['config'], config['type'])
-                    yield ProxyItem(
-                        type=config['type'],
-                        config=final_config,
-                        source=response.url,
-                        timestamp=int(time.time())
-                    )
+                self._candidate_counts[config['type']] += 1
+                if config['config'] in self.seen_configs:
+                    self._crawl_counts["duplicates"] += 1
+                    continue
+
+                self.seen_configs.add(config['config'])
+                self._crawl_counts["unique"] += 1
+                final_config = self.add_config_name(config['config'], config['type'])
+                yield ProxyItem(
+                    type=config['type'],
+                    config=final_config,
+                    source=response.url,
+                    timestamp=int(time.time())
+                )
 
     def add_config_name(self, config, config_type):
         """添加配置名称，类似go的AddConfigNames函数"""
