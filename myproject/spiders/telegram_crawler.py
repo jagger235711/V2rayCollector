@@ -1,3 +1,4 @@
+import json
 import os
 import re
 import time
@@ -104,6 +105,11 @@ class TelegramCrawlerSpider(scrapy.Spider):
         }
         self._crawl_counts: Counter[str] = Counter()
         self._candidate_counts: Counter[str] = Counter()
+        self._raw_text_path: str = os.environ.get("TELEGRAM_RAW_TEXT_PATH", "telegram_raw_text.jsonl")
+
+    def _save_raw_text(self, hrefs: list[str], text: str) -> None:
+        with open(self._raw_text_path, "a", encoding="utf-8") as raw_file:
+            print(json.dumps({"hrefs": hrefs, "text": text}, ensure_ascii=False), file=raw_file)
 
     def closed(self, reason: str) -> None:
         crawler = getattr(self, "crawler", None)
@@ -151,6 +157,7 @@ class TelegramCrawlerSpider(scrapy.Spider):
         for message in messages:
             hrefs = message.css('a::attr(href)').getall()
             text = message.xpath('string(.)').get(default='')
+            self._save_raw_text(hrefs, text)
             self._crawl_counts["hrefs"] += len(hrefs)
             self.logger.debug(
                 "Processing message metadata: hrefs=%d text_chars=%d",
