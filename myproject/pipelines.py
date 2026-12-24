@@ -16,20 +16,20 @@ class ProxyPipeline:
     items_by_protocol: Counter[str]
 
     def __init__(self) -> None:
-        self.results_dir = ""
+        self.results_dir = str(PROJECT_ROOT / 'results')
         self.protocol_files = {}
         self.items_by_protocol = Counter[str]()
 
     def open_spider(self, spider):
-        self.results_dir = str(PROJECT_ROOT / 'results')
+        self._close_files()
+        self.items_by_protocol.clear()
 
         # 每次都新建results目录
         logger.info("results_dir: %s", self.results_dir)
         shutil.rmtree(self.results_dir,ignore_errors=True)
         os.makedirs(self.results_dir)
-        
+
         # 初始化各协议文件
-        self.protocol_files = {}
         try:
             for name in (*PROTOCOLS, 'mixed'):
                 self.protocol_files[name] = open(
@@ -38,13 +38,12 @@ class ProxyPipeline:
         except Exception:
             self._close_files()
             raise
-        self.items_by_protocol = Counter[str]()
 
     def _close_files(self) -> None:
         files = self.protocol_files
-        self.protocol_files = {}
         for file in files.values():
             file.close()
+        files.clear()
 
     def close_spider(self, spider):
         for file in self.protocol_files.values():

@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 set -e
 
-echo "=== 🐳 容器挂载调试开始 ==="
 CONTAINER_NAME="subconverter_container"
 CONTAINER_PORT=25500
 HOST_PORT=25500

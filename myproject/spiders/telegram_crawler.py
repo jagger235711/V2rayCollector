@@ -71,8 +71,7 @@ class TelegramCrawlerSpider(scrapy.Spider):
     name = "telegram_crawler"
     allowed_domains = ["t.me"]
     channelsPath = str(PROJECT_ROOT / 'resource' / 'channels.csv')
-    
-    # start_urls = []  # 通过构造函数传入实际URL
+
     async def start(self):
         try:
             start_urls = pd.read_csv(self.channelsPath, usecols=[0], header=None)[0].tolist()

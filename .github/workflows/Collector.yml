@@ -20,19 +20,11 @@ env:
   V2C_LOG_LEVEL: ${{ inputs.log_level || 'INFO' }}
   # 输入文件配置
   RESOURCE_DIR: $GITHUB_WORKSPACE/resource
-  # INPUT_SUBLIST: $GITHUB_WORKSPACE/resource/subList.csv
-  # INPUT_CHANNELS: $GITHUB_WORKSPACE/resource/channels.csv
-  
+
   # 输出目录配置
   RESULTS_DIR: $GITHUB_WORKSPACE/results
-  # OUTPUT_MIXED: $GITHUB_WORKSPACE/results/mixed.txt
-  # OUTPUT_TESTED: $GITHUB_WORKSPACE/results/mixed_tested.json
-  
-  # 工具路径配置
 
   TOOLS_DIR: $GITHUB_WORKSPACE/tool
-  # SPEEDTEST_TOOL: $GITHUB_WORKSPACE/tool/speedTest_singtools/singtools
-  # SPEEDTEST_CONFIG: $GITHUB_WORKSPACE/tool/speedTest_singtools/config.json
 
 jobs:
   build:
@@ -77,8 +69,6 @@ jobs:
           echo "去重完成，处理了 $(wc -l < ${{ env.RESOURCE_DIR }}/subList.csv) 个URL"
           python deduplicate.py ${{ env.RESOURCE_DIR }}/channels.csv ${{ env.RESOURCE_DIR }}/channels.csv
           echo "去重完成，处理了 $(wc -l < ${{ env.RESOURCE_DIR }}/channels.csv) 个URL"
-          echo "备份文件:"
-          ls -la ${{ env.RESOURCE_DIR }}/*.bak
 
       - name: Run Scrapy spider
         run: |
