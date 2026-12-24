@@ -8,10 +8,13 @@ import pandas as pd
 import scrapy
 from .. import PROJECT_ROOT
 from ..items import ProxyItem
+from ..protocols import ALIASES, PROTOCOLS
 
 
+# Longest-first so hysteria2 wins over hysteria and ss does not match inside longer schemes.
+_SCHEMES = tuple(sorted((*PROTOCOLS, *ALIASES), key=len, reverse=True))
 _SCHEME_START_PATTERN = re.compile(
-    r'(?P<scheme>hysteria2|hysteria|vmess|vless|trojan|juicity|tuic|hy2|socks|anytls|ss)://',
+    rf'(?P<scheme>{"|".join(_SCHEMES)})://',
     re.IGNORECASE,
 )
 
@@ -94,18 +97,7 @@ class TelegramCrawlerSpider(scrapy.Spider):
         super(TelegramCrawlerSpider, self).__init__(*args, **kwargs)
         self.config_names = config_names
         self.seen_configs: set[str] = set()  # 用于去重
-        self.config_ids = {
-            'ss': 0,
-            'vmess': 0,
-            'trojan': 0,
-            'vless': 0,
-            'hysteria2': 0,
-            'hysteria': 0,
-            'tuic': 0,
-            'juicity': 0,
-            'socks': 0,
-            'anytls': 0,
-        }
+        self.config_ids = {protocol: 0 for protocol in PROTOCOLS}
         self._crawl_counts: Counter[str] = Counter()
         self._candidate_counts: Counter[str] = Counter()
         raw_path = os.environ.get("TELEGRAM_RAW_TEXT_PATH", "results/telegram_raw_text.jsonl")
@@ -216,7 +208,7 @@ class TelegramCrawlerSpider(scrapy.Spider):
             if len(candidate) <= scheme_length:
                 continue
             proto = start.group('scheme').lower()
-            normalized_proto = 'hysteria2' if proto == 'hy2' else proto
+            normalized_proto = ALIASES.get(proto, proto)
 
             if proto == 'vmess':
                 variants = [_clean_vmess(candidate)]

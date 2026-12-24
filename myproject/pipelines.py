@@ -5,12 +5,9 @@ from collections import Counter
 from typing import TextIO
 
 from myproject import PROJECT_ROOT
+from myproject.protocols import MIXED_EXCLUDED_PROTOCOLS, PROTOCOLS
 
 logger = logging.getLogger(__name__)
-
-# singtools' subscription parser rejects these schemes during content-type detection
-# (yaml unmarshal of the first line), so keep them in their per-protocol files only.
-MIXED_EXCLUDED_PROTOCOLS = frozenset({'socks', 'anytls', 'juicity'})
 
 
 class ProxyPipeline:
@@ -34,10 +31,7 @@ class ProxyPipeline:
         # 初始化各协议文件
         self.protocol_files = {}
         try:
-            for name in (
-                'vmess', 'vless', 'ss', 'trojan', 'hysteria2',
-                'hysteria', 'tuic', 'juicity', 'socks', 'anytls', 'mixed',
-            ):
+            for name in (*PROTOCOLS, 'mixed'):
                 self.protocol_files[name] = open(
                     os.path.join(self.results_dir, f'{name}.txt'), 'a'
                 )
