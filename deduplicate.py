@@ -110,7 +110,5 @@ if __name__ == '__main__':
         print(f"Error during deduplication: {str(e)}")
         print(f"Restoring from backup {backup_path}")
         shutil.copy2(backup_path, input_path)
-        if os.path.abspath(output_path) != os.path.abspath(input_path):
-            shutil.copy2(backup_path, output_path)
         os.remove(backup_path)
         sys.exit(1)
