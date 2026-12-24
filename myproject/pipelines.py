@@ -27,22 +27,32 @@ class ProxyPipeline:
         os.makedirs(self.results_dir)
         
         # 初始化各协议文件
-        self.protocol_files = {
-            name: open(os.path.join(self.results_dir, f'{name}.txt'), 'a')
+        self.protocol_files = {}
+        try:
             for name in (
                 'vmess', 'vless', 'ss', 'trojan', 'hysteria2',
                 'hysteria', 'tuic', 'juicity', 'mixed',
-            )
-        }
+            ):
+                self.protocol_files[name] = open(
+                    os.path.join(self.results_dir, f'{name}.txt'), 'a'
+                )
+        except Exception:
+            self._close_files()
+            raise
         self.items_by_protocol = Counter[str]()
 
-    def close_spider(self, spider):
-        for file in self.protocol_files.values():
+    def _close_files(self) -> None:
+        files = self.protocol_files
+        self.protocol_files = {}
+        for file in files.values():
             file.close()
+
+    def close_spider(self, spider):
         output_bytes = {
             name: os.path.getsize(file.name)
             for name, file in self.protocol_files.items()
         }
+        self._close_files()
         logger.info(
             "pipeline_summary items=%d by_protocol=%s output_bytes=%s",
             sum(self.items_by_protocol.values()),
