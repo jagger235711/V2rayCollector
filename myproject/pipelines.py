@@ -48,6 +48,8 @@ class ProxyPipeline:
             file.close()
 
     def close_spider(self, spider):
+        for file in self.protocol_files.values():
+            file.flush()
         output_bytes = {
             name: os.path.getsize(file.name)
             for name, file in self.protocol_files.items()
