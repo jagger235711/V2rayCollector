@@ -6,6 +6,7 @@ from collections import Counter
 
 import pandas as pd
 import scrapy
+from .. import PROJECT_ROOT
 from ..items import ProxyItem
 
 
@@ -62,7 +63,7 @@ def _clean_vmess(s: str) -> str:
 class TelegramCrawlerSpider(scrapy.Spider):
     name = "telegram_crawler"
     allowed_domains = ["t.me"]
-    channelsPath=os.path.dirname(os.path.abspath(__file__)).split("myproject")[0]+'resource/channels.csv'
+    channelsPath = str(PROJECT_ROOT / 'resource' / 'channels.csv')
     
     # start_urls = []  # 通过构造函数传入实际URL
     async def start(self):

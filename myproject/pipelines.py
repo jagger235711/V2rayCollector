@@ -4,6 +4,8 @@ import shutil
 from collections import Counter
 from typing import TextIO
 
+from myproject import PROJECT_ROOT
+
 logger = logging.getLogger(__name__)
 
 class ProxyPipeline:
@@ -17,7 +19,7 @@ class ProxyPipeline:
         self.items_by_protocol = Counter[str]()
 
     def open_spider(self, spider):
-        self.results_dir = os.path.dirname(os.path.abspath(__file__)).split("myproject")[0]+'results'
+        self.results_dir = str(PROJECT_ROOT / 'results')
 
         # 每次都新建results目录
         logger.info("results_dir: %s", self.results_dir)
@@ -26,15 +28,11 @@ class ProxyPipeline:
         
         # 初始化各协议文件
         self.protocol_files = {
-            'vmess': open(f'{self.results_dir}/vmess.txt', 'a'),
-            'vless': open(f'{self.results_dir}/vless.txt', 'a'),
-            'ss': open(f'{self.results_dir}/ss.txt', 'a'),
-            'trojan': open(f'{self.results_dir}/trojan.txt', 'a'),
-            'hysteria2': open(f'{self.results_dir}/hysteria2.txt', 'a'),
-            'hysteria': open(f'{self.results_dir}/hysteria.txt', 'a'),
-            'tuic': open(f'{self.results_dir}/tuic.txt', 'a'),
-            'juicity': open(f'{self.results_dir}/juicity.txt', 'a'),
-            'mixed': open(f'{self.results_dir}/mixed.txt', 'a')
+            name: open(os.path.join(self.results_dir, f'{name}.txt'), 'a')
+            for name in (
+                'vmess', 'vless', 'ss', 'trojan', 'hysteria2',
+                'hysteria', 'tuic', 'juicity', 'mixed',
+            )
         }
         self.items_by_protocol = Counter[str]()
 
