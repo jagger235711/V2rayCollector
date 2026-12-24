@@ -297,7 +297,7 @@ jobs:
           git config --local user.email "actions@github.com"
           git config --local user.name "GitHub Actions"
           git pull --ff-only origin "$target_branch"
-          git add ${{ env.RESULTS_DIR }}/*
+          git add ${{ env.RESULTS_DIR }}/*.txt ${{ env.RESULTS_DIR }}/*.json
           git add ${{ env.RESOURCE_DIR }}/*.csv
           if git diff --cached --quiet; then
             echo "No changes to commit"
