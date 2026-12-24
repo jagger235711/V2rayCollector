@@ -26,6 +26,11 @@ VLESS_PLAIN = (
 )
 
 
+@pytest.fixture(autouse=True)
+def isolate_raw_text_path(tmp_path, monkeypatch):
+    monkeypatch.setenv("TELEGRAM_RAW_TEXT_PATH", str(tmp_path / "raw.jsonl"))
+
+
 @pytest.fixture()
 def spider():
     return TelegramCrawlerSpider()

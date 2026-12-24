@@ -298,7 +298,7 @@ jobs:
 
           git config --local user.email "actions@github.com"
           git config --local user.name "GitHub Actions"
-          git add ${{ env.RESULTS_DIR }}/*.txt ${{ env.RESULTS_DIR }}/*.json
+          git add ${{ env.RESULTS_DIR }}/*.txt ${{ env.RESULTS_DIR }}/*.json ${{ env.RESULTS_DIR }}/*.jsonl
           git add ${{ env.RESOURCE_DIR }}/*.csv
           if git diff --cached --quiet; then
             echo "No changes to commit"
