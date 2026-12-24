@@ -1,38 +1,74 @@
 import logging
 import os
 import shutil
-from datetime import datetime
+from collections import Counter
+from typing import TextIO
+
+from myproject import RESULTS_DIR
+from myproject.protocols import MIXED_EXCLUDED_PROTOCOLS, PROTOCOLS
+
+logger = logging.getLogger(__name__)
+
 
 class ProxyPipeline:
+    results_dir: str
+    protocol_files: dict[str, TextIO]
+    items_by_protocol: Counter[str]
+
+    def __init__(self) -> None:
+        self.results_dir = str(RESULTS_DIR)
+        self.protocol_files = {}
+        self.items_by_protocol = Counter[str]()
+
     def open_spider(self, spider):
-        # 判断是否在 GitHub Actions 环境中
-        IS_GITHUB_ACTIONS = os.environ.get('GITHUB_ACTIONS') == 'true'
-        self.results_dir = os.path.dirname(os.path.abspath(__file__)).split("myproject")[0]+'results'    
-        
-        
+        self._close_files()
+        self.items_by_protocol.clear()
+
         # 每次都新建results目录
-        logging.info("results_dir:"+ self.results_dir)
+        logger.info("results_dir: %s", self.results_dir)
         shutil.rmtree(self.results_dir,ignore_errors=True)
         os.makedirs(self.results_dir)
-        
+
         # 初始化各协议文件
-        self.protocol_files = {
-            'vmess': open(f'{self.results_dir}/vmess.txt', 'a'),
-            'vless': open(f'{self.results_dir}/vless.txt', 'a'),
-            'ss': open(f'{self.results_dir}/ss.txt', 'a'),
-            'trojan': open(f'{self.results_dir}/trojan.txt', 'a'),
-            'hysteria2': open(f'{self.results_dir}/hysteria2.txt', 'a'),
-            'mixed': open(f'{self.results_dir}/mixed.txt', 'a')
-        }
+        try:
+            for name in (*PROTOCOLS, 'mixed'):
+                self.protocol_files[name] = open(
+                    os.path.join(self.results_dir, f'{name}.txt'), 'a'
+                )
+        except OSError:
+            self._close_files()
+            raise
+
+    def _close_files(self) -> None:
+        files = self.protocol_files
+        for file in files.values():
+            file.close()
+        files.clear()
 
     def close_spider(self, spider):
-        # 关闭所有文件
         for file in self.protocol_files.values():
-            file.close()
+            file.flush()
+        output_bytes = {
+            name: os.path.getsize(file.name)
+            for name, file in self.protocol_files.items()
+        }
+        self._close_files()
+        logger.info(
+            "pipeline_summary items=%d by_protocol=%s output_bytes=%s",
+            sum(self.items_by_protocol.values()),
+            dict(sorted(self.items_by_protocol.items())),
+            dict(sorted(output_bytes.items())),
+        )
 
     def process_item(self, item, spider):
-        # 写入对应协议文件
         config = item['config'] + '\n'
-        self.protocol_files[item['type']].write(config)
-        self.protocol_files['mixed'].write(config)
+        protocol = item['type']
+        target = self.protocol_files.get(protocol)
+        if target is None:
+            logger.warning("No protocol file for %s; writing to mixed only", protocol)
+        else:
+            target.write(config)
+        if protocol not in MIXED_EXCLUDED_PROTOCOLS:
+            self.protocol_files['mixed'].write(config)
+        self.items_by_protocol[protocol] += 1
         return item

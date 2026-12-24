@@ -4,7 +4,7 @@
 
 ![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/jagger235711/V2rayCollector/Collector.yml)
 ![GitHub License](https://img.shields.io/github/license/jagger235711/V2rayCollector)
-![Python Version](https://img.shields.io/badge/python-3.13%2B-blue)
+![Python Version](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Stars](https://img.shields.io/github/stars/jagger235711/V2rayCollector)
 
 一个全自动化的Telegram频道节点爬虫 + 订阅链接收集 + 节点去重 + 速度测试 + 订阅转换工具
@@ -29,13 +29,22 @@
 
 ### ✅ 支持的协议类型
 
-| 协议 | 支持 | 说明 |
-|------|------|------|
-| **VLESS** | ✅ | 支持Reality等高级功能 |
-| **VMESS** | ✅ | 支持AEAD加密 |
-| **Trojan** | ✅ | TLS 1.3 & 完整加密 |
-| **Hysteria2** | ✅ | 基于QUIC的新一代协议 |
-| ~~Shadowsocks~~ | ❌ | 可用性低，已排除 |
+归一化协议清单定义于 `myproject/protocols.py`（`hy2` 是 `hysteria2` 的别名）：
+
+| 协议 | 说明 |
+|------|------|
+| **vmess** | 支持AEAD加密 |
+| **vless** | 支持Reality等高级功能 |
+| **ss** | Shadowsocks |
+| **trojan** | TLS 1.3 & 完整加密 |
+| **hysteria2** | 基于QUIC的新一代协议（`hy2` 别名） |
+| **hysteria** | Hysteria 1 |
+| **tuic** | 基于QUIC的代理协议 |
+| **juicity** | 基于QUIC的代理协议 |
+| **socks** | SOCKS 代理 |
+| **anytls** | AnyTLS |
+
+各协议分别写入同名 `.txt` 文件；`mixed.txt` 排除 singtools 不兼容的 `socks`、`anytls`、`juicity`。
 
 ---
 
@@ -56,7 +65,7 @@
 [2] Telegram爬虫 (Scrapy + telegram_crawler.py)
     - 正则提取配置
     - 自动去重
-    - 协议分类 (VLESS/VMESS/Trojan/Hysteria2)
+    - 协议分类 (10种归一化协议，见 myproject/protocols.py)
     │
     ▼
 [3] 订阅处理 (subconverter Docker)
@@ -77,11 +86,14 @@
     │
     ▼
 输出结果 (results/)
-├─ mixed.txt              # 原始混合节点
-├─ mixed_tested.json      # 测速结果(JSON)
-├─ mixed_tested.txt       # 测速后节点
-├─ vmess.txt/vless.txt    # 按协议分类
-└─ *.bak                  # 备份文件
+├─ mixed.txt                 # 原始混合节点
+├─ mixed_base64.txt          # subconverter 批次结果
+├─ mixed_tested.json         # 测速结果(JSON)
+├─ mixed_tested.txt          # 测速后节点（通用格式）
+├─ mixed_tested_clash.yaml   # 测速后节点（Clash 订阅格式）
+├─ telegram_raw_text.jsonl   # 爬取的频道原始文本
+├─ vmess.txt/vless.txt/...   # 按协议分类
+备份文件 (*.bak) 位于 resource/
 ```
 
 ---
@@ -99,27 +111,29 @@ V2rayCollector/
 │   │   └── telegram_crawler.py        # Telegram频道爬虫核心
 │   ├── items.py                       # 数据模型定义
 │   ├── pipelines.py                   # 数据处理管道
-│   ├── settings.py                    # 爬虫配置
-│   └── middlewares.py                 # 请求中间件
+│   ├── protocols.py                   # 协议注册表
+│   └── settings.py                    # 爬虫配置
 │
 ├── resource/                          # 配置资源文件
 │   ├── channels.csv                   # Telegram频道列表
-│   └── subList.csv                    # 订阅链接列表
+│   ├── subList.csv                    # 订阅链接列表
+│   └── *.bak                          # 去重前备份文件
 │
 ├── results/                           # 输出结果目录
 │   ├── mixed.txt                      # 混合节点列表
+│   ├── mixed_base64.txt               # subconverter 批次结果
 │   ├── mixed_tested.json              # 测速结果
-│   ├── vmess.txt / vless.txt / ...    # 按协议分类
-│   └── *.bak                          # 备份文件
+│   ├── telegram_raw_text.jsonl        # 频道原始文本
+│   └── vmess.txt / vless.txt / ...    # 按协议分类
 │
 ├── tool/                              # 第三方工具
 │   ├── speedTest_singtools/           # singtools测速工具
 │   │   ├── singtools                  # 可执行文件
 │   │   └── config.json                # 测速配置
+│   ├── subconverter_batch.sh          # subconverter 批量处理脚本
 │   └── (subconverter运行在Docker中)
 │
 ├── deduplicate.py                     # 🔑 URL去重工具
-├── main.py                            # 主程序入口
 ├── pyproject.toml                     # 项目配置
 ├── requirements.txt                   # Python依赖
 ├── scrapy.cfg                         # Scrapy配置
@@ -132,7 +146,7 @@ V2rayCollector/
 
 ### 环境要求
 
-- **Python** 3.13+
+- **Python** 3.10+
 - **Docker** (用于subconverter)
 - **Git** (可选，用于版本控制)
 
@@ -197,7 +211,7 @@ docker run -d --name subconverter \
 #### 步骤 4: 处理订阅链接
 ```bash
 # 批量请求subconverter API处理订阅链接
-# (具体脚本见GitHub Actions工作流)
+# (详见 tool/subconverter_batch.sh)
 ```
 
 #### 步骤 5: 执行测速
@@ -275,14 +289,15 @@ https://raw.githubusercontent.com/user/repo/main/subscribe
 
 | 文件 | 说明 |
 |------|------|
-| `vmess.txt` | VMESS协议节点 |
-| `vless.txt` | VLESS协议节点 |
-| `trojan.txt` | Trojan协议节点 |
-| `hysteria2.txt` | Hysteria2协议节点 |
+| `vmess.txt` / `vless.txt` / `ss.txt` / `trojan.txt` | 对应协议节点 |
+| `hysteria2.txt` / `hysteria.txt` / `tuic.txt` / `juicity.txt` | 对应协议节点 |
+| `socks.txt` / `anytls.txt` | 对应协议节点（不进入 `mixed.txt`） |
+| `mixed.txt` | 除 `socks`、`anytls`、`juicity` 外的所有节点 |
+| `telegram_raw_text.jsonl` | 爬取的频道原始文本 |
 
 ### 备份文件
 
-- `*.bak` - 去重前的备份文件，用于恢复
+- `resource/*.bak` - 去重前的备份文件，用于恢复
 
 ---
 
@@ -320,15 +335,7 @@ python deduplicate.py resource/subList.csv resource/subList.csv
 4. 使用正则表达式匹配各协议节点
 5. 自动去重和分类
 
-**支持的协议正则**：
-```python
-{
-    'vmess': r'vmess://[^\s<>#]+',
-    'vless': r'vless://(?:(?!=reality)[^\s<>#])+',
-    'trojan': r'trojan://[^\s<>#]+',
-    'hysteria2': r'hysteria2://[^\s<>#]+'
-}
-```
+**协议注册表**：`myproject/protocols.py` 中的 `PROTOCOLS`、`ALIASES`（`hy2` → `hysteria2`）和 `MIXED_EXCLUDED_PROTOCOLS` 统一驱动协议前缀匹配与输出文件。
 
 **配置**：
 ```python
@@ -344,7 +351,7 @@ AUTOTHROTTLE_ENABLED = True  # 自动限速
 **处理流程**：
 1. 创建 `results/` 目录
 2. 为每种协议创建对应文件 (vmess.txt, vless.txt等)
-3. 同时写入 `mixed.txt` (混合所有协议)
+3. 同时写入 `mixed.txt` (排除 `MIXED_EXCLUDED_PROTOCOLS` 中的协议)
 4. 自动关闭文件流
 
 **输出格式**：

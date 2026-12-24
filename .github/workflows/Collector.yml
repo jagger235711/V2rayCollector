@@ -1,34 +1,41 @@
 name: Collector
 on:
   workflow_dispatch:
+    inputs:
+      log_level:
+        description: "日志等级"
+        required: false
+        default: "WARNING"
+        type: choice
+        options:
+          - DEBUG
+          - INFO
+          - WARNING
+          - ERROR
   schedule:
-    # 每天北京时间 06:00 / 18:00（CST, UTC+8）触发
-    # GitHub Actions cron 使用 UTC：06:00 CST = 22:00 UTC，18:00 CST = 10:00 UTC
+    # 每天北京时间 06:00 / 12:00 / 18:00 触发（cron 按 UTC 计算）
     - cron: "0 4,10,22 * * *"
 
 env:
+  V2C_LOG_LEVEL: ${{ inputs.log_level || 'WARNING' }}
   # 输入文件配置
   RESOURCE_DIR: $GITHUB_WORKSPACE/resource
-  # INPUT_SUBLIST: $GITHUB_WORKSPACE/resource/subList.csv
-  # INPUT_CHANNELS: $GITHUB_WORKSPACE/resource/channels.csv
-  
+
   # 输出目录配置
-  RESOULTS_DIR: $GITHUB_WORKSPACE/results
-  # OUTPUT_MIXED: $GITHUB_WORKSPACE/results/mixed.txt
-  # OUTPUT_TESTED: $GITHUB_WORKSPACE/results/mixed_tested.json
-  
-  # 工具路径配置
+  RESULTS_DIR: $GITHUB_WORKSPACE/results
+  SUBCONVERTER_PORT: 25500
+  SUBCONVERTER_CONTAINER: subconverter_container
+  MAX_PER_BATCH: 5
+  MAX_CONCURRENT: 5
 
   TOOLS_DIR: $GITHUB_WORKSPACE/tool
-  # SPEEDTEST_TOOL: $GITHUB_WORKSPACE/tool/speedTest_singtools/singtools
-  # SPEEDTEST_CONFIG: $GITHUB_WORKSPACE/tool/speedTest_singtools/config.json
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Delete old Releases and Workflows
-        uses: ophub/delete-releases-workflows@main
+        uses: ophub/delete-releases-workflows@f5873e66feb0a85460d7fbc073de6c89470e94d3
         with:
           gh_token: ${{secrets.GITHUB_TOKEN}}
           delete_releases: true
@@ -38,21 +45,17 @@ jobs:
           workflows_keep_day: 3
 
       - name: Checkout repository
-        uses: actions/checkout@v2
-
-      - name: Cleanup results directory
-        run: |
-          rm -rf ${{ env.RESOULTS_DIR }}/*
-          mkdir -p ${{ env.RESOULTS_DIR }}
+        uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e
+        with:
+          ref: ${{ github.ref }}
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@7f4fc3e22c37d6ff65e88745f38bd3157c663f7c
         with:
           python-version: '3.10'
-          cache: 'pip'
-      
+
       - name: Cache pip packages
-        uses: actions/cache@v3
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: ~/.cache/pip
           key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
@@ -70,167 +73,115 @@ jobs:
           echo "去重完成，处理了 $(wc -l < ${{ env.RESOURCE_DIR }}/subList.csv) 个URL"
           python deduplicate.py ${{ env.RESOURCE_DIR }}/channels.csv ${{ env.RESOURCE_DIR }}/channels.csv
           echo "去重完成，处理了 $(wc -l < ${{ env.RESOURCE_DIR }}/channels.csv) 个URL"
-          echo "备份文件:"
-          ls -la ${{ env.RESOURCE_DIR }}/*.bak
 
       - name: Run Scrapy spider
         run: |
           scrapy crawl telegram_crawler
 
-      - name: Cache Docker images
-        uses: actions/cache@v3
+      - name: Resolve subconverter image digest
+        id: subconverter-digest
+        run: |
+          digest="$(docker buildx imagetools inspect asdlokj1qpi23/subconverter:latest --format '{{.Manifest.Digest}}')"
+          echo "digest=${digest#sha256:}" >> "$GITHUB_OUTPUT"
+
+      - name: Cache subconverter image
+        id: docker-cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
-          path: ~/.docker/cache
-          key: ${{ runner.os }}-docker-${{ hashFiles('**/Dockerfile') }}
-          restore-keys: |
-            ${{ runner.os }}-docker-
+          path: ~/.docker/cache/subconverter.tar
+          key: ${{ runner.os }}-docker-subconverter-${{ steps.subconverter-digest.outputs.digest }}
+
+      - name: Restore subconverter image
+        if: steps.docker-cache.outputs.cache-hit == 'true'
+        run: docker load -i ~/.docker/cache/subconverter.tar
+
+      - name: Fetch subconverter image
+        if: steps.docker-cache.outputs.cache-hit != 'true'
+        run: |
+          docker pull asdlokj1qpi23/subconverter:latest
+          mkdir -p ~/.docker/cache
+          docker save -o ~/.docker/cache/subconverter.tar asdlokj1qpi23/subconverter:latest
 
       - name: Start subconverter and process URLs (并发版本)
         run: |
           set -e
-
-          echo "=== 🐳 容器挂载调试开始 ==="
-          CONTAINER_NAME="subconverter_container"
-          CONTAINER_PORT=25500
-          HOST_PORT=25500
-          IMAGE_NAME="asdlokj1qpi23/subconverter:latest"
-          RESULT_DIR="${{ env.RESOULTS_DIR }}"
-          RESOURCE_FILE="${{ env.RESOURCE_DIR }}/subList.csv"
-          RESULT_FILE="${RESULT_DIR}/mixed_base64.txt"
-          MAX_PER_BATCH=5
-          MAX_CONCURRENT=5  # 并发处理的最大批次数
-
-          docker run -d --name $CONTAINER_NAME --restart=always \
-            -v "$RESULT_DIR:/subconverter/results" \
-            -p ${HOST_PORT}:${CONTAINER_PORT} \
-            $IMAGE_NAME
-
-          echo "等待 subconverter 启动..."
-          for i in {1..30}; do
-            if curl -s http://localhost:${HOST_PORT} >/dev/null; then
-              echo "✅ 服务已就绪"
-              break
-            fi
-            sleep 1
-            if [ $i -eq 30 ]; then
-              echo "❌ 启动失败"
-              exit 1
-            fi
-          done
-
-          if [ ! -f "$RESOURCE_FILE" ]; then
-            echo "❌ 资源文件不存在: $RESOURCE_FILE"
-            exit 1
-          fi
-
-          echo "读取资源列表..."
-          mapfile -t links < "$RESOURCE_FILE"
-          total=${#links[@]}
-          echo "" > "$RESULT_FILE"
-          TMP_BATCH_DIR=$(mktemp -d)
-
-          process_batch() {
-            local index=$1
-            shift
-            local batch=("$@")
-            local batch_url
-            batch_url=$(IFS='|'; echo "${batch[*]}")
-            local request_url="http://localhost:${HOST_PORT}/sub?target=mixed&url=$batch_url"
-            local temp_file="${TMP_BATCH_DIR}/batch_${index}.txt"
-            
-            echo "🔧 批次 $index 请求: $request_url"
-            
-            # 重试机制 - 最多3次尝试
-            local retry_count=0
-            local max_retries=3
-            local success=false
-            
-            while [ $retry_count -lt $max_retries ] && [ "$success" = false ]; do
-              if curl -fsSL "$request_url" -o "$temp_file"; then
-                echo "✅ 批次 $index 完成 (尝试 $((retry_count+1)))"
-                success=true
-              else
-                retry_count=$((retry_count+1))
-                if [ $retry_count -lt $max_retries ]; then
-                  echo "⚠️ 批次 $index 请求失败 (尝试 $retry_count/$max_retries)，等待1秒后重试..."
-                  sleep 1
-                else
-                  echo "❌ 批次 $index 请求失败 (尝试 $retry_count/$max_retries)"
-                  rm -f "$temp_file"
-                fi
-              fi
-            done
-          }
-
-          echo "=== 🚀 开始并发处理 ==="
-          job_count=0
-          batch_index=1
-
-          for ((i = 1; i < total; i += MAX_PER_BATCH)); do
-            batch=("${links[@]:i:MAX_PER_BATCH}")
-            process_batch "$batch_index" "${batch[@]}" &
-            job_count=$((job_count + 1))
-            batch_index=$((batch_index + 1))
-
-            if (( job_count >= MAX_CONCURRENT )); then
-              wait
-              job_count=0
-            fi
-          done
-
-          wait  # 等待所有剩余后台任务完成
-
-          echo "🧩 合并所有批次结果"
-          sort -V "${TMP_BATCH_DIR}"/batch_*.txt >> "$RESULT_FILE"
-          rm -rf "$TMP_BATCH_DIR"
-
-          echo "🎉 所有处理完成，结果文件: $RESULT_FILE"
+          export RESULTS_DIR="${{ env.RESULTS_DIR }}"
+          export RESOURCE_DIR="${{ env.RESOURCE_DIR }}"
+          export SUBCONVERTER_PORT="${{ env.SUBCONVERTER_PORT }}"
+          export SUBCONVERTER_CONTAINER="${{ env.SUBCONVERTER_CONTAINER }}"
+          export MAX_PER_BATCH="${{ env.MAX_PER_BATCH }}"
+          export MAX_CONCURRENT="${{ env.MAX_CONCURRENT }}"
+          bash "${{ env.TOOLS_DIR }}/subconverter_batch.sh"
 
       - name: Decode base64 and append to mixed.txt
         run: |
-          # echo "工作路径: $GITHUB_WORKSPACE"
-          # echo "当前路径: $(pwd)"
-          # echo "----------------"
-          # ls -R $GITHUB_WORKSPACE
-          # echo "----------------"
-          base64 -d ${{ env.RESOULTS_DIR }}/mixed_base64.txt >> ${{ env.RESOULTS_DIR }}/mixed.txt
+          set -e
+          base64 -d ${{ env.RESULTS_DIR }}/mixed_base64.txt >> ${{ env.RESULTS_DIR }}/mixed.txt
+          if [ ! -s "${{ env.RESULTS_DIR }}/mixed.txt" ]; then
+            echo "::error::Decoded mixed.txt is empty"
+            exit 1
+          fi
 
       - name: Clean mixed.txt content
         run: |
-          if [ ! -f "${{ env.RESOULTS_DIR }}/mixed.txt" ]; then exit 1; fi
-          cat "${{ env.RESOULTS_DIR }}/mixed.txt" | sed 's/^[ \t]*//;s/[ \t]*$//' | sed '/^$/d' > "${{ env.RESOULTS_DIR }}/mixed.txt.tmp"
-          mv "${{ env.RESOULTS_DIR }}/mixed.txt.tmp" "${{ env.RESOULTS_DIR }}/mixed.txt"
-          echo "清理后统计：$(wc -l ${{ env.RESOULTS_DIR }}/mixed.txt) 行 $(wc -c ${{ env.RESOULTS_DIR }}/mixed.txt) 字节"
+          if [ ! -f "${{ env.RESULTS_DIR }}/mixed.txt" ]; then exit 1; fi
+          cat "${{ env.RESULTS_DIR }}/mixed.txt" | sed 's/^[ \t]*//;s/[ \t]*$//' | sed '/^$/d' > "${{ env.RESULTS_DIR }}/mixed.txt.tmp"
+          mv "${{ env.RESULTS_DIR }}/mixed.txt.tmp" "${{ env.RESULTS_DIR }}/mixed.txt"
+          echo "清理后统计：$(wc -l ${{ env.RESULTS_DIR }}/mixed.txt) 行 $(wc -c ${{ env.RESULTS_DIR }}/mixed.txt) 字节"
 
       - name: Speedtest
         run: |
-          if [ ! -f "${{ env.RESOULTS_DIR }}/mixed.txt" ]; then exit 1; fi
+          if [ ! -f "${{ env.RESULTS_DIR }}/mixed.txt" ]; then exit 1; fi
           chmod +x ${{ env.TOOLS_DIR }}/speedTest_singtools/singtools
-          ${{ env.TOOLS_DIR }}/speedTest_singtools/singtools test -i ${{ env.RESOULTS_DIR }}/mixed.txt -c ${{ env.TOOLS_DIR }}/speedTest_singtools/config.json -o ${{ env.RESOULTS_DIR }}/mixed_tested.json -e fatal -f ""
-          if [ ! -f "${{ env.RESOULTS_DIR }}/mixed_tested.json" ]; then exit 1; fi
+          ${{ env.TOOLS_DIR }}/speedTest_singtools/singtools test -i ${{ env.RESULTS_DIR }}/mixed.txt -c ${{ env.TOOLS_DIR }}/speedTest_singtools/config.json -o ${{ env.RESULTS_DIR }}/mixed_tested.json -e fatal -f ""
+          if [ ! -f "${{ env.RESULTS_DIR }}/mixed_tested.json" ]; then exit 1; fi
 
-      - name: Convert to mixed with base64encode
+      - name: Convert tested nodes to mixed and Clash
         run: |
-          if [ ! -f "${{ env.RESOULTS_DIR }}/mixed_tested.json" ]; then exit 1; fi
-          full_url="http://localhost:25500/sub?target=mixed&url=/subconverter/results/mixed_tested.json"
-          echo "正在请求: $full_url"
-          if ! curl -v -o ${{ env.RESOULTS_DIR }}/mixed_tested.txt "$full_url"; then
-            echo "curl failed: $(docker exec subconverter_container ls -l /subconverter/results)"
-            exit 1
-          fi
-          if [ ! -s "${{ env.RESOULTS_DIR }}/mixed_tested.txt" ]; then exit 1; fi
+          set -e
+          export RESULTS_DIR="${{ env.RESULTS_DIR }}"
+          export SUBCONVERTER_PORT="${{ env.SUBCONVERTER_PORT }}"
+          export SUBCONVERTER_CONTAINER="${{ env.SUBCONVERTER_CONTAINER }}"
+          bash "${{ env.TOOLS_DIR }}/convert_tested.sh"
 
       - name: Commit Changes
         run: |
+          if [[ "$GITHUB_REF" != refs/heads/* ]]; then
+            echo "::error::Collector commits must run from a branch ref; received $GITHUB_REF"
+            exit 1
+          fi
+          target_branch="${GITHUB_REF#refs/heads/}"
+          checked_out_branch="$(git branch --show-current)"
+          if [[ "$checked_out_branch" != "$target_branch" ]]; then
+            echo "::error::Checked out branch $checked_out_branch does not match workflow ref $target_branch"
+            exit 1
+          fi
+
           git config --local user.email "actions@github.com"
           git config --local user.name "GitHub Actions"
-          git pull origin main
-          git add ${{ env.RESOULTS_DIR }}/*
-          git add ${{ env.RESOURCE_DIR }}/*
-          git commit -m "✔️ $(date '+%Y-%m-%d %H:%M:%S') Collected" || echo "No changes to commit"
+
+          # Rebase onto upstream before staging so the commit is created on top of latest HEAD.
+          if ! git diff --quiet -- ${{ env.RESULTS_DIR }} ${{ env.RESOURCE_DIR }}; then
+            git stash push -m "collector-wip" -- ${{ env.RESULTS_DIR }} ${{ env.RESOURCE_DIR }}
+            stashed=1
+          else
+            stashed=0
+          fi
+          git pull --rebase origin "$target_branch"
+          if (( stashed )); then
+            git stash pop
+          fi
+
+          git add ${{ env.RESULTS_DIR }}/*.txt ${{ env.RESULTS_DIR }}/*.yaml ${{ env.RESULTS_DIR }}/*.json ${{ env.RESULTS_DIR }}/*.jsonl
+          git add ${{ env.RESOURCE_DIR }}/*.csv
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "$(date '+%Y-%m-%d %H:%M:%S') Collected${PARTIAL_BATCH_SUMMARY:+ (partial: $PARTIAL_BATCH_SUMMARY batches failed)}"
+          fi
 
       - name: Push Changes
-        uses: ad-m/github-push-action@master
+        uses: ad-m/github-push-action@7fba72704ad2db819788db8f2d9e7d1dfbebe089
         with:
-          branch: ${{ github.ref }}
+          branch: ${{ github.ref_name }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
