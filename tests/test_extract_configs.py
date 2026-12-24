@@ -79,3 +79,129 @@ def test_hy2_scheme_is_collected_as_hysteria2(spider):
     assert len(configs) == 1
     assert configs[0]["type"] == "hysteria2"
     assert configs[0]["config"].startswith("hy2://")
+
+
+# These are grammar fixtures derived from URI syntax, not claimed as real proxy nodes.
+def test_hysteria2_keeps_legal_parentheses_and_truncates_fragment(spider):
+    uri = "hysteria2://auth@example.com:443/?sni=example.com&tag=a(b)#display-name"
+
+    configs = spider.extract_configs(uri)
+
+    assert len(configs) == 1
+    assert configs[0]["config"] == "hysteria2://auth@example.com:443/?sni=example.com&tag=a(b)"
+
+
+def test_hysteria1_candidate_is_kept_without_port(spider):
+    uri = "hysteria://node.example?auth=long-enough-auth&upmbps=50&downmbps=100"
+
+    assert spider.extract_configs(uri) == [{"type": "hysteria", "config": uri}]
+
+
+def test_juicity_candidate_is_kept_without_documented_userinfo(spider):
+    uri = "juicity://uuid-only@example.com:443?congestion_control=bbr&sni=example.com"
+
+    assert spider.extract_configs(uri) == [{"type": "juicity", "config": uri}]
+
+
+def test_hysteria2_candidate_is_kept_with_unvalidated_ipv6_authority(spider):
+    uri = "hysteria2://auth@[2001:db8::zz]:443/?sni=example.com"
+
+    assert spider.extract_configs(uri) == [{"type": "hysteria2", "config": uri}]
+
+
+def test_short_candidate_is_not_dropped_by_length_threshold(spider):
+    uri = "tuic://x"
+
+    assert spider.extract_configs(uri) == [{"type": "tuic", "config": uri}]
+
+
+def test_unmarked_candidate_returns_complete_scope(spider):
+    uri = "hysteria2://host.example:443?auth=x"
+
+    configs = spider.extract_configs(uri)
+
+    assert [config["config"] for config in configs] == [uri]
+
+
+def test_hash_marker_disables_terminal_punctuation_variants(spider):
+    uri = "hysteria2://auth@example.com:443/?sni=example.com,#display-name"
+
+    configs = spider.extract_configs(uri)
+
+    assert [config["config"] for config in configs] == [uri.split("#", 1)[0]]
+
+
+def test_unmarked_candidate_scope_keeps_both_cjk_boundary_forms(spider):
+    base = "hysteria2://host.example:443?auth=x"
+
+    configs = spider.extract_configs(base + "，说明")
+
+    assert [config["config"] for config in configs] == [base + "，", base]
+
+
+def test_ambiguous_terminal_run_emits_full_and_trimmed_candidates(spider):
+    base = "hysteria2://host.example:443?auth=x"
+    uri = base + "?,"
+
+    configs = spider.extract_configs(uri)
+
+    assert [config["config"] for config in configs] == [uri, base]
+
+
+def test_scheme_start_scan_finds_all_protocol_prefixes_without_partial_overlap():
+    text = "vless://a vmess://b ss://c hysteria2://d hysteria://e hy2://f"
+
+    starts = _find_protocol_starts(text)
+
+    assert [match.group("scheme").lower() for match in starts] == [
+        "vless", "vmess", "ss", "hysteria2", "hysteria", "hy2"
+    ]
+
+
+def test_scheme_start_scan_rejects_protocol_names_inside_words():
+    text = "notvless://a not-vmess://b vless://c"
+
+    starts = _find_protocol_starts(text)
+
+    assert [match.group("scheme").lower() for match in starts] == ["vless"]
+
+
+def test_adjacent_protocol_starts_are_not_swallowed(spider):
+    configs = spider.extract_configs("tuic://x,ss://y")
+
+    assert [config["type"] for config in configs] == ["tuic", "tuic", "ss"]
+
+
+def test_hash_truncates_fragment_before_following_space(spider):
+    uri = "hysteria2://host.example:443?auth=x#display name"
+
+    configs = spider.extract_configs(uri)
+
+    assert [config["config"] for config in configs] == ["hysteria2://host.example:443?auth=x"]
+
+
+@pytest.mark.parametrize("uri", ["VMESS://QUJD,tail", "VmEsS://QUJD,tail"])
+def test_vmess_cleanup_is_case_insensitive_and_preserves_scheme_case(spider, uri):
+    configs = spider.extract_configs(uri)
+
+    assert [config["config"] for config in configs] == [uri.rsplit(",", 1)[0]]
+
+
+def test_vmess_without_base64_payload_is_not_emitted(spider):
+    assert spider.extract_configs("vmess://?note") == []
+
+
+def test_parse_uses_decoded_anchor_href_boundaries(spider):
+    uri = "hysteria2://host.example:443?auth=x&sni=node.example"
+    html = (
+        '<div class="tgme_widget_message_text">'
+        '<a href="hysteria2://host.example:443?auth=x&amp;sni=node.example">node</a>'
+        '</div>'
+    )
+    request = Request("https://t.me/s/example/1")
+    response = HtmlResponse(request.url, body=html, encoding="utf-8", request=request)
+    spider.seen_configs = set()
+
+    items = list(spider.parse(response))
+
+    assert [item["config"] for item in items] == [uri]
