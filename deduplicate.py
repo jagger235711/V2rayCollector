@@ -7,7 +7,6 @@ import shutil
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from functools import partial
 from requests.exceptions import RequestException
 
 from myproject.log import setup
@@ -30,10 +29,8 @@ def _parse_args(argv=None):
 
 def deduplicate_file(input_path, output_path):
     seen = {}
-    failed_urls = []
     successful_count = 0
     total_urls = 0
-    header = None
 
     def check_url(row):
         url = row[0].strip()
@@ -58,16 +55,6 @@ def deduplicate_file(input_path, output_path):
     with open(input_path, 'r', encoding='utf-8') as f:
         reader = csv.reader(f)
         rows = [row for row in reader if row]
-        
-        # 检查是否有表头(第一行与其他行格式不同)
-        # if len(rows) > 1 and len(rows[0]) != len(rows[1]):
-        if False:
-            header = rows[0]
-            rows = rows[1:]
-        else:
-            header
-            rows=rows
-            
         total_urls = len(rows)
         logger.info("Total URLs to process: %s", total_urls)
 
@@ -87,9 +74,6 @@ def deduplicate_file(input_path, output_path):
     temp_path = f"{output_path}.tmp"
     try:
         with open(temp_path, 'w', newline='', encoding='utf-8') as f:
-            # 如果有表头先写入表头
-            if header:
-                f.write(','.join(header) + '\n')
             # 按原始顺序写入去重后的可用内容
             for row, ok in zip(rows, reachable):
                 if not ok:
@@ -107,7 +91,7 @@ def deduplicate_file(input_path, output_path):
     logger.info("✅ Completed %s: %s/%s URLs valid", input_path, successful_count, total_urls)
 
 if __name__ == '__main__':
-    print(f"Starting deduplication main function process...")
+    print("Starting deduplication main function process...")
     args = _parse_args()
     setup(args.log_level)
     
