@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 set -e
 
-CONTAINER_NAME="subconverter_container"
-CONTAINER_PORT=25500
-HOST_PORT=25500
+CONTAINER_NAME="${SUBCONVERTER_CONTAINER:-subconverter_container}"
+CONTAINER_PORT="${SUBCONVERTER_PORT:-25500}"
+HOST_PORT="${SUBCONVERTER_PORT:-25500}"
 IMAGE_NAME="asdlokj1qpi23/subconverter:latest"
 RESULT_DIR="${RESULTS_DIR:?}"
 RESOURCE_FILE="${RESOURCE_DIR:?}/subList.csv"
 RESULT_FILE="${RESULT_DIR}/mixed_base64.txt"
-MAX_PER_BATCH=5
-MAX_CONCURRENT=5  # 并发处理的最大批次数
+MAX_PER_BATCH="${MAX_PER_BATCH:-5}"
+MAX_CONCURRENT="${MAX_CONCURRENT:-5}"  # 并发处理的最大批次数
 
 docker run --pull=never -d --name $CONTAINER_NAME --restart=always \
   -v "$RESULT_DIR:/subconverter/results" \

@@ -70,7 +70,6 @@ def _clean_vmess(s: str) -> str:
 class TelegramCrawlerSpider(scrapy.Spider):
     name = "telegram_crawler"
     allowed_domains = ["t.me"]
-    channelsPath = str(PROJECT_ROOT / 'resource' / 'channels.csv')
 
     async def start(self):
         try:
@@ -96,6 +95,7 @@ class TelegramCrawlerSpider(scrapy.Spider):
     def __init__(self, config_names="", *args, **kwargs):
         super(TelegramCrawlerSpider, self).__init__(*args, **kwargs)
         self.config_names = config_names
+        self.channelsPath = str(PROJECT_ROOT / 'resource' / 'channels.csv')
         self.seen_configs: set[str] = set()  # 用于去重
         self.config_ids = {protocol: 0 for protocol in PROTOCOLS}
         self._crawl_counts: Counter[str] = Counter()

@@ -23,6 +23,10 @@ env:
 
   # 输出目录配置
   RESULTS_DIR: $GITHUB_WORKSPACE/results
+  SUBCONVERTER_PORT: 25500
+  SUBCONVERTER_CONTAINER: subconverter_container
+  MAX_PER_BATCH: 5
+  MAX_CONCURRENT: 5
 
   TOOLS_DIR: $GITHUB_WORKSPACE/tool
 
@@ -103,6 +107,10 @@ jobs:
           set -e
           export RESULTS_DIR="${{ env.RESULTS_DIR }}"
           export RESOURCE_DIR="${{ env.RESOURCE_DIR }}"
+          export SUBCONVERTER_PORT="${{ env.SUBCONVERTER_PORT }}"
+          export SUBCONVERTER_CONTAINER="${{ env.SUBCONVERTER_CONTAINER }}"
+          export MAX_PER_BATCH="${{ env.MAX_PER_BATCH }}"
+          export MAX_CONCURRENT="${{ env.MAX_CONCURRENT }}"
           bash "${{ env.TOOLS_DIR }}/subconverter_batch.sh"
 
       - name: Decode base64 and append to mixed.txt
@@ -131,10 +139,10 @@ jobs:
       - name: Convert to mixed with base64encode
         run: |
           if [ ! -f "${{ env.RESULTS_DIR }}/mixed_tested.json" ]; then exit 1; fi
-          full_url="http://localhost:25500/sub?target=mixed&url=/subconverter/results/mixed_tested.json"
+          full_url="http://localhost:$SUBCONVERTER_PORT/sub?target=mixed&url=/subconverter/results/mixed_tested.json"
           echo "正在请求: $full_url"
           if ! curl -v -o ${{ env.RESULTS_DIR }}/mixed_tested.txt "$full_url"; then
-            echo "curl failed: $(docker exec subconverter_container ls -l /subconverter/results)"
+            echo "curl failed: $(docker exec "$SUBCONVERTER_CONTAINER" ls -l /subconverter/results)"
             exit 1
           fi
           if [ ! -s "${{ env.RESULTS_DIR }}/mixed_tested.txt" ]; then exit 1; fi
