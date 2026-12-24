@@ -105,6 +105,7 @@ class TelegramCrawlerSpider(scrapy.Spider):
         self._candidate_counts: Counter[str] = Counter()
         self._raw_text_path: str = os.environ.get("TELEGRAM_RAW_TEXT_PATH", "results/telegram_raw_text.jsonl")
         self._raw_text_written: bool = False
+        self._parsed_messages: int = 0
 
     def _save_raw_text(self, hrefs: list[str], text: str) -> None:
         mode = "a" if self._raw_text_written else "w"
@@ -133,10 +134,6 @@ class TelegramCrawlerSpider(scrapy.Spider):
         )
 
     def parse(self, response):
-        self.logger.debug(f"Processing URL: {response.url}")
-        self.logger.debug(f"Response status: {response.status}")
-        self.logger.debug(f"Response headers: {response.headers}")
-        
         # 检查页面是否包含有效内容
         if "This channel is private" in response.text:
             self.logger.error("Channel is private, please join the channel first")
@@ -160,11 +157,14 @@ class TelegramCrawlerSpider(scrapy.Spider):
             text = message.xpath('string(.)').get(default='')
             self._save_raw_text(hrefs, text)
             self._crawl_counts["hrefs"] += len(hrefs)
-            self.logger.debug(
-                "Processing message metadata: hrefs=%d text_chars=%d",
-                len(hrefs),
-                len(text),
-            )
+            self._parsed_messages += 1
+            if self._parsed_messages % 100 == 0:
+                self.logger.debug(
+                    "Processed %d messages: hrefs=%d text_chars=%d",
+                    self._parsed_messages,
+                    len(hrefs),
+                    len(text),
+                )
             configs = [config for href in hrefs for config in self.extract_configs(href)]
             configs.extend(self.extract_configs(text))
             self._crawl_counts["candidates"] += len(configs)
