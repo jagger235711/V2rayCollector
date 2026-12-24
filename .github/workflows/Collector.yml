@@ -39,7 +39,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Delete old Releases and Workflows
-        uses: ophub/delete-releases-workflows@main
+        uses: ophub/delete-releases-workflows@f5873e66feb0a85460d7fbc073de6c89470e94d3
         with:
           gh_token: ${{secrets.GITHUB_TOKEN}}
           delete_releases: true
@@ -49,22 +49,17 @@ jobs:
           workflows_keep_day: 3
 
       - name: Checkout repository
-        uses: actions/checkout@v2
+        uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e
         with:
           ref: ${{ github.ref }}
 
-      - name: Cleanup results directory
-        run: |
-          rm -rf ${{ env.RESULTS_DIR }}/*
-          mkdir -p ${{ env.RESULTS_DIR }}
-
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@7f4fc3e22c37d6ff65e88745f38bd3157c663f7c
         with:
           python-version: '3.10'
 
       - name: Cache pip packages
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: ~/.cache/pip
           key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
@@ -97,7 +92,7 @@ jobs:
 
       - name: Cache subconverter image
         id: docker-cache
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: ~/.docker/cache/subconverter.tar
           key: ${{ runner.os }}-docker-subconverter-${{ steps.subconverter-digest.outputs.digest }}
@@ -122,12 +117,12 @@ jobs:
 
       - name: Decode base64 and append to mixed.txt
         run: |
-          # echo "工作路径: $GITHUB_WORKSPACE"
-          # echo "当前路径: $(pwd)"
-          # echo "----------------"
-          # ls -R $GITHUB_WORKSPACE
-          # echo "----------------"
+          set -e
           base64 -d ${{ env.RESULTS_DIR }}/mixed_base64.txt >> ${{ env.RESULTS_DIR }}/mixed.txt
+          if [ ! -s "${{ env.RESULTS_DIR }}/mixed.txt" ]; then
+            echo "::error::Decoded mixed.txt is empty"
+            exit 1
+          fi
 
       - name: Clean mixed.txt content
         run: |
@@ -169,6 +164,19 @@ jobs:
 
           git config --local user.email "actions@github.com"
           git config --local user.name "GitHub Actions"
+
+          # Rebase onto upstream before staging so the commit is created on top of latest HEAD.
+          if ! git diff --quiet -- ${{ env.RESULTS_DIR }} ${{ env.RESOURCE_DIR }}; then
+            git stash push -m "collector-wip" -- ${{ env.RESULTS_DIR }} ${{ env.RESOURCE_DIR }}
+            stashed=1
+          else
+            stashed=0
+          fi
+          git pull --rebase origin "$target_branch"
+          if (( stashed )); then
+            git stash pop
+          fi
+
           git add ${{ env.RESULTS_DIR }}/*.txt ${{ env.RESULTS_DIR }}/*.json ${{ env.RESULTS_DIR }}/*.jsonl
           git add ${{ env.RESOURCE_DIR }}/*.csv
           if git diff --cached --quiet; then
@@ -176,10 +184,9 @@ jobs:
           else
             git commit -m "$(date '+%Y-%m-%d %H:%M:%S') Collected${PARTIAL_BATCH_SUMMARY:+ (partial: $PARTIAL_BATCH_SUMMARY batches failed)}"
           fi
-          git pull --rebase origin "$target_branch"
 
       - name: Push Changes
-        uses: ad-m/github-push-action@master
+        uses: ad-m/github-push-action@7fba72704ad2db819788db8f2d9e7d1dfbebe089
         with:
           branch: ${{ github.ref_name }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
