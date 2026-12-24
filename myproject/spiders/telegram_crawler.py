@@ -10,7 +10,7 @@ from ..items import ProxyItem
 
 
 _SCHEME_START_PATTERN = re.compile(
-    r'(?<![\w-])(?P<scheme>hysteria2|hysteria|vmess|vless|trojan|juicity|tuic|hy2|ss)://',
+    r'(?<![A-Za-z0-9_-])(?P<scheme>hysteria2|hysteria|vmess|vless|trojan|juicity|tuic|hy2|ss)://',
     re.IGNORECASE,
 )
 
@@ -26,11 +26,8 @@ _HARD_URI_BOUNDARY_PATTERN = re.compile(r'[\s<>"#]')
 _CJK_BOUNDARY_PUNCTUATION = frozenset('，。；：！？、【】「」')
 
 
-def _uri_end_variants(candidate: str, has_fragment: bool) -> list[str]:
+def _uri_end_variants(candidate: str) -> list[str]:
     """Return the full URI candidate and, for an ambiguous suffix, one trimmed form."""
-    if has_fragment:
-        return [candidate]
-
     for index, char in enumerate(candidate):
         if char in _CJK_BOUNDARY_PUNCTUATION:
             candidate = candidate[:index + 1]
@@ -204,7 +201,6 @@ class TelegramCrawlerSpider(scrapy.Spider):
             scope = text[start.start():next_start]
             scheme_length = start.end() - start.start()
             boundary = _HARD_URI_BOUNDARY_PATTERN.search(scope[scheme_length:])
-            has_fragment = boundary is not None and scope[scheme_length + boundary.start()] == '#'
             candidate = scope[:scheme_length + boundary.start()] if boundary else scope
 
             if len(candidate) <= scheme_length:
@@ -215,7 +211,7 @@ class TelegramCrawlerSpider(scrapy.Spider):
             if proto == 'vmess':
                 variants = [_clean_vmess(candidate)]
             else:
-                variants = _uri_end_variants(candidate, has_fragment)
+                variants = _uri_end_variants(candidate)
 
             for config in variants:
                 if config:
