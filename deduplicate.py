@@ -28,11 +28,11 @@ def _parse_args(argv=None):
 
 
 def deduplicate_file(input_path, output_path):
-    seen = {}
+    seen: set[str] = set()
     successful_count = 0
     total_urls = 0
 
-    def check_url(row):
+    def check_url(row) -> bool:
         url = row[0].strip()
         response = None
         try:
@@ -45,13 +45,12 @@ def deduplicate_file(input_path, output_path):
                     logger.warning("⚠️ %s is slow (took %.2fs)", url, elapsed)
                 else:
                     logger.info("✅ %s is reachable (took %.2fs)", url, elapsed)
-                return (True, row)
-            else:
-                logger.warning("❌ %s returned %s", url, response.status_code)
-                return (False, row)
+                return True
+            logger.warning("❌ %s returned %s", url, response.status_code)
+            return False
         except RequestException as e:
             logger.error("URLException %s: %s", url, str(e))
-            return (False, row)
+            return False
         finally:
             if response is not None:
                 response.close()
@@ -71,22 +70,23 @@ def deduplicate_file(input_path, output_path):
             for future in as_completed(future_to_index):
                 index = future_to_index[future]
                 try:
-                    reachable[index], _ = future.result()
+                    reachable[index] = future.result()
                 except Exception as exc:
                     logger.error("Unexpected error processing %s: %s", rows[index], exc)
 
     temp_path = f"{output_path}.tmp"
     try:
         with open(temp_path, 'w', newline='', encoding='utf-8') as f:
+            writer = csv.writer(f)
             # 按原始顺序写入去重后的可用内容
             for row, ok in zip(rows, reachable):
                 if not ok:
                     continue
                 url = row[0].strip()
                 if url not in seen:
-                    seen[url] = row
+                    seen.add(url)
                     successful_count += 1
-                    f.write(','.join(row) + '\n')
+                    writer.writerow(row)
         os.replace(temp_path, output_path)
     finally:
         if os.path.exists(temp_path):
@@ -94,25 +94,30 @@ def deduplicate_file(input_path, output_path):
 
     logger.info("✅ Completed %s: %s/%s URLs valid", input_path, successful_count, total_urls)
 
-if __name__ == '__main__':
-    print("Starting deduplication main function process...")
-    args = _parse_args()
+
+def _run_cli(args):
     setup(args.log_level)
-    
     input_path = args.input_file
     output_path = args.output_file
-    
-    # 创建备份
+
+    logger.info("Starting deduplication main function process...")
     backup_path = f"{input_path}.bak"
     shutil.copy2(input_path, backup_path)
-    print(f"Created backup at {backup_path}")
-    
+    logger.info("Created backup at %s", backup_path)
+
     try:
         deduplicate_file(input_path, output_path)
-        print(f"Successfully deduplicated {input_path} -> {output_path}")
-    except Exception as e:
-        print(f"Error during deduplication: {str(e)}")
-        print(f"Restoring from backup {backup_path}")
+    except Exception:
+        logger.exception("Error during deduplication; restoring from backup %s", backup_path)
         shutil.copy2(backup_path, input_path)
         os.remove(backup_path)
+        raise
+    logger.info("Successfully deduplicated %s -> %s", input_path, output_path)
+
+
+if __name__ == '__main__':
+    try:
+        _run_cli(_parse_args())
+    except Exception as exc:
+        logger.error("Deduplication failed: %s", exc)
         sys.exit(1)
