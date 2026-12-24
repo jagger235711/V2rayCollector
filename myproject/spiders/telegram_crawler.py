@@ -11,7 +11,7 @@ from ..items import ProxyItem
 
 
 _SCHEME_START_PATTERN = re.compile(
-    r'(?<![A-Za-z0-9_-])(?P<scheme>hysteria2|hysteria|vmess|vless|trojan|juicity|tuic|hy2|ss)://',
+    r'(?P<scheme>hysteria2|hysteria|vmess|vless|trojan|juicity|tuic|hy2|socks|anytls|ss)://',
     re.IGNORECASE,
 )
 
@@ -42,18 +42,21 @@ def _uri_end_variants(candidate: str) -> list[str]:
 
 
 _BASE64_CHARS = set('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=-_')
+_VMESS_URI_CHARS = _BASE64_CHARS | set('@:?&%~.')
 
 
 def _clean_vmess(s: str) -> str:
-    """vmess 配置为 base64 载荷，截断到首个非 base64 字符"""
+    """vmess 载荷可为 base64 或 user@host:port 形式，截断到首个非 URI 字符"""
     scheme_end = len('vmess://')
     prefix = s[:scheme_end]
     if prefix.lower() != 'vmess://':
         return s
     rest = s[scheme_end:]
+    if not rest or rest[0] in '?#':
+        return ''
     end = 0
     for ch in rest:
-        if ch in _BASE64_CHARS:
+        if ch in _VMESS_URI_CHARS:
             end += 1
         else:
             break
@@ -100,6 +103,8 @@ class TelegramCrawlerSpider(scrapy.Spider):
             'hysteria': 0,
             'tuic': 0,
             'juicity': 0,
+            'socks': 0,
+            'anytls': 0,
         }
         self._crawl_counts: Counter[str] = Counter()
         self._candidate_counts: Counter[str] = Counter()

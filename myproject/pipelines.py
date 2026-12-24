@@ -31,7 +31,7 @@ class ProxyPipeline:
         try:
             for name in (
                 'vmess', 'vless', 'ss', 'trojan', 'hysteria2',
-                'hysteria', 'tuic', 'juicity', 'mixed',
+                'hysteria', 'tuic', 'juicity', 'socks', 'anytls', 'mixed',
             ):
                 self.protocol_files[name] = open(
                     os.path.join(self.results_dir, f'{name}.txt'), 'a'
