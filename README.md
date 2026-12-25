@@ -82,7 +82,7 @@
     ▼
 [5] 转换与测速 (subconverter + clash-speedtest)
     - 先由 subconverter 将 mixed.txt 转换为 Clash YAML (mixed.yaml, target=clash)
-    - 并发测速 (clash-speedtest 只接收本地 mixed.yaml，不做节点转换/重命名；CI 运行时拉取最新 Release；-parallel 8 并行测试节点，-concurrent 32 单节点连接并发，禁用延迟/速度阈值，自动跳过无效/重复节点)
+    - 并发测速 (clash-speedtest 只接收本地 mixed.yaml，不做节点转换/重命名；CI 运行时拉取最新 Release；软件参数由 tool/clash-speedtest.conf 注入：parallel=8 并行测试节点，concurrent=32 单节点连接并发，禁用延迟/速度阈值，自动跳过无效/重复节点)
     - 输出 Clash YAML 结果 (mixed_tested.yaml)
     - 再经 subconverter 转换为最终订阅
     │
@@ -135,6 +135,8 @@ V2rayCollector/
 ├── tool/                              # 辅助脚本（不附带测速二进制）
 │   ├── subconverter_batch.sh          # subconverter 批量处理脚本（TARGET=mixed|clash）
 │   ├── convert_tested.sh              # 测速结果订阅转换脚本
+│   ├── clash-speedtest.conf           # clash-speedtest 软件配置参数（CI 与本地共用）
+│   ├── clash-speedtest.sh             # 读取上述配置并调用 clash-speedtest
 │   └── (subconverter运行在Docker中，clash-speedtest在CI运行时获取)
 │
 ├── deduplicate.py                     # 🔑 URL去重工具
@@ -230,35 +232,27 @@ export INPUT_FILE="$RESULTS_DIR/mixed.txt"
 export TARGET=clash
 export OUTPUT_FILE="$RESULTS_DIR/mixed.yaml"
 bash tool/subconverter_batch.sh
-# 从 https://github.com/faceair/clash-speedtest/releases 下载对应平台的最新二进制
-chmod +x clash-speedtest
-cd results
-# clash-speedtest 只读取本地 mixed.yaml 做测速/过滤，不做节点转换或重命名
-# 对齐旧 singtools 0.2.0：Microsoft 直链同时用于 HEAD 延迟探测与 Range GET 下载；
-# -max-latency 0 -min-download-speed 0 禁用阈值（100% 丢包节点仍剔除），延迟探测超时上限 3s
-# -parallel 8 为节点级并行数，-concurrent 32 为单节点连接并发数
-../clash-speedtest \
-  -c mixed.yaml -output mixed_tested.yaml \
-  -server-url "https://download.microsoft.com/download/2/7/A/27AF1BE6-DD20-4CB4-B154-EBAB8A7D4A7E/officedeploymenttool_18129-20030.exe" \
-  -speed-mode download -f ".+" \
-  -max-latency 0 -min-download-speed 0 \
-  -concurrent 32 -parallel 8 -timeout 10s -rename=false
-cd ..
+# 从 https://github.com/faceair/clash-speedtest/releases 下载对应平台的最新二进制并放入 PATH
+# clash-speedtest 只读取本地 mixed.yaml 做测速/过滤，不做节点转换或重命名；
+# 软件参数统一从 tool/clash-speedtest.conf 注入（与 CI 共用同一份配置）
+bash tool/clash-speedtest.sh tool/clash-speedtest.conf "$RESULTS_DIR/mixed.yaml" "$RESULTS_DIR/mixed_tested.yaml"
 # 再通过 tool/convert_tested.sh 调用 subconverter 生成
 # results/mixed_tested.txt (mixed) 和 results/mixed_tested_clash.yaml (Clash)
 ```
 
 #### 旧 singtools 配置 → clash-speedtest v1.9.0 参数对照
 
-| 旧 `config.json` / CLI | clash-speedtest v1.9.0 | 说明 |
+以下参数统一定义在 `tool/clash-speedtest.conf`（键名为去掉前导 `-` 的上游 flag 名），由 `tool/clash-speedtest.sh` 注入；`-c` / `-output` 由调用方按实际路径传入：
+
+| 旧 `config.json` / CLI | clash-speedtest v1.9.0（`tool/clash-speedtest.conf`） | 说明 |
 |---|---|---|
-| `pingUrl: https://www.gstatic.com/generate_204` | 合并到 `-server-url` 的 HEAD 探测 | `generate_204` 无下载体，不能作为下载源 |
-| `downloadUrl: https://download.microsoft.com/.../officedeploymenttool_18129-20030.exe` | `-server-url "https://download.microsoft.com/.../officedeploymenttool_18129-20030.exe"` | 带 path → 直链模式，HEAD 延迟 + `Range` GET 下载 |
-| `speedtestMode: "all"` | `-speed-mode download` | 仅配置下载 URL，测延迟 + 下载，不测上传 |
-| `filter: "all"` | `-max-latency 0 -min-download-speed 0` | 禁用延迟/速度阈值；100% 丢包节点仍剔除 |
-| `concurrency: 32` | `-concurrent 32` | 单节点下载连接并发 |
-| `timeout: 10` | `-timeout 10s` | 下载超时；延迟探测超时独立且上限 3s |
-| `-f ""`（无协议过滤） | `-f ".+"` | 节点名正则，默认匹配全部 |
+| `pingUrl: https://www.gstatic.com/generate_204` | 合并到 `server-url` 的 HEAD 探测 | `generate_204` 无下载体，不能作为下载源 |
+| `downloadUrl: https://download.microsoft.com/.../officedeploymenttool_18129-20030.exe` | `server-url=https://download.microsoft.com/.../officedeploymenttool_18129-20030.exe` | 带 path → 直链模式，HEAD 延迟 + `Range` GET 下载 |
+| `speedtestMode: "all"` | `speed-mode=download` | 仅配置下载 URL，测延迟 + 下载，不测上传 |
+| `filter: "all"` | `max-latency=0` / `min-download-speed=0` | 禁用延迟/速度阈值；100% 丢包节点仍剔除 |
+| `concurrency: 32` | `concurrent=32` | 单节点下载连接并发 |
+| `timeout: 10` | `timeout=10s` | 下载超时；延迟探测超时独立且上限 3s |
+| `-f ""`（无协议过滤） | `f=.+` | 节点名正则，默认匹配全部 |
 | `-o mixed_tested.json` | `-output mixed_tested.yaml` | 输出改为 Clash YAML |
 | `removeDup: true` / `sortMethod: "speed"` | 内置去重 / 按下载速度降序 | 自动跳过无效/重复节点并排序 |
 | `retryAttempts: 2` / `retryDelay: 5` | 无对应 | v1.9.0 无重试与重试间隔参数 |
@@ -266,7 +260,7 @@ cd ..
 | `bufferSize: 65536` / `detect: false` / `remoteIP: false` | 无对应 | 无缓冲区、探测与远端 IP 开关 |
 | `-e fatal`（日志级别） | 无对应 | v1.9.0 无日志级别选项；无效/重复节点仅 warning 输出，不中断 |
 
-注：`-parallel 8` 为 v1.9.0 新增的节点级并行参数，旧 singtools 无对应。
+注：`parallel=8` 为 v1.9.0 新增的节点级并行参数，旧 singtools 无对应。
 
 ### 方式 2️⃣：GitHub Actions自动运行 (推荐)
 
@@ -315,6 +309,10 @@ https://raw.githubusercontent.com/user/repo/main/subscribe
 ```
 
 每行一个订阅链接。支持base64编码的订阅。
+
+### tool/clash-speedtest.conf
+
+clash-speedtest 的软件配置参数，CI 与本地运行共用。每行 `<上游 flag 名>=<值>`，空行与 `#` 注释会被忽略；值无需引号，由 `tool/clash-speedtest.sh` 逐元素构造 argv（不经过 shell 分词或 `eval`）。`-c` / `-output` 的路径由调用方传入。上游 v1.9.0 不支持独立的软件配置文件，也没有环境变量等价项，因此采用此配置文件 + 加载脚本的方式注入。
 
 ---
 
@@ -429,10 +427,8 @@ trojan://password@domain.com:443?...
 
 - name: Speedtest
   # 缓存二进制，并在运行时解析、拉取 faceair/clash-speedtest 最新 Release
-  clash-speedtest -c mixed.yaml -output mixed_tested.yaml \
-    -server-url "https://download.microsoft.com/download/2/7/A/27AF1BE6-DD20-4CB4-B154-EBAB8A7D4A7E/officedeploymenttool_18129-20030.exe" \
-    -speed-mode download -f ".+" -max-latency 0 -min-download-speed 0 \
-    -concurrent 32 -parallel 8 -timeout 10s -rename=false
+  # 软件参数由 tool/clash-speedtest.conf 注入，输入/输出路径由调用方传入
+  bash tool/clash-speedtest.sh tool/clash-speedtest.conf mixed.yaml mixed_tested.yaml
 
 - name: Commit Changes
   # 提交结果到仓库

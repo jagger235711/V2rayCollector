@@ -199,33 +199,22 @@ jobs:
         run: |
           set -euo pipefail
           # 边界：只把本地已转换的 Clash YAML 交给 clash-speedtest，不传原始链接/base64/订阅 URL；
-          # -rename=false 禁用节点重命名，-output 原生写 Clash YAML，测速工具只做测速与过滤。
+          # 软件参数统一由 tool/clash-speedtest.conf 注入，-rename=false 禁用节点重命名，
+          # -output 原生写 Clash YAML，测速工具只做测速与过滤。
           mixed_yaml="${{ env.RESULTS_DIR }}/mixed.yaml"
+          tested_yaml="${{ env.RESULTS_DIR }}/mixed_tested.yaml"
           if [[ "$mixed_yaml" != /* || ! -f "$mixed_yaml" ]]; then
             echo "::error::clash-speedtest requires a local pre-converted Clash YAML: $mixed_yaml"
             exit 1
           fi
-          # 对齐旧 singtools 0.2.0：Microsoft 直链同时用于 HEAD 延迟探测与 Range GET 下载；
-          # -speed-mode download/-f ".+" 对应 speedtestMode=all/-f ""；-concurrent 32/-timeout 10s 对应 concurrency=32/timeout=10；
-          # -max-latency 0 -min-download-speed 0 对应 filter=all（禁用阈值；100% 丢包节点仍剔除）
-          # 注意：v1.9.0 延迟探测超时上限固定 3s，不受 -timeout 10s 控制；-parallel 8 为节点级并行（旧版无对应）
-          clash-speedtest \
-            -c "$mixed_yaml" \
-            -output "${{ env.RESULTS_DIR }}/mixed_tested.yaml" \
-            -server-url "https://download.microsoft.com/download/2/7/A/27AF1BE6-DD20-4CB4-B154-EBAB8A7D4A7E/officedeploymenttool_18129-20030.exe" \
-            -speed-mode download \
-            -f ".+" \
-            -max-latency 0 \
-            -min-download-speed 0 \
-            -concurrent 32 \
-            -parallel 8 \
-            -timeout 10s \
-            -rename=false
-          if [ ! -s "${{ env.RESULTS_DIR }}/mixed_tested.yaml" ]; then
+          bash "${{ env.TOOLS_DIR }}/clash-speedtest.sh" \
+            "${{ env.TOOLS_DIR }}/clash-speedtest.conf" \
+            "$mixed_yaml" "$tested_yaml"
+          if [ ! -s "$tested_yaml" ]; then
             echo "::error::Missing or empty clash-speedtest output: mixed_tested.yaml"
             exit 1
           fi
-          tested_count="$(yq eval '.proxies | length' "${{ env.RESULTS_DIR }}/mixed_tested.yaml")"
+          tested_count="$(yq eval '.proxies | length' "$tested_yaml")"
           if ! [[ "$tested_count" =~ ^[0-9]+$ ]] || (( tested_count <= 0 )); then
             echo "::error::No tested proxies in mixed_tested.yaml (count=$tested_count)"
             exit 1
