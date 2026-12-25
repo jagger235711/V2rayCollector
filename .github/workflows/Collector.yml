@@ -16,6 +16,11 @@ on:
     # 每天北京时间 06:00 / 12:00 / 18:00 触发（cron 按 UTC 计算）
     - cron: "0 4,10,22 * * *"
 
+# 同一分支上的新运行（手动触发或定时任务）自动取消未完成的旧运行，避免并发写 results/resource
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   V2C_LOG_LEVEL: ${{ inputs.log_level || 'WARNING' }}
   # 输入文件配置
