@@ -82,7 +82,7 @@
     ▼
 [5] 转换与测速 (subconverter + clash-speedtest)
     - 先由 subconverter 将 mixed.txt 转换为 Clash YAML (mixed.yaml, target=clash)
-    - 并发测速 (clash-speedtest 只接收本地 mixed.yaml，不做节点转换/重命名；CI 运行时拉取最新 Release；软件参数由 tool/clash-speedtest.conf 注入：parallel=8 并行测试节点，concurrent=32 单节点连接并发，禁用延迟/速度阈值，自动跳过无效/重复节点)
+    - 并发测速 (clash-speedtest 只接收本地 mixed.yaml，不做节点转换/重命名；CI 运行时拉取最新 Release；软件参数由 tool/clash-speedtest.conf 注入：parallel=32 并行测试节点，concurrent=2 单节点下载连接并发，max-latency=100ms 延迟阈值，min-download-speed=0 禁用速度阈值，自动跳过无效/重复节点)
     - 输出 Clash YAML 结果 (mixed_tested.yaml)
     - 再经 subconverter 转换为最终订阅
     │
@@ -249,9 +249,9 @@ bash tool/clash-speedtest.sh tool/clash-speedtest.conf "$RESULTS_DIR/mixed.yaml"
 | `pingUrl: https://www.gstatic.com/generate_204` | 合并到 `server-url` 的 HEAD 探测 | `generate_204` 无下载体，不能作为下载源 |
 | `downloadUrl: https://download.microsoft.com/.../officedeploymenttool_18129-20030.exe` | `server-url=https://download.microsoft.com/.../officedeploymenttool_18129-20030.exe` | 带 path → 直链模式，HEAD 延迟 + `Range` GET 下载 |
 | `speedtestMode: "all"` | `speed-mode=download` | 仅配置下载 URL，测延迟 + 下载，不测上传 |
-| `filter: "all"` | `max-latency=0` / `min-download-speed=0` | 禁用延迟/速度阈值；100% 丢包节点仍剔除 |
-| `concurrency: 32` | `concurrent=32` | 单节点下载连接并发 |
-| `timeout: 10` | `timeout=10s` | 下载超时；延迟探测超时独立且上限 3s |
+| `filter: "all"` | `max-latency=100ms` / `min-download-speed=0` | 仅禁用速度阈值；延迟 >100ms 或 100% 丢包的节点在下载前剔除（不再完全等价于 `filter=all`） |
+| `concurrency: 32` | `parallel=32` | 节点级并行（实测旧版 `concurrency` 为节点级）；`concurrent=2` 为 v1.9.0 新增的单节点下载连接并发，旧版无对应 |
+| `timeout: 10` | `timeout=5s` | 单连接下载超时；延迟探测超时由 `max-latency` 决定（上限 3s） |
 | `-f ""`（无协议过滤） | `f=.+` | 节点名正则，默认匹配全部 |
 | `-o mixed_tested.json` | `-output mixed_tested.yaml` | 输出改为 Clash YAML |
 | `removeDup: true` / `sortMethod: "speed"` | 内置去重 / 按下载速度降序 | 自动跳过无效/重复节点并排序 |
@@ -260,7 +260,7 @@ bash tool/clash-speedtest.sh tool/clash-speedtest.conf "$RESULTS_DIR/mixed.yaml"
 | `bufferSize: 65536` / `detect: false` / `remoteIP: false` | 无对应 | 无缓冲区、探测与远端 IP 开关 |
 | `-e fatal`（日志级别） | 无对应 | v1.9.0 无日志级别选项；无效/重复节点仅 warning 输出，不中断 |
 
-注：`parallel=8` 为 v1.9.0 新增的节点级并行参数，旧 singtools 无对应。
+注：`concurrent` 为 v1.9.0 新增的单节点下载/上传并发连接参数，旧 singtools 无对应；50MB 下载按 `concurrent` 分片，下不完也按实际字节数/耗时出速度。
 
 ### 方式 2️⃣：GitHub Actions自动运行 (推荐)
 
@@ -506,7 +506,7 @@ docker pull asdlokj1qpi23/subconverter:latest
 **解决方案**：
 - 检查 `mixed.txt` 是否为空，以及 `mixed.yaml` 是否由 subconverter (`target=clash`) 正确生成
 - 确认已下载 `clash-speedtest` 二进制并具有执行权限: `chmod +x clash-speedtest`
-- 检查测速参数（`-server-url`、`-timeout`、`-concurrent`、`-parallel`）是否合适；`-max-latency 0` 仅禁用阈值，延迟探测超时仍上限 3s
+- 检查测速参数（`-server-url`、`-timeout`、`-concurrent`、`-parallel`、`-max-latency`）是否合适；`-max-latency 100ms` 同时作为 HEAD 探测超时，过严会大幅减少存活节点
 - 无法访问 GitHub Releases 时，CI 会拉取上游最新 Release 失败；请检查网络并查看 Actions 下载日志
 
 ### Q4: GitHub Actions执行失败？
