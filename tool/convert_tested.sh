@@ -5,15 +5,15 @@ RESULTS_DIR="${RESULTS_DIR:?}"
 SUBCONVERTER_PORT="${SUBCONVERTER_PORT:-25500}"
 SUBCONVERTER_CONTAINER="${SUBCONVERTER_CONTAINER:-subconverter_container}"
 
-tested_json="${RESULTS_DIR}/mixed_tested.json"
-if [ ! -f "$tested_json" ]; then
-  echo "::error::Missing speedtest result: $tested_json"
+tested_yaml="${RESULTS_DIR}/mixed_tested.yaml"
+if [ ! -f "$tested_yaml" ]; then
+  echo "::error::Missing speedtest result: $tested_yaml"
   exit 1
 fi
 
 convert() {
   local target="$1" output="$2"
-  local url="http://localhost:${SUBCONVERTER_PORT}/sub?target=${target}&url=/subconverter/results/mixed_tested.json"
+  local url="http://localhost:${SUBCONVERTER_PORT}/sub?target=${target}&url=/subconverter/results/mixed_tested.yaml"
   echo "正在请求: $url"
   if ! curl -fsS -o "$output" "$url"; then
     echo "curl failed (target=$target): $(docker exec "$SUBCONVERTER_CONTAINER" ls -l /subconverter/results)"

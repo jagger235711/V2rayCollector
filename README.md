@@ -22,7 +22,7 @@
 - 🕷️ **自动爬取** Telegram频道中的V2ray节点配置
 - 🔗 **汇总处理** 来自多个订阅链接的节点
 - 🧹 **智能去重** 支持并发检测，排除无效和慢速链接
-- ⚡ **高效测速** 使用singtools进行批量节点速度测试
+- ⚡ **高效测速** 使用 clash-speedtest 进行批量节点速度测试（基于 Clash YAML 配置）
 - 🔄 **格式转换** 基于subconverter支持多种订阅格式
 - ⏰ **自动更新** 通过GitHub Actions每天定时运行
 - 📊 **结果分类** 按协议类型分类输出结果
@@ -44,7 +44,7 @@
 | **socks** | SOCKS 代理 |
 | **anytls** | AnyTLS |
 
-各协议分别写入同名 `.txt` 文件；`mixed.txt` 排除 singtools 不兼容的 `socks`、`anytls`、`juicity`。
+各协议分别写入同名 `.txt` 文件；`mixed.txt` 排除 clash-speedtest 不兼容的 `socks`、`anytls`、`juicity`。
 
 ---
 
@@ -80,15 +80,18 @@
     - 清理空行和格式
     │
     ▼
-[5] 节点测速 (singtools)
-    - 并发测速
-    - 输出JSON结果
+[5] 转换与测速 (subconverter + clash-speedtest)
+    - 先由 subconverter 将 mixed.txt 转换为 Clash YAML (mixed.yaml, target=clash)
+    - 并发测速 (clash-speedtest 只接收本地 mixed.yaml，不做节点转换/重命名；CI 运行时拉取最新 Release；-parallel 8 并行测试节点，-concurrent 32 单节点连接并发，禁用延迟/速度阈值，自动跳过无效/重复节点)
+    - 输出 Clash YAML 结果 (mixed_tested.yaml)
+    - 再经 subconverter 转换为最终订阅
     │
     ▼
 输出结果 (results/)
 ├─ mixed.txt                 # 原始混合节点
 ├─ mixed_base64.txt          # subconverter 批次结果
-├─ mixed_tested.json         # 测速结果(JSON)
+├─ mixed.yaml                # 测速输入（Clash YAML）
+├─ mixed_tested.yaml         # 测速输出（Clash YAML）
 ├─ mixed_tested.txt          # 测速后节点（通用格式）
 ├─ mixed_tested_clash.yaml   # 测速后节点（Clash 订阅格式）
 ├─ telegram_raw_text.jsonl   # 爬取的频道原始文本
@@ -122,16 +125,17 @@ V2rayCollector/
 ├── results/                           # 输出结果目录
 │   ├── mixed.txt                      # 混合节点列表
 │   ├── mixed_base64.txt               # subconverter 批次结果
-│   ├── mixed_tested.json              # 测速结果
+│   ├── mixed.yaml                     # 测速输入（Clash YAML）
+│   ├── mixed_tested.yaml              # 测速输出（Clash YAML）
+│   ├── mixed_tested.txt               # 测速后节点（通用格式）
+│   ├── mixed_tested_clash.yaml        # 测速后节点（Clash 订阅格式）
 │   ├── telegram_raw_text.jsonl        # 频道原始文本
 │   └── vmess.txt / vless.txt / ...    # 按协议分类
 │
-├── tool/                              # 第三方工具
-│   ├── speedTest_singtools/           # singtools测速工具
-│   │   ├── singtools                  # 可执行文件
-│   │   └── config.json                # 测速配置
+├── tool/                              # 辅助脚本（不附带测速二进制）
 │   ├── subconverter_batch.sh          # subconverter 批量处理脚本
-│   └── (subconverter运行在Docker中)
+│   ├── convert_tested.sh              # 测速结果订阅转换脚本
+│   └── (subconverter运行在Docker中，clash-speedtest在CI运行时获取)
 │
 ├── deduplicate.py                     # 🔑 URL去重工具
 ├── pyproject.toml                     # 项目配置
@@ -148,6 +152,7 @@ V2rayCollector/
 
 - **Python** 3.10+
 - **Docker** (用于subconverter)
+- **clash-speedtest** (本地运行时从 [faceair/clash-speedtest](https://github.com/faceair/clash-speedtest) 的 Release 下载；CI 自动获取)
 - **Git** (可选，用于版本控制)
 
 ### 安装步骤
@@ -214,14 +219,48 @@ docker run -d --name subconverter \
 # (详见 tool/subconverter_batch.sh)
 ```
 
-#### 步骤 5: 执行测速
+#### 步骤 5: 转换为 Clash YAML 并执行测速
 ```bash
-chmod +x tool/speedTest_singtools/singtools
-tool/speedTest_singtools/singtools test \
-  -i results/mixed.txt \
-  -c tool/speedTest_singtools/config.json \
-  -o results/mixed_tested.json
+# 先由 subconverter (target=clash) 将 results/mixed.txt 转换为本地 Clash YAML
+base64 -w0 results/mixed.txt > results/mixed_b64.txt
+curl -fsSL "http://localhost:25500/sub?target=clash&url=/subconverter/results/mixed_b64.txt" -o results/mixed.yaml
+# 从 https://github.com/faceair/clash-speedtest/releases 下载对应平台的最新二进制
+chmod +x clash-speedtest
+cd results
+# clash-speedtest 只读取本地 mixed.yaml 做测速/过滤，不做节点转换或重命名
+# 对齐旧 singtools 0.2.0：Microsoft 直链同时用于 HEAD 延迟探测与 Range GET 下载；
+# -max-latency 0 -min-download-speed 0 禁用阈值（100% 丢包节点仍剔除），延迟探测超时上限 3s
+# -parallel 8 为节点级并行数，-concurrent 32 为单节点连接并发数
+../clash-speedtest \
+  -c mixed.yaml -output mixed_tested.yaml \
+  -server-url "https://download.microsoft.com/download/2/7/A/27AF1BE6-DD20-4CB4-B154-EBAB8A7D4A7E/officedeploymenttool_18129-20030.exe" \
+  -speed-mode download -f ".+" \
+  -max-latency 0 -min-download-speed 0 \
+  -concurrent 32 -parallel 8 -timeout 10s -rename=false
+cd ..
+# 再通过 tool/convert_tested.sh 调用 subconverter 生成
+# results/mixed_tested.txt (mixed) 和 results/mixed_tested_clash.yaml (Clash)
 ```
+
+#### 旧 singtools 配置 → clash-speedtest v1.9.0 参数对照
+
+| 旧 `config.json` / CLI | clash-speedtest v1.9.0 | 说明 |
+|---|---|---|
+| `pingUrl: https://www.gstatic.com/generate_204` | 合并到 `-server-url` 的 HEAD 探测 | `generate_204` 无下载体，不能作为下载源 |
+| `downloadUrl: https://download.microsoft.com/.../officedeploymenttool_18129-20030.exe` | `-server-url "https://download.microsoft.com/.../officedeploymenttool_18129-20030.exe"` | 带 path → 直链模式，HEAD 延迟 + `Range` GET 下载 |
+| `speedtestMode: "all"` | `-speed-mode download` | 仅配置下载 URL，测延迟 + 下载，不测上传 |
+| `filter: "all"` | `-max-latency 0 -min-download-speed 0` | 禁用延迟/速度阈值；100% 丢包节点仍剔除 |
+| `concurrency: 32` | `-concurrent 32` | 单节点下载连接并发 |
+| `timeout: 10` | `-timeout 10s` | 下载超时；延迟探测超时独立且上限 3s |
+| `-f ""`（无协议过滤） | `-f ".+"` | 节点名正则，默认匹配全部 |
+| `-o mixed_tested.json` | `-output mixed_tested.yaml` | 输出改为 Clash YAML |
+| `removeDup: true` / `sortMethod: "speed"` | 内置去重 / 按下载速度降序 | 自动跳过无效/重复节点并排序 |
+| `retryAttempts: 2` / `retryDelay: 5` | 无对应 | v1.9.0 无重试与重试间隔参数 |
+| `downloadTimeout` / `downloadRetries` / `downloadBufferSize` | 无对应 | 旧 camelCase 键，singtools 0.2.0 实际忽略 |
+| `bufferSize: 65536` / `detect: false` / `remoteIP: false` | 无对应 | 无缓冲区、探测与远端 IP 开关 |
+| `-e fatal`（日志级别） | 无对应 | v1.9.0 无日志级别选项；无效/重复节点仅 warning 输出，不中断 |
+
+注：`-parallel 8` 为 v1.9.0 新增的节点级并行参数，旧 singtools 无对应。
 
 ### 方式 2️⃣：GitHub Actions自动运行 (推荐)
 
@@ -238,9 +277,9 @@ tool/speedTest_singtools/singtools test \
   4. 去重频道列表和订阅链接
   5. 运行Telegram爬虫
   6. 启动subconverter容器并批量处理订阅
-  7. Base64解码转换
-  8. 执行singtools测速
-  9. 生成最终订阅
+  7. Base64解码转换，并通过 subconverter (`target=clash`) 生成 `mixed.yaml`
+  8. 缓存并从上游拉取最新 clash-speedtest Release，仅对本地 `mixed.yaml` 测速/过滤，生成 `mixed_tested.yaml`
+  9. 通过 `tool/convert_tested.sh` 生成最终订阅 (`mixed_tested.txt` / `mixed_tested_clash.yaml`)
   10. 提交结果到仓库
 
 ---
@@ -282,8 +321,10 @@ https://raw.githubusercontent.com/user/repo/main/subscribe
 | 文件 | 说明 | 格式 |
 |------|------|------|
 | `mixed.txt` | 去重后的所有节点 | 纯文本，每行一个节点 |
-| `mixed_tested.json` | 测速后的节点数据 | JSON格式，包含速度、延迟等信息 |
-| `mixed_tested.txt` | 测速通过的节点 | 纯文本 |
+| `mixed.yaml` | 测速输入，由 `mixed.txt` 经 subconverter (`target=clash`) 转换 | Clash YAML |
+| `mixed_tested.yaml` | clash-speedtest 测速输出 | Clash YAML |
+| `mixed_tested.txt` | 测速通过的节点（mixed 格式） | 纯文本 |
+| `mixed_tested_clash.yaml` | 测速通过的节点（Clash 订阅格式） | Clash YAML |
 
 ### 协议分类文件
 
@@ -381,8 +422,11 @@ trojan://password@domain.com:443?...
   docker run subconverter:latest
 
 - name: Speedtest
-  # 使用singtools测速
-  singtools test -i results/mixed.txt -o results/mixed_tested.json
+  # 缓存二进制，并在运行时解析、拉取 faceair/clash-speedtest 最新 Release
+  clash-speedtest -c mixed.yaml -output mixed_tested.yaml \
+    -server-url "https://download.microsoft.com/download/2/7/A/27AF1BE6-DD20-4CB4-B154-EBAB8A7D4A7E/officedeploymenttool_18129-20030.exe" \
+    -speed-mode download -f ".+" -max-latency 0 -min-download-speed 0 \
+    -concurrent 32 -parallel 8 -timeout 10s -rename=false
 
 - name: Commit Changes
   # 提交结果到仓库
@@ -458,9 +502,10 @@ docker pull asdlokj1qpi23/subconverter:latest
 ### Q3: 测速时没有生成结果？
 
 **解决方案**：
-- 检查 `mixed.txt` 是否为空
-- 确认 `singtools` 文件有执行权限: `chmod +x tool/speedTest_singtools/singtools`
-- 检查 `tool/speedTest_singtools/config.json` 配置是否正确
+- 检查 `mixed.txt` 是否为空，以及 `mixed.yaml` 是否由 subconverter (`target=clash`) 正确生成
+- 确认已下载 `clash-speedtest` 二进制并具有执行权限: `chmod +x clash-speedtest`
+- 检查测速参数（`-server-url`、`-timeout`、`-concurrent`、`-parallel`）是否合适；`-max-latency 0` 仅禁用阈值，延迟探测超时仍上限 3s
+- 无法访问 GitHub Releases 时，CI 会拉取上游最新 Release 失败；请检查网络并查看 Actions 下载日志
 
 ### Q4: GitHub Actions执行失败？
 
@@ -479,6 +524,13 @@ CONCURRENT_REQUESTS = 32        # 提高并发数
 DOWNLOAD_DELAY = 0.5            # 降低延迟
 AUTOTHROTTLE_TARGET_CONCURRENCY = 8  # 提高目标并发
 ```
+
+### Q6: 测速工具二进制从哪里获取？需要手动更新吗？
+
+**解决方案**：
+- 仓库不提交测速二进制。CI 会缓存 clash-speedtest，并在每次工作流运行时解析、拉取 [faceair/clash-speedtest](https://github.com/faceair/clash-speedtest) 的最新 Release；上游版本更新时会自动下载新版本，无需手动更新二进制。
+- 本地运行需自行从上游 Releases 下载对应平台的二进制并赋予执行权限。
+- 若下载失败，请确认网络可访问 GitHub Releases，并查看 Actions 日志中的缓存与下载步骤。
 
 ---
 
@@ -543,8 +595,7 @@ AUTOTHROTTLE_TARGET_CONCURRENCY = 8  # 提高目标并发
 
 - **[Scrapy](https://scrapy.org/)** - Python爬虫框架
 - **[subconverter](https://github.com/asdlokj1qpi233/subconverter)** - 订阅格式转换工具
-- **[singtools](https://github.com/Kdwkakcs/singtools)** - 基于sing-box的节点测试工具
-- **[sing-box](https://github.com/SagerNet/sing-box)** - 通用代理平台
+- **[clash-speedtest](https://github.com/faceair/clash-speedtest)** - 基于 Clash YAML 的节点测速工具
 
 ### 相关文档
 
@@ -584,7 +635,7 @@ copies or substantial portions of the Software.
 感谢以下项目和贡献者：
 
 - **[asdlokj1qpi233/subconverter](https://github.com/asdlokj1qpi233/subconverter)** - 强大的订阅转换工具
-- **[Kdwkakcs/singtools](https://github.com/Kdwkakcs/singtools)** - 高效的节点测速工具
+- **[faceair/clash-speedtest](https://github.com/faceair/clash-speedtest)** - 高效的 Clash 节点测速工具
 - **[mrvcoder/V2rayCollector](https://github.com/mrvcoder/V2rayCollector)** - 原始项目灵感来源
 - **所有贡献者和使用者**
 

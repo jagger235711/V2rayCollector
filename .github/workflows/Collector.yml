@@ -129,12 +129,96 @@ jobs:
           mv "${{ env.RESULTS_DIR }}/mixed.txt.tmp" "${{ env.RESULTS_DIR }}/mixed.txt"
           echo "清理后统计：$(wc -l ${{ env.RESULTS_DIR }}/mixed.txt) 行 $(wc -c ${{ env.RESULTS_DIR }}/mixed.txt) 字节"
 
-      - name: Speedtest
+      - name: Resolve clash-speedtest latest release
+        id: clash-speedtest-release
         run: |
-          if [ ! -f "${{ env.RESULTS_DIR }}/mixed.txt" ]; then exit 1; fi
-          chmod +x ${{ env.TOOLS_DIR }}/speedTest_singtools/singtools
-          ${{ env.TOOLS_DIR }}/speedTest_singtools/singtools test -i ${{ env.RESULTS_DIR }}/mixed.txt -c ${{ env.TOOLS_DIR }}/speedTest_singtools/config.json -o ${{ env.RESULTS_DIR }}/mixed_tested.json -e fatal -f ""
-          if [ ! -f "${{ env.RESULTS_DIR }}/mixed_tested.json" ]; then exit 1; fi
+          set -euo pipefail
+          tag="$(curl -fsSL https://api.github.com/repos/faceair/clash-speedtest/releases/latest | jq -r '.tag_name')"
+          if [ -z "$tag" ] || [ "$tag" = "null" ]; then
+            echo "::error::Failed to resolve latest clash-speedtest release tag"
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Cache clash-speedtest binary
+        id: clash-speedtest-cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/clash-speedtest
+          key: ${{ runner.os }}-clash-speedtest-${{ steps.clash-speedtest-release.outputs.tag }}
+
+      - name: Install clash-speedtest
+        run: |
+          set -euo pipefail
+          cache_dir="$HOME/.cache/clash-speedtest"
+          bin="$cache_dir/clash-speedtest"
+          if [ ! -f "$bin" ]; then
+            mkdir -p "$cache_dir"
+            tag="${{ steps.clash-speedtest-release.outputs.tag }}"
+            curl -fsSL "https://github.com/faceair/clash-speedtest/releases/download/${tag}/clash-speedtest_Linux_x86_64.tar.gz" -o "$cache_dir/clash-speedtest.tar.gz"
+            tar -xzf "$cache_dir/clash-speedtest.tar.gz" -C "$cache_dir" clash-speedtest
+            rm -f "$cache_dir/clash-speedtest.tar.gz"
+          fi
+          chmod +x "$bin"
+          sudo install -m 0755 "$bin" /usr/local/bin/clash-speedtest
+          clash-speedtest -v
+
+      - name: Convert raw links to Clash YAML (subconverter, before speedtest)
+        run: |
+          set -euo pipefail
+          # 节点转换全部由 subconverter 完成；clash-speedtest 只读取本地 Clash YAML，不做节点转换。
+          base64 -w0 "${{ env.RESULTS_DIR }}/mixed.txt" > "${{ env.RESULTS_DIR }}/mixed_b64.txt"
+          curl -fsSL "http://localhost:${{ env.SUBCONVERTER_PORT }}/sub?target=clash&url=/subconverter/results/mixed_b64.txt" -o "${{ env.RESULTS_DIR }}/mixed.yaml"
+          if [ ! -s "${{ env.RESULTS_DIR }}/mixed.yaml" ]; then
+            echo "::error::Empty Clash conversion output: mixed.yaml"
+            exit 1
+          fi
+          if ! grep -Eq '^[[:space:]]*proxies:' "${{ env.RESULTS_DIR }}/mixed.yaml"; then
+            echo "::error::Clash conversion output is missing 'proxies:' key"
+            exit 1
+          fi
+          proxies_kind="$(yq eval '.proxies | kind' "${{ env.RESULTS_DIR }}/mixed.yaml")"
+          proxies_count="$(yq eval '.proxies | length' "${{ env.RESULTS_DIR }}/mixed.yaml")"
+          if [[ "$proxies_kind" != "seq" ]] || ! [[ "$proxies_count" =~ ^[0-9]+$ ]] || (( proxies_count <= 0 )); then
+            echo "::error::Pre-converted Clash YAML has no non-empty proxies list: mixed.yaml (kind=$proxies_kind, count=$proxies_count)"
+            exit 1
+          fi
+
+      - name: Speedtest pre-converted Clash YAML (measurement only)
+        run: |
+          set -euo pipefail
+          # 边界：只把本地已转换的 Clash YAML 交给 clash-speedtest，不传原始链接/base64/订阅 URL；
+          # -rename=false 禁用节点重命名，-output 原生写 Clash YAML，测速工具只做测速与过滤。
+          mixed_yaml="${{ env.RESULTS_DIR }}/mixed.yaml"
+          if [[ "$mixed_yaml" != /* || ! -f "$mixed_yaml" ]]; then
+            echo "::error::clash-speedtest requires a local pre-converted Clash YAML: $mixed_yaml"
+            exit 1
+          fi
+          # 对齐旧 singtools 0.2.0：Microsoft 直链同时用于 HEAD 延迟探测与 Range GET 下载；
+          # -speed-mode download/-f ".+" 对应 speedtestMode=all/-f ""；-concurrent 32/-timeout 10s 对应 concurrency=32/timeout=10；
+          # -max-latency 0 -min-download-speed 0 对应 filter=all（禁用阈值；100% 丢包节点仍剔除）
+          # 注意：v1.9.0 延迟探测超时上限固定 3s，不受 -timeout 10s 控制；-parallel 8 为节点级并行（旧版无对应）
+          clash-speedtest \
+            -c "$mixed_yaml" \
+            -output "${{ env.RESULTS_DIR }}/mixed_tested.yaml" \
+            -server-url "https://download.microsoft.com/download/2/7/A/27AF1BE6-DD20-4CB4-B154-EBAB8A7D4A7E/officedeploymenttool_18129-20030.exe" \
+            -speed-mode download \
+            -f ".+" \
+            -max-latency 0 \
+            -min-download-speed 0 \
+            -concurrent 32 \
+            -parallel 8 \
+            -timeout 10s \
+            -rename=false
+          if [ ! -s "${{ env.RESULTS_DIR }}/mixed_tested.yaml" ]; then
+            echo "::error::Missing or empty clash-speedtest output: mixed_tested.yaml"
+            exit 1
+          fi
+          tested_count="$(yq eval '.proxies | length' "${{ env.RESULTS_DIR }}/mixed_tested.yaml")"
+          if ! [[ "$tested_count" =~ ^[0-9]+$ ]] || (( tested_count <= 0 )); then
+            echo "::error::No tested proxies in mixed_tested.yaml (count=$tested_count)"
+            exit 1
+          fi
 
       - name: Convert tested nodes to mixed and Clash
         run: |
