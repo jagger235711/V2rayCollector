@@ -163,12 +163,18 @@ jobs:
           sudo install -m 0755 "$bin" /usr/local/bin/clash-speedtest
           clash-speedtest -v
 
-      - name: Convert raw links to Clash YAML (subconverter, before speedtest)
+      - name: Convert raw links to Clash YAML (concurrent subconverter, before speedtest)
         run: |
           set -euo pipefail
           # 节点转换全部由 subconverter 完成；clash-speedtest 只读取本地 Clash YAML，不做节点转换。
-          base64 -w0 "${{ env.RESULTS_DIR }}/mixed.txt" > "${{ env.RESULTS_DIR }}/mixed_b64.txt"
-          curl -fsSL "http://localhost:${{ env.SUBCONVERTER_PORT }}/sub?target=clash&url=/subconverter/results/mixed_b64.txt" -o "${{ env.RESULTS_DIR }}/mixed.yaml"
+          export RESULTS_DIR="${{ env.RESULTS_DIR }}"
+          export SUBCONVERTER_PORT="${{ env.SUBCONVERTER_PORT }}"
+          export MAX_CONCURRENT="${{ env.MAX_CONCURRENT }}"
+          export MAX_PER_BATCH=100
+          export INPUT_FILE="${{ env.RESULTS_DIR }}/mixed.txt"
+          export TARGET=clash
+          export OUTPUT_FILE="${{ env.RESULTS_DIR }}/mixed.yaml"
+          bash "${{ env.TOOLS_DIR }}/subconverter_batch.sh"
           if [ ! -s "${{ env.RESULTS_DIR }}/mixed.yaml" ]; then
             echo "::error::Empty Clash conversion output: mixed.yaml"
             exit 1

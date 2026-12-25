@@ -133,7 +133,7 @@ V2rayCollector/
 │   └── vmess.txt / vless.txt / ...    # 按协议分类
 │
 ├── tool/                              # 辅助脚本（不附带测速二进制）
-│   ├── subconverter_batch.sh          # subconverter 批量处理脚本
+│   ├── subconverter_batch.sh          # subconverter 批量处理脚本（TARGET=mixed|clash）
 │   ├── convert_tested.sh              # 测速结果订阅转换脚本
 │   └── (subconverter运行在Docker中，clash-speedtest在CI运行时获取)
 │
@@ -221,9 +221,15 @@ docker run -d --name subconverter \
 
 #### 步骤 5: 转换为 Clash YAML 并执行测速
 ```bash
-# 先由 subconverter (target=clash) 将 results/mixed.txt 转换为本地 Clash YAML
-base64 -w0 results/mixed.txt > results/mixed_b64.txt
-curl -fsSL "http://localhost:25500/sub?target=clash&url=/subconverter/results/mixed_b64.txt" -o results/mixed.yaml
+# 先由并发 subconverter (TARGET=clash) 将 results/mixed.txt 批量转换为本地 Clash YAML
+export RESULTS_DIR="$(pwd)/results"
+export SUBCONVERTER_CONTAINER=subconverter
+export SUBCONVERTER_PORT=25500
+export MAX_PER_BATCH=100
+export INPUT_FILE="$RESULTS_DIR/mixed.txt"
+export TARGET=clash
+export OUTPUT_FILE="$RESULTS_DIR/mixed.yaml"
+bash tool/subconverter_batch.sh
 # 从 https://github.com/faceair/clash-speedtest/releases 下载对应平台的最新二进制
 chmod +x clash-speedtest
 cd results

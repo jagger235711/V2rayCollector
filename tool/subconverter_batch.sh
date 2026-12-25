@@ -6,15 +6,34 @@ CONTAINER_PORT="${SUBCONVERTER_PORT:-25500}"
 HOST_PORT="${SUBCONVERTER_PORT:-25500}"
 IMAGE_NAME="asdlokj1qpi23/subconverter:latest"
 RESULT_DIR="${RESULTS_DIR:?}"
-RESOURCE_FILE="${RESOURCE_DIR:?}/subList.csv"
-RESULT_FILE="${RESULT_DIR}/mixed_base64.txt"
+TARGET="${TARGET:-mixed}"  # mixed: 订阅 URL 批处理；clash: 本地原始节点链接 → Clash YAML
 MAX_PER_BATCH="${MAX_PER_BATCH:-5}"
 MAX_CONCURRENT="${MAX_CONCURRENT:-5}"  # 并发处理的最大批次数
 
-docker run --pull=never -d --name $CONTAINER_NAME --restart=always \
-  -v "$RESULT_DIR:/subconverter/results" \
-  -p ${HOST_PORT}:${CONTAINER_PORT} \
-  $IMAGE_NAME
+case "$TARGET" in
+  mixed)
+    RESOURCE_DIR="${RESOURCE_DIR:?}"
+    INPUT_FILE="${INPUT_FILE:-${RESOURCE_DIR}/subList.csv}"
+    OUTPUT_FILE="${OUTPUT_FILE:-${RESULT_DIR}/mixed_base64.txt}"
+    ;;
+  clash)
+    INPUT_FILE="${INPUT_FILE:-${RESULT_DIR}/mixed.txt}"
+    OUTPUT_FILE="${OUTPUT_FILE:-${RESULT_DIR}/mixed.yaml}"
+    ;;
+  *)
+    echo "::error::Unsupported TARGET: $TARGET (expected mixed or clash)"
+    exit 1
+    ;;
+esac
+
+if docker ps --format '{{.Names}}' | grep -qx "$CONTAINER_NAME"; then
+  echo "♻️ subconverter 容器已运行: $CONTAINER_NAME"
+else
+  docker run --pull=never -d --name $CONTAINER_NAME --restart=always \
+    -v "$RESULT_DIR:/subconverter/results" \
+    -p ${HOST_PORT}:${CONTAINER_PORT} \
+    $IMAGE_NAME
+fi
 
 echo "等待 subconverter 启动..."
 for i in {1..30}; do
@@ -29,17 +48,19 @@ for i in {1..30}; do
   fi
 done
 
-if [ ! -f "$RESOURCE_FILE" ]; then
-  echo "❌ 资源文件不存在: $RESOURCE_FILE"
+if [ ! -f "$INPUT_FILE" ]; then
+  echo "❌ 输入文件不存在: $INPUT_FILE"
   exit 1
 fi
 
 echo "读取资源列表..."
-mapfile -t links < "$RESOURCE_FILE"
+mapfile -t links < "$INPUT_FILE"
 links=("${links[@]%$'\r'}")  # 兼容 CRLF 输入，避免 %0D 进入订阅 URL
 total=${#links[@]}
-echo "" > "$RESULT_FILE"
-TMP_BATCH_DIR=$(mktemp -d)
+echo "" > "$OUTPUT_FILE"
+# 临时批次目录必须落在容器挂载目录内，subconverter 才能通过 /subconverter/results/... 读取本地批次文件
+TMP_BATCH_DIR=$(mktemp -d "${RESULT_DIR}/subconverter_batches.XXXXXX")
+trap 'rm -rf "$TMP_BATCH_DIR"' EXIT
 declare -A pid_to_batch
 failed_batches=()
 
@@ -47,12 +68,21 @@ process_batch() {
   local index=$1
   shift
   local batch=("$@")
-  local batch_url
-  batch_url=$(IFS='|'; echo "${batch[*]}")
-  local encoded_urls
-  encoded_urls=$(python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe="|"))' "$batch_url")
-  local request_url="http://localhost:${HOST_PORT}/sub?target=mixed&url=$encoded_urls"
-  local temp_file="${TMP_BATCH_DIR}/batch_${index}.txt"
+  local request_url temp_file
+
+  if [ "$TARGET" = "mixed" ]; then
+    local batch_url
+    batch_url=$(IFS='|'; echo "${batch[*]}")
+    local encoded_urls
+    encoded_urls=$(python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe="|"))' "$batch_url")
+    request_url="http://localhost:${HOST_PORT}/sub?target=mixed&url=$encoded_urls"
+    temp_file="${TMP_BATCH_DIR}/batch_${index}.txt"
+  else
+    printf '%s\n' "${batch[@]}" > "${TMP_BATCH_DIR}/batch_${index}.txt"
+    base64 -w0 "${TMP_BATCH_DIR}/batch_${index}.txt" > "${TMP_BATCH_DIR}/batch_${index}.b64"
+    request_url="http://localhost:${HOST_PORT}/sub?target=clash&url=/subconverter/results/$(basename "$TMP_BATCH_DIR")/batch_${index}.b64"
+    temp_file="${TMP_BATCH_DIR}/out_${index}.yaml"
+  fi
 
   echo "🔧 批次 $index 请求: $request_url"
 
@@ -113,22 +143,40 @@ ok_batches=$((total_batches - ${#failed_batches[@]}))
 echo "📊 批次结果: 成功 $ok_batches / $total_batches，失败 ${#failed_batches[@]}"
 if (( ${#failed_batches[@]} == total_batches )); then
   echo "::error::All $total_batches batches failed; no results to commit"
-  rm -rf "$TMP_BATCH_DIR"
   exit 1
 fi
 if (( ${#failed_batches[@]} > 0 )); then
   failed_list=$(printf '%s\n' "${failed_batches[@]}" | sort -n | paste -sd, -)
   echo "::warning::${#failed_batches[@]}/$total_batches batches failed: $failed_list"
   {
-    echo "### Subconverter 批次结果"
+    echo "### Subconverter 批次结果（$TARGET）"
     echo "- 成功：$ok_batches / $total_batches"
     echo "- 失败：${#failed_batches[@]}（批次 $failed_list）"
-  } >> "$GITHUB_STEP_SUMMARY"
-  echo "PARTIAL_BATCH_SUMMARY=${#failed_batches[@]}/${total_batches}" >> "$GITHUB_ENV"
+  } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+  partial_note="${#failed_batches[@]}/${total_batches}"
+  if [ -n "${PARTIAL_BATCH_SUMMARY:-}" ]; then
+    partial_note="${PARTIAL_BATCH_SUMMARY} + ${partial_note}"
+  fi
+  echo "PARTIAL_BATCH_SUMMARY=${partial_note}" >> "${GITHUB_ENV:-/dev/null}"
 fi
 
 echo "🧩 合并所有批次结果"
-sort -V "${TMP_BATCH_DIR}"/batch_*.txt >> "$RESULT_FILE"
-rm -rf "$TMP_BATCH_DIR"
+if [ "$TARGET" = "mixed" ]; then
+  sort -V "${TMP_BATCH_DIR}"/batch_*.txt >> "$OUTPUT_FILE"
+else
+  # 按批号自然序合并各批次 Clash YAML 的 proxies 列表（yq 已在 CI 中使用，无需新增 Python 依赖）
+  yq_files=()
+  for ((n = 1; n <= total_batches; n++)); do
+    batch_out="${TMP_BATCH_DIR}/out_${n}.yaml"
+    if [ -f "$batch_out" ]; then
+      yq_files+=("$batch_out")
+    fi
+  done
+  if (( ${#yq_files[@]} > 0 )); then
+    yq eval-all '. as $item ireduce ({}; .proxies += ($item.proxies // []))' "${yq_files[@]}" > "$OUTPUT_FILE"
+  else
+    echo 'proxies: []' > "$OUTPUT_FILE"
+  fi
+fi
 
-echo "🎉 所有处理完成，结果文件: $RESULT_FILE"
+echo "🎉 所有处理完成，结果文件: $OUTPUT_FILE"
