@@ -59,7 +59,7 @@
 [1] URL有效性检测 (deduplicate.py)
     - 并发检测 (10个线程)
     - 超时检测 (5秒)
-    - 慢速检测 (>1秒)
+    - 慢速检测 (>1秒仅告警)
     │
     ▼
 [2] Telegram爬虫 (Scrapy + telegram_crawler.py)
@@ -96,7 +96,6 @@
 ├─ mixed_tested_clash.yaml   # 测速后节点（Clash 订阅格式）
 ├─ telegram_raw_text.jsonl   # 爬取的频道原始文本
 ├─ vmess.txt/vless.txt/...   # 按协议分类
-备份文件 (*.bak) 位于 resource/
 ```
 
 ---
@@ -119,8 +118,7 @@ V2rayCollector/
 │
 ├── resource/                          # 配置资源文件
 │   ├── channels.csv                   # Telegram频道列表
-│   ├── subList.csv                    # 订阅链接列表
-│   └── *.bak                          # 去重前备份文件
+│   └── subList.csv                    # 订阅链接列表
 │
 ├── results/                           # 输出结果目录
 │   ├── mixed.txt                      # 混合节点列表
@@ -340,24 +338,18 @@ clash-speedtest 的软件配置参数，CI 与本地运行共用。每行 `<上�
 | `mixed.txt` | 除 `socks`、`anytls`、`juicity` 外的所有节点 |
 | `telegram_raw_text.jsonl` | 爬取的频道原始文本 |
 
-### 备份文件
-
-- `resource/*.bak` - 去重前的备份文件，用于恢复
-
 ---
 
 ## 🔧 核心模块详解
 
 ### 1. `deduplicate.py` - URL有效性检测
 
-**功能**：并发检测URL可用性，排除无效和慢速链接
+**功能**：并发检测URL可用性，排除无效链接；慢速链接仅告警
 
 **特点**：
 - 🧵 并发处理 (10个线程)
 - ⏱️ 5秒超时检测
-- 🐌 慢速检测 (>1秒视为慢)
-- 💾 自动备份 (.bak文件)
-- 🔄 失败恢复机制
+- 🐌 慢速检测 (>1秒仅告警)
 
 **使用**：
 ```bash
@@ -415,7 +407,7 @@ trojan://password@domain.com:443?...
 ```yaml
 - name: Deduplicate URLs
   # 并发检测URL有效性
-  python deduplicate.py resource/subList.csv
+  python deduplicate.py resource/subList.csv resource/subList.csv
 
 - name: Run Scrapy spider
   # 爬取Telegram频道

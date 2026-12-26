@@ -2,11 +2,11 @@ import argparse
 import csv
 import logging
 import os
-import requests
-import shutil
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
+
+import requests
 from requests.exceptions import RequestException
 
 from myproject.log import setup
@@ -97,22 +97,9 @@ def deduplicate_file(input_path, output_path):
 
 def _run_cli(args):
     setup(args.log_level)
-    input_path = args.input_file
-    output_path = args.output_file
-
     logger.info("Starting deduplication main function process...")
-    backup_path = f"{input_path}.bak"
-    shutil.copy2(input_path, backup_path)
-    logger.info("Created backup at %s", backup_path)
-
-    try:
-        deduplicate_file(input_path, output_path)
-    except Exception:
-        logger.exception("Error during deduplication; restoring from backup %s", backup_path)
-        shutil.copy2(backup_path, input_path)
-        os.remove(backup_path)
-        raise
-    logger.info("Successfully deduplicated %s -> %s", input_path, output_path)
+    deduplicate_file(args.input_file, args.output_file)
+    logger.info("Successfully deduplicated %s -> %s", args.input_file, args.output_file)
 
 
 if __name__ == '__main__':
