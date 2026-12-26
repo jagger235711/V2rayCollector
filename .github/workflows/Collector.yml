@@ -138,15 +138,16 @@ jobs:
         id: clash-speedtest-release
         run: |
           set -euo pipefail
-          tag="$(curl -fsSL \
+          if tag="$(curl -fsSL \
             -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
             -H "Accept: application/vnd.github+json" \
-            https://api.github.com/repos/faceair/clash-speedtest/releases/latest | jq -r '.tag_name')"
-          if [ -z "$tag" ] || [ "$tag" = "null" ]; then
-            echo "::error::Failed to resolve latest clash-speedtest release tag"
-            exit 1
+            https://api.github.com/repos/faceair/clash-speedtest/releases/latest | jq -r '.tag_name')" \
+            && [ -n "$tag" ] && [ "$tag" != "null" ]; then
+            echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Failed to resolve latest clash-speedtest release tag; falling back to cached binary"
+            echo "tag=" >> "$GITHUB_OUTPUT"
           fi
-          echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
       - name: Cache clash-speedtest binary
         id: clash-speedtest-cache
@@ -154,18 +155,31 @@ jobs:
         with:
           path: ~/.cache/clash-speedtest
           key: ${{ runner.os }}-clash-speedtest-${{ steps.clash-speedtest-release.outputs.tag }}
+          restore-keys: |
+            ${{ runner.os }}-clash-speedtest-
 
       - name: Install clash-speedtest
         run: |
           set -euo pipefail
           cache_dir="$HOME/.cache/clash-speedtest"
           bin="$cache_dir/clash-speedtest"
-          if [ ! -f "$bin" ]; then
-            mkdir -p "$cache_dir"
-            tag="${{ steps.clash-speedtest-release.outputs.tag }}"
-            curl -fsSL "https://github.com/faceair/clash-speedtest/releases/download/${tag}/clash-speedtest_Linux_x86_64.tar.gz" -o "$cache_dir/clash-speedtest.tar.gz"
-            tar -xzf "$cache_dir/clash-speedtest.tar.gz" -C "$cache_dir" clash-speedtest
-            rm -f "$cache_dir/clash-speedtest.tar.gz"
+          tag="${{ steps.clash-speedtest-release.outputs.tag }}"
+          cached_version=""
+          if [ -x "$bin" ]; then
+            cached_version="$("$bin" -v 2>/dev/null | sed -nE 's/^clash-speedtest version ([^ ]+).*/\1/p' || true)"
+          fi
+          if [ -n "$tag" ]; then
+            if [ "$cached_version" != "${tag#v}" ]; then
+              mkdir -p "$cache_dir"
+              curl -fsSL "https://github.com/faceair/clash-speedtest/releases/download/${tag}/clash-speedtest_Linux_x86_64.tar.gz" -o "$cache_dir/clash-speedtest.tar.gz"
+              tar -xzf "$cache_dir/clash-speedtest.tar.gz" -C "$cache_dir" clash-speedtest
+              rm -f "$cache_dir/clash-speedtest.tar.gz"
+            fi
+          elif [ -x "$bin" ] && [ -n "$cached_version" ]; then
+            echo "::warning::Using cached clash-speedtest version $cached_version (latest tag unavailable)"
+          else
+            echo "::error::Latest tag unavailable and no usable cached clash-speedtest binary"
+            exit 1
           fi
           chmod +x "$bin"
           sudo install -m 0755 "$bin" /usr/local/bin/clash-speedtest
