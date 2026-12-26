@@ -149,9 +149,9 @@ jobs:
             echo "tag=" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Cache clash-speedtest binary
+      - name: Restore clash-speedtest binary cache
         id: clash-speedtest-cache
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: ~/.cache/clash-speedtest
           key: ${{ runner.os }}-clash-speedtest-${{ steps.clash-speedtest-release.outputs.tag }}
@@ -184,6 +184,13 @@ jobs:
           chmod +x "$bin"
           sudo install -m 0755 "$bin" /usr/local/bin/clash-speedtest
           clash-speedtest -v
+
+      - name: Save clash-speedtest binary cache
+        if: ${{ steps.clash-speedtest-release.outputs.tag != '' }}
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ~/.cache/clash-speedtest
+          key: ${{ runner.os }}-clash-speedtest-${{ steps.clash-speedtest-release.outputs.tag }}
 
       - name: Convert raw links to Clash YAML (concurrent subconverter, before speedtest)
         run: |
