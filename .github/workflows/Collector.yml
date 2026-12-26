@@ -138,7 +138,10 @@ jobs:
         id: clash-speedtest-release
         run: |
           set -euo pipefail
-          tag="$(curl -fsSL https://api.github.com/repos/faceair/clash-speedtest/releases/latest | jq -r '.tag_name')"
+          tag="$(curl -fsSL \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/faceair/clash-speedtest/releases/latest | jq -r '.tag_name')"
           if [ -z "$tag" ] || [ "$tag" = "null" ]; then
             echo "::error::Failed to resolve latest clash-speedtest release tag"
             exit 1
