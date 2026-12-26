@@ -5,10 +5,13 @@ import os
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
 
 import requests
 from requests.exceptions import RequestException
 
+# 允许直接以 python tool/deduplicate.py 运行时导入共享日志配置
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from myproject.log import setup
 
 logger = logging.getLogger(__name__)

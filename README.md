@@ -56,7 +56,7 @@
 └─ 订阅链接 (subList.csv)
     │
     ▼
-[1] URL有效性检测 (deduplicate.py)
+[1] URL有效性检测 (tool/deduplicate.py)
     - 并发检测 (10个线程)
     - 超时检测 (5秒)
     - 慢速检测 (>1秒仅告警)
@@ -131,13 +131,13 @@ V2rayCollector/
 │   └── vmess.txt / vless.txt / ...    # 按协议分类
 │
 ├── tool/                              # 辅助脚本（不附带测速二进制）
+│   ├── deduplicate.py                 # URL 有效性检测与去重工具
 │   ├── subconverter_batch.sh          # subconverter 批量处理脚本（TARGET=mixed|clash）
 │   ├── convert_tested.sh              # 测速结果订阅转换脚本
 │   ├── clash-speedtest.conf           # clash-speedtest 软件配置参数（CI 与本地共用）
 │   ├── clash-speedtest.sh             # 读取上述配置并调用 clash-speedtest
 │   └── (subconverter运行在Docker中，clash-speedtest在CI运行时获取)
 │
-├── deduplicate.py                     # 🔑 URL去重工具
 ├── pyproject.toml                     # 项目配置
 ├── requirements.txt                   # Python依赖
 ├── scrapy.cfg                         # Scrapy配置
@@ -196,8 +196,8 @@ https://another.example.com/sub/abc
 
 #### 步骤 1: 去重输入列表
 ```bash
-python deduplicate.py resource/channels.csv resource/channels.csv
-python deduplicate.py resource/subList.csv resource/subList.csv
+python tool/deduplicate.py resource/channels.csv resource/channels.csv
+python tool/deduplicate.py resource/subList.csv resource/subList.csv
 ```
 
 #### 步骤 2: 运行Telegram爬虫
@@ -342,7 +342,7 @@ clash-speedtest 的软件配置参数，CI 与本地运行共用。每行 `<上�
 
 ## 🔧 核心模块详解
 
-### 1. `deduplicate.py` - URL有效性检测
+### 1. `tool/deduplicate.py` - URL有效性检测
 
 **功能**：并发检测URL可用性，排除无效链接；慢速链接仅告警
 
@@ -353,12 +353,12 @@ clash-speedtest 的软件配置参数，CI 与本地运行共用。每行 `<上�
 
 **使用**：
 ```bash
-python deduplicate.py <input_file> <output_file>
+python tool/deduplicate.py <input_file> <output_file>
 ```
 
 **示例**：
 ```bash
-python deduplicate.py resource/subList.csv resource/subList.csv
+python tool/deduplicate.py resource/subList.csv resource/subList.csv
 ```
 
 ### 2. `telegram_crawler.py` - Telegram爬虫
@@ -407,7 +407,7 @@ trojan://password@domain.com:443?...
 ```yaml
 - name: Deduplicate URLs
   # 并发检测URL有效性
-  python deduplicate.py resource/subList.csv resource/subList.csv
+  python tool/deduplicate.py resource/subList.csv resource/subList.csv
 
 - name: Run Scrapy spider
   # 爬取Telegram频道

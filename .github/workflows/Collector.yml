@@ -74,9 +74,9 @@ jobs:
 
       - name: Deduplicate URLs
         run: |
-          python deduplicate.py ${{ env.RESOURCE_DIR }}/subList.csv ${{ env.RESOURCE_DIR }}/subList.csv
+          python tool/deduplicate.py ${{ env.RESOURCE_DIR }}/subList.csv ${{ env.RESOURCE_DIR }}/subList.csv
           echo "去重完成，处理了 $(wc -l < ${{ env.RESOURCE_DIR }}/subList.csv) 个URL"
-          python deduplicate.py ${{ env.RESOURCE_DIR }}/channels.csv ${{ env.RESOURCE_DIR }}/channels.csv
+          python tool/deduplicate.py ${{ env.RESOURCE_DIR }}/channels.csv ${{ env.RESOURCE_DIR }}/channels.csv
           echo "去重完成，处理了 $(wc -l < ${{ env.RESOURCE_DIR }}/channels.csv) 个URL"
 
       - name: Run Scrapy spider

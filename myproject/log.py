@@ -16,5 +16,5 @@ def log_level(cli_level: str | None = None) -> str:
 
 
 def setup(level: str | None = None) -> None:
-    """为独立脚本（deduplicate.py）初始化 root logger。"""
+    """为独立脚本（tool/deduplicate.py）初始化 root logger。"""
     logging.basicConfig(level=log_level(level), format=_LOG_FORMAT, datefmt=_DATE_FORMAT)
