@@ -280,8 +280,14 @@ jobs:
             git stash pop
           fi
 
-          git add ${{ env.RESULTS_DIR }}/*.txt ${{ env.RESULTS_DIR }}/*.yaml ${{ env.RESULTS_DIR }}/*.json
-          git add ${{ env.RESOURCE_DIR }}/*.csv
+          shopt -s nullglob
+          # results 是纯产物目录：整目录提交（含新增与删除），不再按后缀枚举
+          git add -A -- "${{ env.RESULTS_DIR }}/"
+          # resource 是输入列表：仅在 csv 有实际改动时提交，不碰 .bak 备份
+          resource_csv=( "${{ env.RESOURCE_DIR }}/"*.csv )
+          if (( ${#resource_csv[@]} )) && ! git diff --quiet -- "${resource_csv[@]}"; then
+            git add -u -- "${resource_csv[@]}"
+          fi
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
