@@ -5,491 +5,503 @@ mode: Rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-  - {name: US 001 | ⬇️ 40.73MB/s, server: 141.193.213.21, port: 2053, type: vless, uuid: 8ccfaee8-d991-4218-8062-63c7a13c45e4, tls: true, servername: F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev}}}
-  - {name: US 002 | ⬇️ 30.95MB/s, server: 8.6.112.0, port: 443, type: vless, uuid: 320d3e8e-59d7-4389-90cf-da4a9be248bf, tls: true, servername: worker3.gogimi1942.workers.dev, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: worker3.gogimi1942.workers.dev}}}
-  - {name: US 003 | ⬇️ 30.77MB/s, server: www.wto.org, port: 8443, type: trojan, password: ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f, sni: jiangjc.pages.dev, skip-cert-verify: false, network: ws, ws-opts: {path: "%2F", headers: {Host: jiangjc.pages.dev}}}
-  - {name: US 004 | ⬇️ 29.15MB/s, server: fu.baiproxy.us.ci, port: 2087, type: vless, uuid: 55d9ec38-1b8a-454b-981a-6acfe8f56d8c, tls: true, client-fingerprint: qq, network: ws, ws-opts: {path: "/?ed=2560", headers: {Host: fu.baiproxy.us.ci}}}
-  - {name: US 005 | ⬇️ 28.47MB/s, server: 76.9.109.18, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: CA 001 | ⬇️ 27.78MB/s, server: saas.sin.fan, port: 443, type: vless, uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec, tls: true, servername: vp22.1145678.xyz, client-fingerprint: android, network: ws, ws-opts: {path: /playlist, headers: {Host: vp22.1145678.xyz}}}
-  - {name: US 006 | ⬇️ 27.73MB/s, server: 76.9.109.9, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US 007 | ⬇️ 25.95MB/s, server: 76.9.109.63, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US 008 | ⬇️ 25.51MB/s, server: 172.66.157.141, port: 2083, type: vless, uuid: d21d1bf2-206a-41c6-a40c-49bdd1f6f3be, tls: true, servername: net-bridge-c9d0c4-gw.prod-relay-3c3937.workers.dev, client-fingerprint: chrome, network: ws, ws-opts: {path: /c216a10ece89acba, headers: {Host: net-bridge-c9d0c4-gw.prod-relay-3c3937.workers.dev}}}
-  - {name: US 009 | ⬇️ 23.56MB/s, server: 76.9.109.45, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US 010 | ⬇️ 23.03MB/s, server: 15.204.97.219, port: 23576, type: vless, uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5, tls: true, flow: xtls-rprx-vision, reality-opts: {public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s, short-id: "01" }, servername: fuck.rkn, client-fingerprint: chrome, network: tcp}
-  - {name: US 011 | ⬇️ 22.86MB/s, server: 76.9.109.72, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US 012 | ⬇️ 22.82MB/s, server: 76.9.109.54, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US 013 | ⬇️ 22.80MB/s, server: 76.9.109.27, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US 014 | ⬇️ 22.46MB/s, server: 76.9.109.81, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US 015 | ⬇️ 20.75MB/s, server: 163.192.11.87, port: 2086, type: vmess, uuid: d42471c0-1e0a-49f2-888c-3629869e4d78, alterId: 0, cipher: auto, tls: false, network: ws, ws-opts: {path: /d42471c0-1e0a-49f2-888c-3629869e4d78-vm, headers: {Host: www.bing.com}}}
-  - {name: US 016 | ⬇️ 20.68MB/s, server: 66.163.114.246, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US 017 | ⬇️ 20.43MB/s, server: 176.116.34.7, port: 52014, type: vless, uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3, tls: true, flow: xtls-rprx-vision, reality-opts: {public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s, short-id: "d4b7e8c1a9f2b3e5" }, servername: cloudflare.com, client-fingerprint: firefox, network: tcp}
-  - {name: GB 001 | ⬇️ 20.18MB/s, server: 185.122.130.9, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US 018 | ⬇️ 19.71MB/s, server: 69.10.173.62, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US 019 | ⬇️ 18.87MB/s, server: 38.65.92.161, port: 22707, type: vless, uuid: 469739d2-5bac-4955-86b2-08d48b810441, tls: true, flow: xtls-rprx-vision, reality-opts: {public-key: R_CCwN5zf2CiYJ3QvrysK8eukBNiRTTpbzw-KzPYAE4, short-id: "2bec4cf2" }, servername: apple.com, client-fingerprint: chrome, network: tcp}
-  - {name: US 020 | ⬇️ 18.29MB/s, server: 107.151.182.253, port: 8080, type: ss, cipher: rc4-md5, password: 14fFPrbezE3HDZzsMOr6}
-  - {name: US 021 | ⬇️ 18.02MB/s, server: 158.173.4.9, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US 022 | ⬇️ 15.96MB/s, server: 169.197.142.68, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US 023 | ⬇️ 15.85MB/s, server: 158.173.4.209, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US 024 | ⬇️ 15.38MB/s, server: 45.43.206.61, port: 52014, type: vless, uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3, tls: true, flow: xtls-rprx-vision, reality-opts: {public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s, short-id: "d4b7e8c1a9f2b3e5" }, servername: cloudflare.com, client-fingerprint: chrome, network: tcp}
-  - {name: US 025 | ⬇️ 14.68MB/s, server: 173.244.56.9, port: 443, type: ss, cipher: aes-128-gcm, password: shadowsocks}
-  - {name: US 026 | ⬇️ 13.30MB/s, server: 40.27.216.27, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US 027 | ⬇️ 12.87MB/s, server: 40.27.216.54, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US 028 | ⬇️ 12.71MB/s, server: 188.208.49.18, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US 029 | ⬇️ 12.08MB/s, server: 158.173.6.209, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US 030 | ⬇️ 11.98MB/s, server: 152.233.5.163, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US 031 | ⬇️ 11.97MB/s, server: 104.21.66.69, port: 443, type: vless, uuid: 3e622f73-d655-4d71-911a-d8b9b2a57e98, tls: true, alpn: [http/1.1], servername: god.vahidedr.workers.dev, client-fingerprint: chrome, network: ws, ws-opts: {path: "/?ed=2048", headers: {Host: god.vahidedr.workers.dev}}}
-  - {name: US 032 | ⬇️ 11.91MB/s, server: 15.204.97.216, port: 23576, type: vless, uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5, tls: true, flow: xtls-rprx-vision, reality-opts: {public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s}, servername: fuck.rkn, client-fingerprint: random, network: tcp}
-  - {name: US 033 | ⬇️ 11.58MB/s, server: 40.27.216.63, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US 034 | ⬇️ 11.46MB/s, server: 40.27.216.9, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: CA 002 | ⬇️ 11.38MB/s, server: 178.93.212.36, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: CA 003 | ⬇️ 11.36MB/s, server: 178.93.212.189, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: CA 004 | ⬇️ 11.32MB/s, server: 178.93.212.45, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US 035 | ⬇️ 11.31MB/s, server: 40.27.216.81, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US 036 | ⬇️ 11.26MB/s, server: 176.116.32.9, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: CA 005 | ⬇️ 11.25MB/s, server: 178.93.212.234, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US 037 | ⬇️ 11.20MB/s, server: 40.27.216.45, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: CA 006 | ⬇️ 11.14MB/s, server: 178.93.212.126, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US 038 | ⬇️ 11.05MB/s, server: 40.27.216.18, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: "[www.v2nodes.com] ss-CA-1626...", server: 178.93.212.18, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: CA-178.93.212.162-0194, server: 178.93.212.162, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: CA-178.93.212.171-0333, server: 178.93.212.171, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: CA-178.93.212.207-0206, server: 178.93.212.207, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US-40.27.216.72-0174, server: 40.27.216.72, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: CA-178.93.212.108-0164, server: 178.93.212.108, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US-158.173.6.9-0187, server: 158.173.6.9, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US-173.244.56.6-5474, server: 173.244.56.6, port: 443, type: ss, cipher: aes-128-gcm, password: shadowsocks}
-  - {name: CA-178.93.212.180-0240, server: 178.93.212.180, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: 216.106.178.238:52014, server: 216.106.178.238, port: 52014, type: vless, uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3, tls: true, flow: xtls-rprx-vision, reality-opts: {public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s, short-id: "d4b7e8c1a9f2b3e5" }, servername: cloudflare.com, client-fingerprint: chrome, network: tcp}
-  - {name: CA-178.93.212.63-0340, server: 178.93.212.63, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: CA-178.93.212.27-0227, server: 178.93.212.27, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: CA-178.93.212.225-0183, server: 178.93.212.225, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: CA-178.93.212.90-0331, server: 178.93.212.90, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: CA-178.93.212.72-0512, server: 178.93.212.72, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: CA-178.93.212.198-0309, server: 178.93.212.198, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: CA-158.173.16.9-0192, server: 158.173.16.9, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: CA-178.93.212.99-0175, server: 178.93.212.99, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: CA-178.93.212.81-0278, server: 178.93.212.81, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US-62.169.132.9-0160, server: 62.169.132.9, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: "[www.v2nodes.com] ss-US-1627... #2", server: 185.116.173.18, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: CA-178.93.212.216-0177, server: 178.93.212.216, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: "[www.v2nodes.com] ss-CA-1625... #4", server: 178.93.212.153, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: CA-178.93.212.144-0170, server: 178.93.212.144, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: 67.220.73.247:443, server: 67.220.73.247, port: 443, type: ss, cipher: chacha20-ietf-poly1305, password: DGjtV63aPW3E}
-  - {name: US-185.122.130.18-0350, server: 185.122.130.18, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US-216.106.176.112-0629, server: 216.106.176.112, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: "[www.v2nodes.com] ss-US-1626... #1", server: 216.122.186.45, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: CA-178.93.212.135-0168, server: 178.93.212.135, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: 134.195.198.163:443, server: 134.195.198.163, port: 443, type: ss, cipher: chacha20-ietf-poly1305, password: PmCqK98WqhSC}
-  - {name: 美国 - 紐華克 - 1, server: 142.202.48.118, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US-185.122.130.27-5345, server: 185.122.130.27, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US-185.116.173.9-0625, server: 185.116.173.9, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: CA-178.93.212.117-0162, server: 178.93.212.117, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: 67.220.73.147:52014, server: 67.220.73.147, port: 52014, type: vless, uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3, tls: true, flow: xtls-rprx-vision, reality-opts: {public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s, short-id: "d4b7e8c1a9f2b3e5" }, servername: cloudflare.com, client-fingerprint: chrome, network: tcp}
-  - {name: US-167.88.63.29-0624, server: 167.88.63.29, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US-185.155.103.9-0298, server: 185.155.103.9, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: 173.232.186.16:52014, server: 173.232.186.16, port: 52014, type: vless, uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3, tls: true, flow: xtls-rprx-vision, reality-opts: {public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s, short-id: "d4b7e8c1a9f2b3e5" }, servername: cloudflare.com, client-fingerprint: chrome, network: tcp}
-  - {name: 未知90 47.0MB/s, server: 23.162.200.198, port: 18000, type: vmess, uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe, alterId: 0, cipher: auto, tls: false}
-  - {name: MX-151.242.20.27-0245, server: 151.242.20.27, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: MX-151.242.20.36-0195, server: 151.242.20.36, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: MX-151.242.20.18-0193, server: 151.242.20.18, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US-185.155.103.209-0212, server: 185.155.103.209, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: 31.56.102.34:52014, server: 31.56.102.34, port: 52014, type: vless, uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3, tls: true, flow: xtls-rprx-vision, reality-opts: {public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s, short-id: "d4b7e8c1a9f2b3e5" }, servername: cloudflare.com, client-fingerprint: chrome, network: tcp}
-  - {name: "@ConfigV2RayNG  👑 6", server: 38.110.1.246, port: 18000, type: vmess, uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe, alterId: 0, cipher: auto, tls: false}
-  - {name: MX-151.242.20.9-0316, server: 151.242.20.9, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US-23.108.41.72-0163, server: 23.108.41.72, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: US_speednode_0271, server: 188.208.48.9, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: ConfigV2RayNG 6, server: 129.146.143.80, port: 48111, type: vmess, uuid: d4603cc2-e0ee-4651-83f5-1db5b7168177, alterId: 0, cipher: auto, tls: false}
-  - {name: ProxyPool | 🇺🇸 美国 | USA 14, server: 199.232.153.242, port: 443, type: vless, uuid: d2285863-72f2-4ba5-8046-21f5066877ab, tls: true, servername: anecdotal-part.video-streams.org, client-fingerprint: chrome, network: ws, ws-opts: {path: /ws, headers: {Host: anecdotal-part.video-streams.org}}}
-  - {name: US-67.220.74.31-0633, server: 67.220.74.31, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: ⛸️31@ConfigV2RayNG, server: 67.220.85.46, port: 18000, type: vmess, uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe, alterId: 0, cipher: auto, tls: false}
-  - {name: 64.50.179.7:52014, server: 64.50.179.7, port: 52014, type: vless, uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3, tls: true, flow: xtls-rprx-vision, reality-opts: {public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s, short-id: "d4b7e8c1a9f2b3e5" }, servername: cloudflare.com, client-fingerprint: chrome, network: tcp}
-  - {name: 69.33.238.34:52014, server: 69.33.238.34, port: 52014, type: vless, uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3, tls: true, flow: xtls-rprx-vision, reality-opts: {public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s, short-id: "d4b7e8c1a9f2b3e5" }, servername: cloudflare.com, client-fingerprint: chrome, network: tcp}
-  - {name: "Channel id: @ConfigV2RayNG 🇺🇸 2", server: 169.197.142.22, port: 18000, type: vmess, uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe, alterId: 0, cipher: auto, tls: false, servername: community.fastly.steamstatic.com}
-  - {name: UA-178.93.231.18-0190, server: 178.93.231.18, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: ConfigV2RayNG  👑 9, server: 134.195.196.211, port: 18000, type: vmess, uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe, alterId: 0, cipher: auto, tls: false}
-  - {name: CA-137.184.174.93-5493, server: 137.184.174.93, port: 8080, type: ss, cipher: rc4-md5, password: 14fFPrbezE3HDZzsMOr6}
-  - {name: 176.116.35.16:52014, server: 176.116.35.16, port: 52014, type: vless, uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3, tls: true, flow: xtls-rprx-vision, reality-opts: {public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s, short-id: "d4b7e8c1a9f2b3e5" }, servername: cloudflare.com, client-fingerprint: random, network: tcp}
-  - {name: 47.253.226.114:443, server: 47.253.226.114, port: 443, type: vless, uuid: 055a1ce8-2a16-4a0d-a2c2-22826c9b2413, tls: true, flow: xtls-rprx-vision, reality-opts: {public-key: Svl81isn16RPAFnjtmYw7A6TPnsEPLHuYYaJht65Rzc}, servername: www.cloudflare.com, client-fingerprint: chrome, network: tcp}
-  - {name: 5.161.29.23:443, server: 5.161.29.23, port: 443, type: vless, uuid: cdb5ab76-8610-45d9-b22d-dbb351e2b135, tls: true, flow: xtls-rprx-vision, reality-opts: {public-key: IYPQm99cxRVVB_mrSBDHwfcuuCLBN0VtBmVf7Ad8Gjk, short-id: "f79125b987dc2e81" }, servername: www.python.org, client-fingerprint: chrome, network: tcp}
-  - {name: TW-136.176.200.18-5471, server: 136.176.200.18, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: TW-136.176.200.9-5470, server: 136.176.200.9, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: 日本 - 東京都 - 1, server: mk33hz8-g01.jp03-j7-vm0.entry.fr0528.art, port: 21581, type: vmess, uuid: 91710d35-76ad-3513-bb14-4caddae68539, alterId: 1, cipher: auto, tls: true}
-  - {name: 未知107, server: 188.114.97.6, port: 80, type: vmess, uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db, alterId: 0, cipher: auto, tls: false, network: ws, ws-opts: {path: "/ws?ed", headers: {Host: vmess.lbw666.dpdns.org}}}
-  - {name: JP-82.47.148.18-5304, server: 82.47.148.18, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: imaginary-warren.video-streams.org:443, server: imaginary-warren.video-streams.org, port: 443, type: vless, uuid: d2285863-72f2-4ba5-8046-21f5066877ab, tls: true, servername: imaginary-warren.video-streams.org, client-fingerprint: chrome, network: ws, ws-opts: {path: /ws, headers: {Host: imaginary-warren.video-streams.org}}}
-  - {name: 149.40.57.134:19999, server: 149.40.57.134, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: JP-82.47.148.9-5303, server: 82.47.148.9, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: "@ConfigV2RayNG", server: 67.220.95.3, port: 18000, type: vmess, uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe, alterId: 0, cipher: auto, tls: false}
-  - {name: US-38.99.82.25-0634, server: 38.99.82.25, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
-  - {name: guessable-turnpikes.cdn-content.com:443, server: guessable-turnpikes.cdn-content.com, port: 443, type: vless, uuid: d2285863-72f2-4ba5-8046-21f5066877ab, tls: true, servername: guessable-turnpikes.cdn-content.com, client-fingerprint: chrome, network: ws, ws-opts: {path: /ws, headers: {Host: guessable-turnpikes.cdn-content.com}}}
+  - {name: US 001 | ⬇️ 58.27MB/s, server: 158.173.4.9, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 002 | ⬇️ 46.15MB/s, server: 129.146.20.52, port: 52709, type: vless, uuid: 53f28446-c866-4e3a-ba8e-be9e888d90a8, tls: false, network: ws, ws-opts: {path: /, headers: {Host: 129.146.20.52}}}
+  - {name: GB 001 | ⬇️ 31.68MB/s, server: 185.122.130.18, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 003 | ⬇️ 31.42MB/s, server: 158.173.4.209, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: GB 002 | ⬇️ 30.54MB/s, server: 185.122.130.9, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 004 | ⬇️ 30.53MB/s, server: 38.65.92.161, port: 22707, type: vless, uuid: 469739d2-5bac-4955-86b2-08d48b810441, tls: true, flow: xtls-rprx-vision, reality-opts: {public-key: R_CCwN5zf2CiYJ3QvrysK8eukBNiRTTpbzw-KzPYAE4, short-id: "2bec4cf2" }, servername: apple.com, client-fingerprint: chrome, network: tcp}
+  - {name: US 005 | ⬇️ 30.39MB/s, server: 185.116.173.18, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 006 | ⬇️ 28.96MB/s, server: 107.151.182.253, port: 8080, type: ss, cipher: rc4-md5, password: 14fFPrbezE3HDZzsMOr6}
+  - {name: US 007 | ⬇️ 21.61MB/s, server: 69.10.173.62, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 008 | ⬇️ 21.46MB/s, server: 176.116.34.7, port: 52014, type: vless, uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3, tls: true, flow: xtls-rprx-vision, reality-opts: {public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s, short-id: "d4b7e8c1a9f2b3e5" }, servername: cloudflare.com, client-fingerprint: firefox, network: tcp}
+  - {name: US 009 | ⬇️ 17.64MB/s, server: 158.173.6.209, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 010 | ⬇️ 17.38MB/s, server: 76.9.109.18, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 011 | ⬇️ 17.11MB/s, server: 76.9.109.54, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 012 | ⬇️ 17.10MB/s, server: 76.9.109.72, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 013 | ⬇️ 16.66MB/s, server: 76.9.109.27, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 014 | ⬇️ 16.60MB/s, server: 76.9.109.81, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 015 | ⬇️ 15.12MB/s, server: 173.244.56.9, port: 443, type: ss, cipher: aes-128-gcm, password: shadowsocks}
+  - {name: US 016 | ⬇️ 14.87MB/s, server: 216.122.186.45, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 017 | ⬇️ 14.46MB/s, server: 66.163.114.246, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 018 | ⬇️ 14.42MB/s, server: 76.9.109.45, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 019 | ⬇️ 14.38MB/s, server: 76.9.109.63, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 020 | ⬇️ 14.18MB/s, server: 76.9.109.9, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 021 | ⬇️ 13.95MB/s, server: 158.173.6.9, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 022 | ⬇️ 12.78MB/s, server: 129.146.143.80, port: 48111, type: vmess, uuid: d4603cc2-e0ee-4651-83f5-1db5b7168177, alterId: 0, cipher: auto, tls: false}
+  - {name: US 023 | ⬇️ 12.69MB/s, server: 167.88.63.29, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 024 | ⬇️ 12.26MB/s, server: 67.220.73.247, port: 443, type: ss, cipher: chacha20-ietf-poly1305, password: DGjtV63aPW3E}
+  - {name: US 025 | ⬇️ 12.06MB/s, server: 162.251.61.46, port: 1270, type: vmess, uuid: 5c040f1d-45db-43bd-8d46-e4950e433735, alterId: 0, cipher: auto, tls: true, servername: xmfhlpy.com}
+  - {name: US 026 | ⬇️ 11.89MB/s, server: 173.244.56.6, port: 443, type: ss, cipher: aes-128-gcm, password: shadowsocks}
+  - {name: US 027 | ⬇️ 11.77MB/s, server: 185.155.103.209, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 028 | ⬇️ 11.46MB/s, server: 62.169.132.9, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: MX 001 | ⬇️ 11.38MB/s, server: 151.242.20.27, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: MX 002 | ⬇️ 11.33MB/s, server: 151.242.20.18, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: CA 001 | ⬇️ 11.17MB/s, server: 178.93.212.99, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: MX 003 | ⬇️ 11.11MB/s, server: 151.242.20.9, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: MX 004 | ⬇️ 11.11MB/s, server: 178.93.231.18, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: CA 002 | ⬇️ 10.97MB/s, server: 178.93.212.63, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: CA 003 | ⬇️ 10.97MB/s, server: 178.93.212.216, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: CA 004 | ⬇️ 10.92MB/s, server: 178.93.212.153, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: CA 005 | ⬇️ 10.91MB/s, server: 178.93.212.117, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: CA 006 | ⬇️ 10.90MB/s, server: 178.93.212.234, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: CA 007 | ⬇️ 10.90MB/s, server: 178.93.212.180, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: CA 008 | ⬇️ 10.77MB/s, server: 178.93.212.90, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: CA 009 | ⬇️ 10.74MB/s, server: 178.93.212.72, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 029 | ⬇️ 10.74MB/s, server: 185.155.103.9, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 030 | ⬇️ 10.58MB/s, server: 149.40.57.134, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 031 | ⬇️ 10.55MB/s, server: 40.27.216.72, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 032 | ⬇️ 10.53MB/s, server: 23.108.41.72, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 033 | ⬇️ 10.45MB/s, server: 40.27.216.9, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: CA 010 | ⬇️ 10.42MB/s, server: 178.93.212.18, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: CA 011 | ⬇️ 10.41MB/s, server: 178.93.212.171, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 034 | ⬇️ 10.34MB/s, server: 15.204.97.219, port: 23576, type: vless, uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5, tls: true, flow: xtls-rprx-vision, reality-opts: {public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s, short-id: "01" }, servername: fuck.rkn, client-fingerprint: chrome, network: tcp}
+  - {name: US 035 | ⬇️ 10.30MB/s, server: 40.27.216.18, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 036 | ⬇️ 9.96MB/s, server: 169.197.142.22, port: 18000, type: vmess, uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe, alterId: 0, cipher: auto, tls: false}
+  - {name: US 037 | ⬇️ 9.77MB/s, server: 38.110.1.246, port: 18000, type: vmess, uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe, alterId: 0, cipher: auto, tls: false}
+  - {name: US 038 | ⬇️ 9.75MB/s, server: 40.27.216.45, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 039 | ⬇️ 9.68MB/s, server: 40.27.216.81, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 040 | ⬇️ 9.66MB/s, server: 188.208.49.18, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: CA 012 | ⬇️ 9.48MB/s, server: 158.173.16.9, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 041 | ⬇️ 9.40MB/s, server: 159.89.87.21, port: 28190, type: vless, uuid: 14c80e0e-f7ce-4991-94fc-99a1db4a9b1e, tls: true, flow: xtls-rprx-vision, reality-opts: {public-key: ZJRnFU-1s1JOnO8E9uZ7b00l1fPEh63fGRbdBANFRno}, servername: aws.amazon.com, client-fingerprint: chrome, network: tcp}
+  - {name: US 042 | ⬇️ 9.39MB/s, server: 40.27.216.27, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 043 | ⬇️ 9.33MB/s, server: 176.116.32.9, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: CA 013 | ⬇️ 9.33MB/s, server: 178.93.212.81, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 044 | ⬇️ 9.33MB/s, server: 5.161.29.23, port: 443, type: vless, uuid: cdb5ab76-8610-45d9-b22d-dbb351e2b135, tls: true, flow: xtls-rprx-vision, reality-opts: {public-key: IYPQm99cxRVVB_mrSBDHwfcuuCLBN0VtBmVf7Ad8Gjk, short-id: "f79125b987dc2e81" }, servername: www.python.org, client-fingerprint: chrome, network: tcp}
+  - {name: US 045 | ⬇️ 9.26MB/s, server: 216.106.176.112, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: CA 014 | ⬇️ 9.21MB/s, server: 137.184.174.93, port: 8080, type: ss, cipher: rc4-md5, password: 14fFPrbezE3HDZzsMOr6}
+  - {name: MX 005 | ⬇️ 8.91MB/s, server: 151.242.20.36, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 046 | ⬇️ 8.91MB/s, server: 207.244.243.12, port: 443, type: vless, uuid: a33f9fb8-51bb-46d0-8d3a-6b54fdc15943, tls: true, flow: xtls-rprx-vision, reality-opts: {public-key: 7pnL_m6XftDfRH5Lue-2zI1a0XWg-xcQd5F8m5lqChg, short-id: "d5f348390b201e86" }, servername: www.cloudflare.com, client-fingerprint: chrome, network: tcp}
+  - {name: CA 015 | ⬇️ 8.86MB/s, server: 178.93.212.225, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: CA 016 | ⬇️ 8.83MB/s, server: 178.93.212.135, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 047 | ⬇️ 8.80MB/s, server: 40.27.216.63, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: CA 017 | ⬇️ 8.73MB/s, server: 178.93.212.144, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 048 | ⬇️ 8.70MB/s, server: 188.208.48.9, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: CA 018 | ⬇️ 8.66MB/s, server: 178.93.212.27, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: CA 019 | ⬇️ 8.56MB/s, server: 178.93.212.207, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: CA 020 | ⬇️ 8.50MB/s, server: 178.93.212.189, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 049 | ⬇️ 8.46MB/s, server: 176.116.35.16, port: 52014, type: vless, uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3, tls: true, flow: xtls-rprx-vision, reality-opts: {public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s, short-id: "d4b7e8c1a9f2b3e5" }, servername: cloudflare.com, client-fingerprint: random, network: tcp}
+  - {name: CA 021 | ⬇️ 8.46MB/s, server: 178.93.212.36, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: CA 022 | ⬇️ 8.44MB/s, server: 178.93.212.162, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: CA 023 | ⬇️ 8.43MB/s, server: 178.93.212.108, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 050 | ⬇️ 8.41MB/s, server: 185.116.173.9, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 051 | ⬇️ 8.37MB/s, server: 40.27.216.54, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: CA 024 | ⬇️ 8.35MB/s, server: 178.93.212.198, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: CA 025 | ⬇️ 8.32MB/s, server: 178.93.212.126, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: GB 003 | ⬇️ 8.21MB/s, server: 185.122.130.27, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: CA 026 | ⬇️ 8.20MB/s, server: 178.93.212.45, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 052 | ⬇️ 8.12MB/s, server: 69.33.238.34, port: 52014, type: vless, uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3, tls: true, flow: xtls-rprx-vision, reality-opts: {public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s, short-id: "d4b7e8c1a9f2b3e5" }, servername: cloudflare.com, client-fingerprint: chrome, network: tcp}
+  - {name: HK 001 | ⬇️ 6.94MB/s, server: 157.254.25.9, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US 053 | ⬇️ 6.88MB/s, server: 15.204.97.216, port: 23576, type: vless, uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5, tls: true, flow: xtls-rprx-vision, reality-opts: {public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s}, servername: fuck.rkn, client-fingerprint: random, network: tcp}
+  - {name: US 054 | ⬇️ 6.59MB/s, server: 38.91.107.49, port: 18000, type: vmess, uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe, alterId: 0, cipher: auto, tls: false}
+  - {name: JP 001 | ⬇️ 6.41MB/s, server: 8.216.6.19, port: 5555, type: ss, cipher: aes-256-gcm, password: 123456}
+  - {name: ConfigV2RayNG 7, server: 67.220.95.3, port: 18000, type: vmess, uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe, alterId: 0, cipher: auto, tls: false}
+  - {name: JP-163.8.44.9-5299, server: 163.8.44.9, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: JP-149.88.103.207-5396, server: 149.88.103.207, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: 日本 | JPN 5, server: 132.145.119.56, port: 21467, type: vless, uuid: 551bfb4b-7658-4126-a79b-4da0e11e9c92, tls: false, servername: 132.145.119.56, client-fingerprint: chrome, network: ws, ws-opts: {path: /, headers: {Host: 132.145.119.56}}}
+  - {name: JP-82.47.148.18-5328, server: 82.47.148.18, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: TW-136.176.200.18-0352, server: 136.176.200.18, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: 172.99.190.209:19999, server: 172.99.190.209, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: GB-172.99.190.149-0559, server: 172.99.190.149, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: JP-82.47.148.9-5329, server: 82.47.148.9, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: DE-151.242.31.99-5401, server: 151.242.31.99, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: DE-151.242.31.180-5430, server: 151.242.31.180, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: DE-151.242.31.135-5411, server: 151.242.31.135, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: DE-151.242.31.189-5416, server: 151.242.31.189, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: DE-151.242.31.27-0297, server: 151.242.31.27, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: "[www.v2nodes.com] ss-GB-1625... #4", server: 172.99.190.64, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: US48 3.6MB/s, server: 67.220.85.46, port: 18000, type: vmess, uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe, alterId: 0, cipher: auto, tls: false}
+  - {name: DE-151.242.31.18-0269, server: 151.242.31.18, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: TW-136.176.200.9-0333, server: 136.176.200.9, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: DE-151.242.31.63-0306, server: 151.242.31.63, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: NL-217.217.212.36-0268, server: 217.217.212.36, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: JP-163.8.44.18-5300, server: 163.8.44.18, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: JP-82.47.148.27-5327, server: 82.47.148.27, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: DE-151.242.31.108-0276, server: 151.242.31.108, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: NL-217.217.212.54-0241, server: 217.217.212.54, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: UA-188.191.111.49-0255, server: 188.191.111.49, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: DE-151.242.31.144-5398, server: 151.242.31.144, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: 89.222.112.204:19999, server: 89.222.112.204, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: UA-188.191.111.39-0252, server: 188.191.111.39, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
+  - {name: "[www.v2nodes.com] ss-NL-1565...", server: 140.82.56.38, port: 8388, type: ss, cipher: aes-256-gcm, password: iOaIXNsQXVIxwmkY}
+  - {name: "[www.v2nodes.com] ss-GB-1616...", server: 198.244.201.129, port: 19999, type: ss, cipher: aes-256-gcm, password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=}
 proxy-groups:
   - name: 🔰 节点选择
     type: select
     proxies:
       - ♻️ 自动选择
       - 🎯 全球直连
-      - US 001 | ⬇️ 40.73MB/s
-      - US 002 | ⬇️ 30.95MB/s
-      - US 003 | ⬇️ 30.77MB/s
-      - US 004 | ⬇️ 29.15MB/s
-      - US 005 | ⬇️ 28.47MB/s
-      - CA 001 | ⬇️ 27.78MB/s
-      - US 006 | ⬇️ 27.73MB/s
-      - US 007 | ⬇️ 25.95MB/s
-      - US 008 | ⬇️ 25.51MB/s
-      - US 009 | ⬇️ 23.56MB/s
-      - US 010 | ⬇️ 23.03MB/s
-      - US 011 | ⬇️ 22.86MB/s
-      - US 012 | ⬇️ 22.82MB/s
-      - US 013 | ⬇️ 22.80MB/s
-      - US 014 | ⬇️ 22.46MB/s
-      - US 015 | ⬇️ 20.75MB/s
-      - US 016 | ⬇️ 20.68MB/s
-      - US 017 | ⬇️ 20.43MB/s
-      - GB 001 | ⬇️ 20.18MB/s
-      - US 018 | ⬇️ 19.71MB/s
-      - US 019 | ⬇️ 18.87MB/s
-      - US 020 | ⬇️ 18.29MB/s
-      - US 021 | ⬇️ 18.02MB/s
-      - US 022 | ⬇️ 15.96MB/s
-      - US 023 | ⬇️ 15.85MB/s
-      - US 024 | ⬇️ 15.38MB/s
-      - US 025 | ⬇️ 14.68MB/s
-      - US 026 | ⬇️ 13.30MB/s
-      - US 027 | ⬇️ 12.87MB/s
-      - US 028 | ⬇️ 12.71MB/s
-      - US 029 | ⬇️ 12.08MB/s
-      - US 030 | ⬇️ 11.98MB/s
-      - US 031 | ⬇️ 11.97MB/s
-      - US 032 | ⬇️ 11.91MB/s
-      - US 033 | ⬇️ 11.58MB/s
-      - US 034 | ⬇️ 11.46MB/s
-      - CA 002 | ⬇️ 11.38MB/s
-      - CA 003 | ⬇️ 11.36MB/s
-      - CA 004 | ⬇️ 11.32MB/s
-      - US 035 | ⬇️ 11.31MB/s
-      - US 036 | ⬇️ 11.26MB/s
-      - CA 005 | ⬇️ 11.25MB/s
-      - US 037 | ⬇️ 11.20MB/s
-      - CA 006 | ⬇️ 11.14MB/s
-      - US 038 | ⬇️ 11.05MB/s
-      - "[www.v2nodes.com] ss-CA-1626..."
-      - CA-178.93.212.162-0194
-      - CA-178.93.212.171-0333
-      - CA-178.93.212.207-0206
-      - US-40.27.216.72-0174
-      - CA-178.93.212.108-0164
-      - US-158.173.6.9-0187
-      - US-173.244.56.6-5474
-      - CA-178.93.212.180-0240
-      - 216.106.178.238:52014
-      - CA-178.93.212.63-0340
-      - CA-178.93.212.27-0227
-      - CA-178.93.212.225-0183
-      - CA-178.93.212.90-0331
-      - CA-178.93.212.72-0512
-      - CA-178.93.212.198-0309
-      - CA-158.173.16.9-0192
-      - CA-178.93.212.99-0175
-      - CA-178.93.212.81-0278
-      - US-62.169.132.9-0160
-      - "[www.v2nodes.com] ss-US-1627... #2"
-      - CA-178.93.212.216-0177
-      - "[www.v2nodes.com] ss-CA-1625... #4"
-      - CA-178.93.212.144-0170
-      - 67.220.73.247:443
-      - US-185.122.130.18-0350
-      - US-216.106.176.112-0629
-      - "[www.v2nodes.com] ss-US-1626... #1"
-      - CA-178.93.212.135-0168
-      - 134.195.198.163:443
-      - 美国 - 紐華克 - 1
-      - US-185.122.130.27-5345
-      - US-185.116.173.9-0625
-      - CA-178.93.212.117-0162
-      - 67.220.73.147:52014
-      - US-167.88.63.29-0624
-      - US-185.155.103.9-0298
-      - 173.232.186.16:52014
-      - 未知90 47.0MB/s
-      - MX-151.242.20.27-0245
-      - MX-151.242.20.36-0195
-      - MX-151.242.20.18-0193
-      - US-185.155.103.209-0212
-      - 31.56.102.34:52014
-      - "@ConfigV2RayNG  👑 6"
-      - MX-151.242.20.9-0316
-      - US-23.108.41.72-0163
-      - US_speednode_0271
-      - ConfigV2RayNG 6
-      - ProxyPool | 🇺🇸 美国 | USA 14
-      - US-67.220.74.31-0633
-      - ⛸️31@ConfigV2RayNG
-      - 64.50.179.7:52014
-      - 69.33.238.34:52014
-      - "Channel id: @ConfigV2RayNG 🇺🇸 2"
-      - UA-178.93.231.18-0190
-      - ConfigV2RayNG  👑 9
-      - CA-137.184.174.93-5493
-      - 176.116.35.16:52014
-      - 47.253.226.114:443
-      - 5.161.29.23:443
-      - TW-136.176.200.18-5471
-      - TW-136.176.200.9-5470
-      - 日本 - 東京都 - 1
-      - 未知107
-      - JP-82.47.148.18-5304
-      - imaginary-warren.video-streams.org:443
-      - 149.40.57.134:19999
-      - JP-82.47.148.9-5303
-      - "@ConfigV2RayNG"
-      - US-38.99.82.25-0634
-      - guessable-turnpikes.cdn-content.com:443
+      - US 001 | ⬇️ 58.27MB/s
+      - US 002 | ⬇️ 46.15MB/s
+      - GB 001 | ⬇️ 31.68MB/s
+      - US 003 | ⬇️ 31.42MB/s
+      - GB 002 | ⬇️ 30.54MB/s
+      - US 004 | ⬇️ 30.53MB/s
+      - US 005 | ⬇️ 30.39MB/s
+      - US 006 | ⬇️ 28.96MB/s
+      - US 007 | ⬇️ 21.61MB/s
+      - US 008 | ⬇️ 21.46MB/s
+      - US 009 | ⬇️ 17.64MB/s
+      - US 010 | ⬇️ 17.38MB/s
+      - US 011 | ⬇️ 17.11MB/s
+      - US 012 | ⬇️ 17.10MB/s
+      - US 013 | ⬇️ 16.66MB/s
+      - US 014 | ⬇️ 16.60MB/s
+      - US 015 | ⬇️ 15.12MB/s
+      - US 016 | ⬇️ 14.87MB/s
+      - US 017 | ⬇️ 14.46MB/s
+      - US 018 | ⬇️ 14.42MB/s
+      - US 019 | ⬇️ 14.38MB/s
+      - US 020 | ⬇️ 14.18MB/s
+      - US 021 | ⬇️ 13.95MB/s
+      - US 022 | ⬇️ 12.78MB/s
+      - US 023 | ⬇️ 12.69MB/s
+      - US 024 | ⬇️ 12.26MB/s
+      - US 025 | ⬇️ 12.06MB/s
+      - US 026 | ⬇️ 11.89MB/s
+      - US 027 | ⬇️ 11.77MB/s
+      - US 028 | ⬇️ 11.46MB/s
+      - MX 001 | ⬇️ 11.38MB/s
+      - MX 002 | ⬇️ 11.33MB/s
+      - CA 001 | ⬇️ 11.17MB/s
+      - MX 003 | ⬇️ 11.11MB/s
+      - MX 004 | ⬇️ 11.11MB/s
+      - CA 002 | ⬇️ 10.97MB/s
+      - CA 003 | ⬇️ 10.97MB/s
+      - CA 004 | ⬇️ 10.92MB/s
+      - CA 005 | ⬇️ 10.91MB/s
+      - CA 006 | ⬇️ 10.90MB/s
+      - CA 007 | ⬇️ 10.90MB/s
+      - CA 008 | ⬇️ 10.77MB/s
+      - CA 009 | ⬇️ 10.74MB/s
+      - US 029 | ⬇️ 10.74MB/s
+      - US 030 | ⬇️ 10.58MB/s
+      - US 031 | ⬇️ 10.55MB/s
+      - US 032 | ⬇️ 10.53MB/s
+      - US 033 | ⬇️ 10.45MB/s
+      - CA 010 | ⬇️ 10.42MB/s
+      - CA 011 | ⬇️ 10.41MB/s
+      - US 034 | ⬇️ 10.34MB/s
+      - US 035 | ⬇️ 10.30MB/s
+      - US 036 | ⬇️ 9.96MB/s
+      - US 037 | ⬇️ 9.77MB/s
+      - US 038 | ⬇️ 9.75MB/s
+      - US 039 | ⬇️ 9.68MB/s
+      - US 040 | ⬇️ 9.66MB/s
+      - CA 012 | ⬇️ 9.48MB/s
+      - US 041 | ⬇️ 9.40MB/s
+      - US 042 | ⬇️ 9.39MB/s
+      - US 043 | ⬇️ 9.33MB/s
+      - CA 013 | ⬇️ 9.33MB/s
+      - US 044 | ⬇️ 9.33MB/s
+      - US 045 | ⬇️ 9.26MB/s
+      - CA 014 | ⬇️ 9.21MB/s
+      - MX 005 | ⬇️ 8.91MB/s
+      - US 046 | ⬇️ 8.91MB/s
+      - CA 015 | ⬇️ 8.86MB/s
+      - CA 016 | ⬇️ 8.83MB/s
+      - US 047 | ⬇️ 8.80MB/s
+      - CA 017 | ⬇️ 8.73MB/s
+      - US 048 | ⬇️ 8.70MB/s
+      - CA 018 | ⬇️ 8.66MB/s
+      - CA 019 | ⬇️ 8.56MB/s
+      - CA 020 | ⬇️ 8.50MB/s
+      - US 049 | ⬇️ 8.46MB/s
+      - CA 021 | ⬇️ 8.46MB/s
+      - CA 022 | ⬇️ 8.44MB/s
+      - CA 023 | ⬇️ 8.43MB/s
+      - US 050 | ⬇️ 8.41MB/s
+      - US 051 | ⬇️ 8.37MB/s
+      - CA 024 | ⬇️ 8.35MB/s
+      - CA 025 | ⬇️ 8.32MB/s
+      - GB 003 | ⬇️ 8.21MB/s
+      - CA 026 | ⬇️ 8.20MB/s
+      - US 052 | ⬇️ 8.12MB/s
+      - HK 001 | ⬇️ 6.94MB/s
+      - US 053 | ⬇️ 6.88MB/s
+      - US 054 | ⬇️ 6.59MB/s
+      - JP 001 | ⬇️ 6.41MB/s
+      - ConfigV2RayNG 7
+      - JP-163.8.44.9-5299
+      - JP-149.88.103.207-5396
+      - 日本 | JPN 5
+      - JP-82.47.148.18-5328
+      - TW-136.176.200.18-0352
+      - 172.99.190.209:19999
+      - GB-172.99.190.149-0559
+      - JP-82.47.148.9-5329
+      - DE-151.242.31.99-5401
+      - DE-151.242.31.180-5430
+      - DE-151.242.31.135-5411
+      - DE-151.242.31.189-5416
+      - DE-151.242.31.27-0297
+      - "[www.v2nodes.com] ss-GB-1625... #4"
+      - US48 3.6MB/s
+      - DE-151.242.31.18-0269
+      - TW-136.176.200.9-0333
+      - DE-151.242.31.63-0306
+      - NL-217.217.212.36-0268
+      - JP-163.8.44.18-5300
+      - JP-82.47.148.27-5327
+      - DE-151.242.31.108-0276
+      - NL-217.217.212.54-0241
+      - UA-188.191.111.49-0255
+      - DE-151.242.31.144-5398
+      - 89.222.112.204:19999
+      - UA-188.191.111.39-0252
+      - "[www.v2nodes.com] ss-NL-1565..."
+      - "[www.v2nodes.com] ss-GB-1616..."
   - name: ♻️ 自动选择
     type: url-test
     url: http://www.gstatic.com/generate_204
     interval: 300
     proxies:
-      - US 001 | ⬇️ 40.73MB/s
-      - US 002 | ⬇️ 30.95MB/s
-      - US 003 | ⬇️ 30.77MB/s
-      - US 004 | ⬇️ 29.15MB/s
-      - US 005 | ⬇️ 28.47MB/s
-      - CA 001 | ⬇️ 27.78MB/s
-      - US 006 | ⬇️ 27.73MB/s
-      - US 007 | ⬇️ 25.95MB/s
-      - US 008 | ⬇️ 25.51MB/s
-      - US 009 | ⬇️ 23.56MB/s
-      - US 010 | ⬇️ 23.03MB/s
-      - US 011 | ⬇️ 22.86MB/s
-      - US 012 | ⬇️ 22.82MB/s
-      - US 013 | ⬇️ 22.80MB/s
-      - US 014 | ⬇️ 22.46MB/s
-      - US 015 | ⬇️ 20.75MB/s
-      - US 016 | ⬇️ 20.68MB/s
-      - US 017 | ⬇️ 20.43MB/s
-      - GB 001 | ⬇️ 20.18MB/s
-      - US 018 | ⬇️ 19.71MB/s
-      - US 019 | ⬇️ 18.87MB/s
-      - US 020 | ⬇️ 18.29MB/s
-      - US 021 | ⬇️ 18.02MB/s
-      - US 022 | ⬇️ 15.96MB/s
-      - US 023 | ⬇️ 15.85MB/s
-      - US 024 | ⬇️ 15.38MB/s
-      - US 025 | ⬇️ 14.68MB/s
-      - US 026 | ⬇️ 13.30MB/s
-      - US 027 | ⬇️ 12.87MB/s
-      - US 028 | ⬇️ 12.71MB/s
-      - US 029 | ⬇️ 12.08MB/s
-      - US 030 | ⬇️ 11.98MB/s
-      - US 031 | ⬇️ 11.97MB/s
-      - US 032 | ⬇️ 11.91MB/s
-      - US 033 | ⬇️ 11.58MB/s
-      - US 034 | ⬇️ 11.46MB/s
-      - CA 002 | ⬇️ 11.38MB/s
-      - CA 003 | ⬇️ 11.36MB/s
-      - CA 004 | ⬇️ 11.32MB/s
-      - US 035 | ⬇️ 11.31MB/s
-      - US 036 | ⬇️ 11.26MB/s
-      - CA 005 | ⬇️ 11.25MB/s
-      - US 037 | ⬇️ 11.20MB/s
-      - CA 006 | ⬇️ 11.14MB/s
-      - US 038 | ⬇️ 11.05MB/s
-      - "[www.v2nodes.com] ss-CA-1626..."
-      - CA-178.93.212.162-0194
-      - CA-178.93.212.171-0333
-      - CA-178.93.212.207-0206
-      - US-40.27.216.72-0174
-      - CA-178.93.212.108-0164
-      - US-158.173.6.9-0187
-      - US-173.244.56.6-5474
-      - CA-178.93.212.180-0240
-      - 216.106.178.238:52014
-      - CA-178.93.212.63-0340
-      - CA-178.93.212.27-0227
-      - CA-178.93.212.225-0183
-      - CA-178.93.212.90-0331
-      - CA-178.93.212.72-0512
-      - CA-178.93.212.198-0309
-      - CA-158.173.16.9-0192
-      - CA-178.93.212.99-0175
-      - CA-178.93.212.81-0278
-      - US-62.169.132.9-0160
-      - "[www.v2nodes.com] ss-US-1627... #2"
-      - CA-178.93.212.216-0177
-      - "[www.v2nodes.com] ss-CA-1625... #4"
-      - CA-178.93.212.144-0170
-      - 67.220.73.247:443
-      - US-185.122.130.18-0350
-      - US-216.106.176.112-0629
-      - "[www.v2nodes.com] ss-US-1626... #1"
-      - CA-178.93.212.135-0168
-      - 134.195.198.163:443
-      - 美国 - 紐華克 - 1
-      - US-185.122.130.27-5345
-      - US-185.116.173.9-0625
-      - CA-178.93.212.117-0162
-      - 67.220.73.147:52014
-      - US-167.88.63.29-0624
-      - US-185.155.103.9-0298
-      - 173.232.186.16:52014
-      - 未知90 47.0MB/s
-      - MX-151.242.20.27-0245
-      - MX-151.242.20.36-0195
-      - MX-151.242.20.18-0193
-      - US-185.155.103.209-0212
-      - 31.56.102.34:52014
-      - "@ConfigV2RayNG  👑 6"
-      - MX-151.242.20.9-0316
-      - US-23.108.41.72-0163
-      - US_speednode_0271
-      - ConfigV2RayNG 6
-      - ProxyPool | 🇺🇸 美国 | USA 14
-      - US-67.220.74.31-0633
-      - ⛸️31@ConfigV2RayNG
-      - 64.50.179.7:52014
-      - 69.33.238.34:52014
-      - "Channel id: @ConfigV2RayNG 🇺🇸 2"
-      - UA-178.93.231.18-0190
-      - ConfigV2RayNG  👑 9
-      - CA-137.184.174.93-5493
-      - 176.116.35.16:52014
-      - 47.253.226.114:443
-      - 5.161.29.23:443
-      - TW-136.176.200.18-5471
-      - TW-136.176.200.9-5470
-      - 日本 - 東京都 - 1
-      - 未知107
-      - JP-82.47.148.18-5304
-      - imaginary-warren.video-streams.org:443
-      - 149.40.57.134:19999
-      - JP-82.47.148.9-5303
-      - "@ConfigV2RayNG"
-      - US-38.99.82.25-0634
-      - guessable-turnpikes.cdn-content.com:443
+      - US 001 | ⬇️ 58.27MB/s
+      - US 002 | ⬇️ 46.15MB/s
+      - GB 001 | ⬇️ 31.68MB/s
+      - US 003 | ⬇️ 31.42MB/s
+      - GB 002 | ⬇️ 30.54MB/s
+      - US 004 | ⬇️ 30.53MB/s
+      - US 005 | ⬇️ 30.39MB/s
+      - US 006 | ⬇️ 28.96MB/s
+      - US 007 | ⬇️ 21.61MB/s
+      - US 008 | ⬇️ 21.46MB/s
+      - US 009 | ⬇️ 17.64MB/s
+      - US 010 | ⬇️ 17.38MB/s
+      - US 011 | ⬇️ 17.11MB/s
+      - US 012 | ⬇️ 17.10MB/s
+      - US 013 | ⬇️ 16.66MB/s
+      - US 014 | ⬇️ 16.60MB/s
+      - US 015 | ⬇️ 15.12MB/s
+      - US 016 | ⬇️ 14.87MB/s
+      - US 017 | ⬇️ 14.46MB/s
+      - US 018 | ⬇️ 14.42MB/s
+      - US 019 | ⬇️ 14.38MB/s
+      - US 020 | ⬇️ 14.18MB/s
+      - US 021 | ⬇️ 13.95MB/s
+      - US 022 | ⬇️ 12.78MB/s
+      - US 023 | ⬇️ 12.69MB/s
+      - US 024 | ⬇️ 12.26MB/s
+      - US 025 | ⬇️ 12.06MB/s
+      - US 026 | ⬇️ 11.89MB/s
+      - US 027 | ⬇️ 11.77MB/s
+      - US 028 | ⬇️ 11.46MB/s
+      - MX 001 | ⬇️ 11.38MB/s
+      - MX 002 | ⬇️ 11.33MB/s
+      - CA 001 | ⬇️ 11.17MB/s
+      - MX 003 | ⬇️ 11.11MB/s
+      - MX 004 | ⬇️ 11.11MB/s
+      - CA 002 | ⬇️ 10.97MB/s
+      - CA 003 | ⬇️ 10.97MB/s
+      - CA 004 | ⬇️ 10.92MB/s
+      - CA 005 | ⬇️ 10.91MB/s
+      - CA 006 | ⬇️ 10.90MB/s
+      - CA 007 | ⬇️ 10.90MB/s
+      - CA 008 | ⬇️ 10.77MB/s
+      - CA 009 | ⬇️ 10.74MB/s
+      - US 029 | ⬇️ 10.74MB/s
+      - US 030 | ⬇️ 10.58MB/s
+      - US 031 | ⬇️ 10.55MB/s
+      - US 032 | ⬇️ 10.53MB/s
+      - US 033 | ⬇️ 10.45MB/s
+      - CA 010 | ⬇️ 10.42MB/s
+      - CA 011 | ⬇️ 10.41MB/s
+      - US 034 | ⬇️ 10.34MB/s
+      - US 035 | ⬇️ 10.30MB/s
+      - US 036 | ⬇️ 9.96MB/s
+      - US 037 | ⬇️ 9.77MB/s
+      - US 038 | ⬇️ 9.75MB/s
+      - US 039 | ⬇️ 9.68MB/s
+      - US 040 | ⬇️ 9.66MB/s
+      - CA 012 | ⬇️ 9.48MB/s
+      - US 041 | ⬇️ 9.40MB/s
+      - US 042 | ⬇️ 9.39MB/s
+      - US 043 | ⬇️ 9.33MB/s
+      - CA 013 | ⬇️ 9.33MB/s
+      - US 044 | ⬇️ 9.33MB/s
+      - US 045 | ⬇️ 9.26MB/s
+      - CA 014 | ⬇️ 9.21MB/s
+      - MX 005 | ⬇️ 8.91MB/s
+      - US 046 | ⬇️ 8.91MB/s
+      - CA 015 | ⬇️ 8.86MB/s
+      - CA 016 | ⬇️ 8.83MB/s
+      - US 047 | ⬇️ 8.80MB/s
+      - CA 017 | ⬇️ 8.73MB/s
+      - US 048 | ⬇️ 8.70MB/s
+      - CA 018 | ⬇️ 8.66MB/s
+      - CA 019 | ⬇️ 8.56MB/s
+      - CA 020 | ⬇️ 8.50MB/s
+      - US 049 | ⬇️ 8.46MB/s
+      - CA 021 | ⬇️ 8.46MB/s
+      - CA 022 | ⬇️ 8.44MB/s
+      - CA 023 | ⬇️ 8.43MB/s
+      - US 050 | ⬇️ 8.41MB/s
+      - US 051 | ⬇️ 8.37MB/s
+      - CA 024 | ⬇️ 8.35MB/s
+      - CA 025 | ⬇️ 8.32MB/s
+      - GB 003 | ⬇️ 8.21MB/s
+      - CA 026 | ⬇️ 8.20MB/s
+      - US 052 | ⬇️ 8.12MB/s
+      - HK 001 | ⬇️ 6.94MB/s
+      - US 053 | ⬇️ 6.88MB/s
+      - US 054 | ⬇️ 6.59MB/s
+      - JP 001 | ⬇️ 6.41MB/s
+      - ConfigV2RayNG 7
+      - JP-163.8.44.9-5299
+      - JP-149.88.103.207-5396
+      - 日本 | JPN 5
+      - JP-82.47.148.18-5328
+      - TW-136.176.200.18-0352
+      - 172.99.190.209:19999
+      - GB-172.99.190.149-0559
+      - JP-82.47.148.9-5329
+      - DE-151.242.31.99-5401
+      - DE-151.242.31.180-5430
+      - DE-151.242.31.135-5411
+      - DE-151.242.31.189-5416
+      - DE-151.242.31.27-0297
+      - "[www.v2nodes.com] ss-GB-1625... #4"
+      - US48 3.6MB/s
+      - DE-151.242.31.18-0269
+      - TW-136.176.200.9-0333
+      - DE-151.242.31.63-0306
+      - NL-217.217.212.36-0268
+      - JP-163.8.44.18-5300
+      - JP-82.47.148.27-5327
+      - DE-151.242.31.108-0276
+      - NL-217.217.212.54-0241
+      - UA-188.191.111.49-0255
+      - DE-151.242.31.144-5398
+      - 89.222.112.204:19999
+      - UA-188.191.111.39-0252
+      - "[www.v2nodes.com] ss-NL-1565..."
+      - "[www.v2nodes.com] ss-GB-1616..."
   - name: 🎥 NETFLIX
     type: select
     proxies:
       - 🔰 节点选择
       - ♻️ 自动选择
       - 🎯 全球直连
-      - US 001 | ⬇️ 40.73MB/s
-      - US 002 | ⬇️ 30.95MB/s
-      - US 003 | ⬇️ 30.77MB/s
-      - US 004 | ⬇️ 29.15MB/s
-      - US 005 | ⬇️ 28.47MB/s
-      - CA 001 | ⬇️ 27.78MB/s
-      - US 006 | ⬇️ 27.73MB/s
-      - US 007 | ⬇️ 25.95MB/s
-      - US 008 | ⬇️ 25.51MB/s
-      - US 009 | ⬇️ 23.56MB/s
-      - US 010 | ⬇️ 23.03MB/s
-      - US 011 | ⬇️ 22.86MB/s
-      - US 012 | ⬇️ 22.82MB/s
-      - US 013 | ⬇️ 22.80MB/s
-      - US 014 | ⬇️ 22.46MB/s
-      - US 015 | ⬇️ 20.75MB/s
-      - US 016 | ⬇️ 20.68MB/s
-      - US 017 | ⬇️ 20.43MB/s
-      - GB 001 | ⬇️ 20.18MB/s
-      - US 018 | ⬇️ 19.71MB/s
-      - US 019 | ⬇️ 18.87MB/s
-      - US 020 | ⬇️ 18.29MB/s
-      - US 021 | ⬇️ 18.02MB/s
-      - US 022 | ⬇️ 15.96MB/s
-      - US 023 | ⬇️ 15.85MB/s
-      - US 024 | ⬇️ 15.38MB/s
-      - US 025 | ⬇️ 14.68MB/s
-      - US 026 | ⬇️ 13.30MB/s
-      - US 027 | ⬇️ 12.87MB/s
-      - US 028 | ⬇️ 12.71MB/s
-      - US 029 | ⬇️ 12.08MB/s
-      - US 030 | ⬇️ 11.98MB/s
-      - US 031 | ⬇️ 11.97MB/s
-      - US 032 | ⬇️ 11.91MB/s
-      - US 033 | ⬇️ 11.58MB/s
-      - US 034 | ⬇️ 11.46MB/s
-      - CA 002 | ⬇️ 11.38MB/s
-      - CA 003 | ⬇️ 11.36MB/s
-      - CA 004 | ⬇️ 11.32MB/s
-      - US 035 | ⬇️ 11.31MB/s
-      - US 036 | ⬇️ 11.26MB/s
-      - CA 005 | ⬇️ 11.25MB/s
-      - US 037 | ⬇️ 11.20MB/s
-      - CA 006 | ⬇️ 11.14MB/s
-      - US 038 | ⬇️ 11.05MB/s
-      - "[www.v2nodes.com] ss-CA-1626..."
-      - CA-178.93.212.162-0194
-      - CA-178.93.212.171-0333
-      - CA-178.93.212.207-0206
-      - US-40.27.216.72-0174
-      - CA-178.93.212.108-0164
-      - US-158.173.6.9-0187
-      - US-173.244.56.6-5474
-      - CA-178.93.212.180-0240
-      - 216.106.178.238:52014
-      - CA-178.93.212.63-0340
-      - CA-178.93.212.27-0227
-      - CA-178.93.212.225-0183
-      - CA-178.93.212.90-0331
-      - CA-178.93.212.72-0512
-      - CA-178.93.212.198-0309
-      - CA-158.173.16.9-0192
-      - CA-178.93.212.99-0175
-      - CA-178.93.212.81-0278
-      - US-62.169.132.9-0160
-      - "[www.v2nodes.com] ss-US-1627... #2"
-      - CA-178.93.212.216-0177
-      - "[www.v2nodes.com] ss-CA-1625... #4"
-      - CA-178.93.212.144-0170
-      - 67.220.73.247:443
-      - US-185.122.130.18-0350
-      - US-216.106.176.112-0629
-      - "[www.v2nodes.com] ss-US-1626... #1"
-      - CA-178.93.212.135-0168
-      - 134.195.198.163:443
-      - 美国 - 紐華克 - 1
-      - US-185.122.130.27-5345
-      - US-185.116.173.9-0625
-      - CA-178.93.212.117-0162
-      - 67.220.73.147:52014
-      - US-167.88.63.29-0624
-      - US-185.155.103.9-0298
-      - 173.232.186.16:52014
-      - 未知90 47.0MB/s
-      - MX-151.242.20.27-0245
-      - MX-151.242.20.36-0195
-      - MX-151.242.20.18-0193
-      - US-185.155.103.209-0212
-      - 31.56.102.34:52014
-      - "@ConfigV2RayNG  👑 6"
-      - MX-151.242.20.9-0316
-      - US-23.108.41.72-0163
-      - US_speednode_0271
-      - ConfigV2RayNG 6
-      - ProxyPool | 🇺🇸 美国 | USA 14
-      - US-67.220.74.31-0633
-      - ⛸️31@ConfigV2RayNG
-      - 64.50.179.7:52014
-      - 69.33.238.34:52014
-      - "Channel id: @ConfigV2RayNG 🇺🇸 2"
-      - UA-178.93.231.18-0190
-      - ConfigV2RayNG  👑 9
-      - CA-137.184.174.93-5493
-      - 176.116.35.16:52014
-      - 47.253.226.114:443
-      - 5.161.29.23:443
-      - TW-136.176.200.18-5471
-      - TW-136.176.200.9-5470
-      - 日本 - 東京都 - 1
-      - 未知107
-      - JP-82.47.148.18-5304
-      - imaginary-warren.video-streams.org:443
-      - 149.40.57.134:19999
-      - JP-82.47.148.9-5303
-      - "@ConfigV2RayNG"
-      - US-38.99.82.25-0634
-      - guessable-turnpikes.cdn-content.com:443
+      - US 001 | ⬇️ 58.27MB/s
+      - US 002 | ⬇️ 46.15MB/s
+      - GB 001 | ⬇️ 31.68MB/s
+      - US 003 | ⬇️ 31.42MB/s
+      - GB 002 | ⬇️ 30.54MB/s
+      - US 004 | ⬇️ 30.53MB/s
+      - US 005 | ⬇️ 30.39MB/s
+      - US 006 | ⬇️ 28.96MB/s
+      - US 007 | ⬇️ 21.61MB/s
+      - US 008 | ⬇️ 21.46MB/s
+      - US 009 | ⬇️ 17.64MB/s
+      - US 010 | ⬇️ 17.38MB/s
+      - US 011 | ⬇️ 17.11MB/s
+      - US 012 | ⬇️ 17.10MB/s
+      - US 013 | ⬇️ 16.66MB/s
+      - US 014 | ⬇️ 16.60MB/s
+      - US 015 | ⬇️ 15.12MB/s
+      - US 016 | ⬇️ 14.87MB/s
+      - US 017 | ⬇️ 14.46MB/s
+      - US 018 | ⬇️ 14.42MB/s
+      - US 019 | ⬇️ 14.38MB/s
+      - US 020 | ⬇️ 14.18MB/s
+      - US 021 | ⬇️ 13.95MB/s
+      - US 022 | ⬇️ 12.78MB/s
+      - US 023 | ⬇️ 12.69MB/s
+      - US 024 | ⬇️ 12.26MB/s
+      - US 025 | ⬇️ 12.06MB/s
+      - US 026 | ⬇️ 11.89MB/s
+      - US 027 | ⬇️ 11.77MB/s
+      - US 028 | ⬇️ 11.46MB/s
+      - MX 001 | ⬇️ 11.38MB/s
+      - MX 002 | ⬇️ 11.33MB/s
+      - CA 001 | ⬇️ 11.17MB/s
+      - MX 003 | ⬇️ 11.11MB/s
+      - MX 004 | ⬇️ 11.11MB/s
+      - CA 002 | ⬇️ 10.97MB/s
+      - CA 003 | ⬇️ 10.97MB/s
+      - CA 004 | ⬇️ 10.92MB/s
+      - CA 005 | ⬇️ 10.91MB/s
+      - CA 006 | ⬇️ 10.90MB/s
+      - CA 007 | ⬇️ 10.90MB/s
+      - CA 008 | ⬇️ 10.77MB/s
+      - CA 009 | ⬇️ 10.74MB/s
+      - US 029 | ⬇️ 10.74MB/s
+      - US 030 | ⬇️ 10.58MB/s
+      - US 031 | ⬇️ 10.55MB/s
+      - US 032 | ⬇️ 10.53MB/s
+      - US 033 | ⬇️ 10.45MB/s
+      - CA 010 | ⬇️ 10.42MB/s
+      - CA 011 | ⬇️ 10.41MB/s
+      - US 034 | ⬇️ 10.34MB/s
+      - US 035 | ⬇️ 10.30MB/s
+      - US 036 | ⬇️ 9.96MB/s
+      - US 037 | ⬇️ 9.77MB/s
+      - US 038 | ⬇️ 9.75MB/s
+      - US 039 | ⬇️ 9.68MB/s
+      - US 040 | ⬇️ 9.66MB/s
+      - CA 012 | ⬇️ 9.48MB/s
+      - US 041 | ⬇️ 9.40MB/s
+      - US 042 | ⬇️ 9.39MB/s
+      - US 043 | ⬇️ 9.33MB/s
+      - CA 013 | ⬇️ 9.33MB/s
+      - US 044 | ⬇️ 9.33MB/s
+      - US 045 | ⬇️ 9.26MB/s
+      - CA 014 | ⬇️ 9.21MB/s
+      - MX 005 | ⬇️ 8.91MB/s
+      - US 046 | ⬇️ 8.91MB/s
+      - CA 015 | ⬇️ 8.86MB/s
+      - CA 016 | ⬇️ 8.83MB/s
+      - US 047 | ⬇️ 8.80MB/s
+      - CA 017 | ⬇️ 8.73MB/s
+      - US 048 | ⬇️ 8.70MB/s
+      - CA 018 | ⬇️ 8.66MB/s
+      - CA 019 | ⬇️ 8.56MB/s
+      - CA 020 | ⬇️ 8.50MB/s
+      - US 049 | ⬇️ 8.46MB/s
+      - CA 021 | ⬇️ 8.46MB/s
+      - CA 022 | ⬇️ 8.44MB/s
+      - CA 023 | ⬇️ 8.43MB/s
+      - US 050 | ⬇️ 8.41MB/s
+      - US 051 | ⬇️ 8.37MB/s
+      - CA 024 | ⬇️ 8.35MB/s
+      - CA 025 | ⬇️ 8.32MB/s
+      - GB 003 | ⬇️ 8.21MB/s
+      - CA 026 | ⬇️ 8.20MB/s
+      - US 052 | ⬇️ 8.12MB/s
+      - HK 001 | ⬇️ 6.94MB/s
+      - US 053 | ⬇️ 6.88MB/s
+      - US 054 | ⬇️ 6.59MB/s
+      - JP 001 | ⬇️ 6.41MB/s
+      - ConfigV2RayNG 7
+      - JP-163.8.44.9-5299
+      - JP-149.88.103.207-5396
+      - 日本 | JPN 5
+      - JP-82.47.148.18-5328
+      - TW-136.176.200.18-0352
+      - 172.99.190.209:19999
+      - GB-172.99.190.149-0559
+      - JP-82.47.148.9-5329
+      - DE-151.242.31.99-5401
+      - DE-151.242.31.180-5430
+      - DE-151.242.31.135-5411
+      - DE-151.242.31.189-5416
+      - DE-151.242.31.27-0297
+      - "[www.v2nodes.com] ss-GB-1625... #4"
+      - US48 3.6MB/s
+      - DE-151.242.31.18-0269
+      - TW-136.176.200.9-0333
+      - DE-151.242.31.63-0306
+      - NL-217.217.212.36-0268
+      - JP-163.8.44.18-5300
+      - JP-82.47.148.27-5327
+      - DE-151.242.31.108-0276
+      - NL-217.217.212.54-0241
+      - UA-188.191.111.49-0255
+      - DE-151.242.31.144-5398
+      - 89.222.112.204:19999
+      - UA-188.191.111.39-0252
+      - "[www.v2nodes.com] ss-NL-1565..."
+      - "[www.v2nodes.com] ss-GB-1616..."
   - name: ⛔️ 广告拦截
     type: select
     proxies:
@@ -508,123 +520,126 @@ proxy-groups:
       - 🔰 节点选择
       - ♻️ 自动选择
       - 🎯 全球直连
-      - US 001 | ⬇️ 40.73MB/s
-      - US 002 | ⬇️ 30.95MB/s
-      - US 003 | ⬇️ 30.77MB/s
-      - US 004 | ⬇️ 29.15MB/s
-      - US 005 | ⬇️ 28.47MB/s
-      - CA 001 | ⬇️ 27.78MB/s
-      - US 006 | ⬇️ 27.73MB/s
-      - US 007 | ⬇️ 25.95MB/s
-      - US 008 | ⬇️ 25.51MB/s
-      - US 009 | ⬇️ 23.56MB/s
-      - US 010 | ⬇️ 23.03MB/s
-      - US 011 | ⬇️ 22.86MB/s
-      - US 012 | ⬇️ 22.82MB/s
-      - US 013 | ⬇️ 22.80MB/s
-      - US 014 | ⬇️ 22.46MB/s
-      - US 015 | ⬇️ 20.75MB/s
-      - US 016 | ⬇️ 20.68MB/s
-      - US 017 | ⬇️ 20.43MB/s
-      - GB 001 | ⬇️ 20.18MB/s
-      - US 018 | ⬇️ 19.71MB/s
-      - US 019 | ⬇️ 18.87MB/s
-      - US 020 | ⬇️ 18.29MB/s
-      - US 021 | ⬇️ 18.02MB/s
-      - US 022 | ⬇️ 15.96MB/s
-      - US 023 | ⬇️ 15.85MB/s
-      - US 024 | ⬇️ 15.38MB/s
-      - US 025 | ⬇️ 14.68MB/s
-      - US 026 | ⬇️ 13.30MB/s
-      - US 027 | ⬇️ 12.87MB/s
-      - US 028 | ⬇️ 12.71MB/s
-      - US 029 | ⬇️ 12.08MB/s
-      - US 030 | ⬇️ 11.98MB/s
-      - US 031 | ⬇️ 11.97MB/s
-      - US 032 | ⬇️ 11.91MB/s
-      - US 033 | ⬇️ 11.58MB/s
-      - US 034 | ⬇️ 11.46MB/s
-      - CA 002 | ⬇️ 11.38MB/s
-      - CA 003 | ⬇️ 11.36MB/s
-      - CA 004 | ⬇️ 11.32MB/s
-      - US 035 | ⬇️ 11.31MB/s
-      - US 036 | ⬇️ 11.26MB/s
-      - CA 005 | ⬇️ 11.25MB/s
-      - US 037 | ⬇️ 11.20MB/s
-      - CA 006 | ⬇️ 11.14MB/s
-      - US 038 | ⬇️ 11.05MB/s
-      - "[www.v2nodes.com] ss-CA-1626..."
-      - CA-178.93.212.162-0194
-      - CA-178.93.212.171-0333
-      - CA-178.93.212.207-0206
-      - US-40.27.216.72-0174
-      - CA-178.93.212.108-0164
-      - US-158.173.6.9-0187
-      - US-173.244.56.6-5474
-      - CA-178.93.212.180-0240
-      - 216.106.178.238:52014
-      - CA-178.93.212.63-0340
-      - CA-178.93.212.27-0227
-      - CA-178.93.212.225-0183
-      - CA-178.93.212.90-0331
-      - CA-178.93.212.72-0512
-      - CA-178.93.212.198-0309
-      - CA-158.173.16.9-0192
-      - CA-178.93.212.99-0175
-      - CA-178.93.212.81-0278
-      - US-62.169.132.9-0160
-      - "[www.v2nodes.com] ss-US-1627... #2"
-      - CA-178.93.212.216-0177
-      - "[www.v2nodes.com] ss-CA-1625... #4"
-      - CA-178.93.212.144-0170
-      - 67.220.73.247:443
-      - US-185.122.130.18-0350
-      - US-216.106.176.112-0629
-      - "[www.v2nodes.com] ss-US-1626... #1"
-      - CA-178.93.212.135-0168
-      - 134.195.198.163:443
-      - 美国 - 紐華克 - 1
-      - US-185.122.130.27-5345
-      - US-185.116.173.9-0625
-      - CA-178.93.212.117-0162
-      - 67.220.73.147:52014
-      - US-167.88.63.29-0624
-      - US-185.155.103.9-0298
-      - 173.232.186.16:52014
-      - 未知90 47.0MB/s
-      - MX-151.242.20.27-0245
-      - MX-151.242.20.36-0195
-      - MX-151.242.20.18-0193
-      - US-185.155.103.209-0212
-      - 31.56.102.34:52014
-      - "@ConfigV2RayNG  👑 6"
-      - MX-151.242.20.9-0316
-      - US-23.108.41.72-0163
-      - US_speednode_0271
-      - ConfigV2RayNG 6
-      - ProxyPool | 🇺🇸 美国 | USA 14
-      - US-67.220.74.31-0633
-      - ⛸️31@ConfigV2RayNG
-      - 64.50.179.7:52014
-      - 69.33.238.34:52014
-      - "Channel id: @ConfigV2RayNG 🇺🇸 2"
-      - UA-178.93.231.18-0190
-      - ConfigV2RayNG  👑 9
-      - CA-137.184.174.93-5493
-      - 176.116.35.16:52014
-      - 47.253.226.114:443
-      - 5.161.29.23:443
-      - TW-136.176.200.18-5471
-      - TW-136.176.200.9-5470
-      - 日本 - 東京都 - 1
-      - 未知107
-      - JP-82.47.148.18-5304
-      - imaginary-warren.video-streams.org:443
-      - 149.40.57.134:19999
-      - JP-82.47.148.9-5303
-      - "@ConfigV2RayNG"
-      - US-38.99.82.25-0634
-      - guessable-turnpikes.cdn-content.com:443
+      - US 001 | ⬇️ 58.27MB/s
+      - US 002 | ⬇️ 46.15MB/s
+      - GB 001 | ⬇️ 31.68MB/s
+      - US 003 | ⬇️ 31.42MB/s
+      - GB 002 | ⬇️ 30.54MB/s
+      - US 004 | ⬇️ 30.53MB/s
+      - US 005 | ⬇️ 30.39MB/s
+      - US 006 | ⬇️ 28.96MB/s
+      - US 007 | ⬇️ 21.61MB/s
+      - US 008 | ⬇️ 21.46MB/s
+      - US 009 | ⬇️ 17.64MB/s
+      - US 010 | ⬇️ 17.38MB/s
+      - US 011 | ⬇️ 17.11MB/s
+      - US 012 | ⬇️ 17.10MB/s
+      - US 013 | ⬇️ 16.66MB/s
+      - US 014 | ⬇️ 16.60MB/s
+      - US 015 | ⬇️ 15.12MB/s
+      - US 016 | ⬇️ 14.87MB/s
+      - US 017 | ⬇️ 14.46MB/s
+      - US 018 | ⬇️ 14.42MB/s
+      - US 019 | ⬇️ 14.38MB/s
+      - US 020 | ⬇️ 14.18MB/s
+      - US 021 | ⬇️ 13.95MB/s
+      - US 022 | ⬇️ 12.78MB/s
+      - US 023 | ⬇️ 12.69MB/s
+      - US 024 | ⬇️ 12.26MB/s
+      - US 025 | ⬇️ 12.06MB/s
+      - US 026 | ⬇️ 11.89MB/s
+      - US 027 | ⬇️ 11.77MB/s
+      - US 028 | ⬇️ 11.46MB/s
+      - MX 001 | ⬇️ 11.38MB/s
+      - MX 002 | ⬇️ 11.33MB/s
+      - CA 001 | ⬇️ 11.17MB/s
+      - MX 003 | ⬇️ 11.11MB/s
+      - MX 004 | ⬇️ 11.11MB/s
+      - CA 002 | ⬇️ 10.97MB/s
+      - CA 003 | ⬇️ 10.97MB/s
+      - CA 004 | ⬇️ 10.92MB/s
+      - CA 005 | ⬇️ 10.91MB/s
+      - CA 006 | ⬇️ 10.90MB/s
+      - CA 007 | ⬇️ 10.90MB/s
+      - CA 008 | ⬇️ 10.77MB/s
+      - CA 009 | ⬇️ 10.74MB/s
+      - US 029 | ⬇️ 10.74MB/s
+      - US 030 | ⬇️ 10.58MB/s
+      - US 031 | ⬇️ 10.55MB/s
+      - US 032 | ⬇️ 10.53MB/s
+      - US 033 | ⬇️ 10.45MB/s
+      - CA 010 | ⬇️ 10.42MB/s
+      - CA 011 | ⬇️ 10.41MB/s
+      - US 034 | ⬇️ 10.34MB/s
+      - US 035 | ⬇️ 10.30MB/s
+      - US 036 | ⬇️ 9.96MB/s
+      - US 037 | ⬇️ 9.77MB/s
+      - US 038 | ⬇️ 9.75MB/s
+      - US 039 | ⬇️ 9.68MB/s
+      - US 040 | ⬇️ 9.66MB/s
+      - CA 012 | ⬇️ 9.48MB/s
+      - US 041 | ⬇️ 9.40MB/s
+      - US 042 | ⬇️ 9.39MB/s
+      - US 043 | ⬇️ 9.33MB/s
+      - CA 013 | ⬇️ 9.33MB/s
+      - US 044 | ⬇️ 9.33MB/s
+      - US 045 | ⬇️ 9.26MB/s
+      - CA 014 | ⬇️ 9.21MB/s
+      - MX 005 | ⬇️ 8.91MB/s
+      - US 046 | ⬇️ 8.91MB/s
+      - CA 015 | ⬇️ 8.86MB/s
+      - CA 016 | ⬇️ 8.83MB/s
+      - US 047 | ⬇️ 8.80MB/s
+      - CA 017 | ⬇️ 8.73MB/s
+      - US 048 | ⬇️ 8.70MB/s
+      - CA 018 | ⬇️ 8.66MB/s
+      - CA 019 | ⬇️ 8.56MB/s
+      - CA 020 | ⬇️ 8.50MB/s
+      - US 049 | ⬇️ 8.46MB/s
+      - CA 021 | ⬇️ 8.46MB/s
+      - CA 022 | ⬇️ 8.44MB/s
+      - CA 023 | ⬇️ 8.43MB/s
+      - US 050 | ⬇️ 8.41MB/s
+      - US 051 | ⬇️ 8.37MB/s
+      - CA 024 | ⬇️ 8.35MB/s
+      - CA 025 | ⬇️ 8.32MB/s
+      - GB 003 | ⬇️ 8.21MB/s
+      - CA 026 | ⬇️ 8.20MB/s
+      - US 052 | ⬇️ 8.12MB/s
+      - HK 001 | ⬇️ 6.94MB/s
+      - US 053 | ⬇️ 6.88MB/s
+      - US 054 | ⬇️ 6.59MB/s
+      - JP 001 | ⬇️ 6.41MB/s
+      - ConfigV2RayNG 7
+      - JP-163.8.44.9-5299
+      - JP-149.88.103.207-5396
+      - 日本 | JPN 5
+      - JP-82.47.148.18-5328
+      - TW-136.176.200.18-0352
+      - 172.99.190.209:19999
+      - GB-172.99.190.149-0559
+      - JP-82.47.148.9-5329
+      - DE-151.242.31.99-5401
+      - DE-151.242.31.180-5430
+      - DE-151.242.31.135-5411
+      - DE-151.242.31.189-5416
+      - DE-151.242.31.27-0297
+      - "[www.v2nodes.com] ss-GB-1625... #4"
+      - US48 3.6MB/s
+      - DE-151.242.31.18-0269
+      - TW-136.176.200.9-0333
+      - DE-151.242.31.63-0306
+      - NL-217.217.212.36-0268
+      - JP-163.8.44.18-5300
+      - JP-82.47.148.27-5327
+      - DE-151.242.31.108-0276
+      - NL-217.217.212.54-0241
+      - UA-188.191.111.49-0255
+      - DE-151.242.31.144-5398
+      - 89.222.112.204:19999
+      - UA-188.191.111.39-0252
+      - "[www.v2nodes.com] ss-NL-1565..."
+      - "[www.v2nodes.com] ss-GB-1616..."
   - name: 🌏 国内媒体
     type: select
     proxies:
@@ -635,368 +650,377 @@ proxy-groups:
     proxies:
       - 🎯 全球直连
       - 🔰 节点选择
-      - US 001 | ⬇️ 40.73MB/s
-      - US 002 | ⬇️ 30.95MB/s
-      - US 003 | ⬇️ 30.77MB/s
-      - US 004 | ⬇️ 29.15MB/s
-      - US 005 | ⬇️ 28.47MB/s
-      - CA 001 | ⬇️ 27.78MB/s
-      - US 006 | ⬇️ 27.73MB/s
-      - US 007 | ⬇️ 25.95MB/s
-      - US 008 | ⬇️ 25.51MB/s
-      - US 009 | ⬇️ 23.56MB/s
-      - US 010 | ⬇️ 23.03MB/s
-      - US 011 | ⬇️ 22.86MB/s
-      - US 012 | ⬇️ 22.82MB/s
-      - US 013 | ⬇️ 22.80MB/s
-      - US 014 | ⬇️ 22.46MB/s
-      - US 015 | ⬇️ 20.75MB/s
-      - US 016 | ⬇️ 20.68MB/s
-      - US 017 | ⬇️ 20.43MB/s
-      - GB 001 | ⬇️ 20.18MB/s
-      - US 018 | ⬇️ 19.71MB/s
-      - US 019 | ⬇️ 18.87MB/s
-      - US 020 | ⬇️ 18.29MB/s
-      - US 021 | ⬇️ 18.02MB/s
-      - US 022 | ⬇️ 15.96MB/s
-      - US 023 | ⬇️ 15.85MB/s
-      - US 024 | ⬇️ 15.38MB/s
-      - US 025 | ⬇️ 14.68MB/s
-      - US 026 | ⬇️ 13.30MB/s
-      - US 027 | ⬇️ 12.87MB/s
-      - US 028 | ⬇️ 12.71MB/s
-      - US 029 | ⬇️ 12.08MB/s
-      - US 030 | ⬇️ 11.98MB/s
-      - US 031 | ⬇️ 11.97MB/s
-      - US 032 | ⬇️ 11.91MB/s
-      - US 033 | ⬇️ 11.58MB/s
-      - US 034 | ⬇️ 11.46MB/s
-      - CA 002 | ⬇️ 11.38MB/s
-      - CA 003 | ⬇️ 11.36MB/s
-      - CA 004 | ⬇️ 11.32MB/s
-      - US 035 | ⬇️ 11.31MB/s
-      - US 036 | ⬇️ 11.26MB/s
-      - CA 005 | ⬇️ 11.25MB/s
-      - US 037 | ⬇️ 11.20MB/s
-      - CA 006 | ⬇️ 11.14MB/s
-      - US 038 | ⬇️ 11.05MB/s
-      - "[www.v2nodes.com] ss-CA-1626..."
-      - CA-178.93.212.162-0194
-      - CA-178.93.212.171-0333
-      - CA-178.93.212.207-0206
-      - US-40.27.216.72-0174
-      - CA-178.93.212.108-0164
-      - US-158.173.6.9-0187
-      - US-173.244.56.6-5474
-      - CA-178.93.212.180-0240
-      - 216.106.178.238:52014
-      - CA-178.93.212.63-0340
-      - CA-178.93.212.27-0227
-      - CA-178.93.212.225-0183
-      - CA-178.93.212.90-0331
-      - CA-178.93.212.72-0512
-      - CA-178.93.212.198-0309
-      - CA-158.173.16.9-0192
-      - CA-178.93.212.99-0175
-      - CA-178.93.212.81-0278
-      - US-62.169.132.9-0160
-      - "[www.v2nodes.com] ss-US-1627... #2"
-      - CA-178.93.212.216-0177
-      - "[www.v2nodes.com] ss-CA-1625... #4"
-      - CA-178.93.212.144-0170
-      - 67.220.73.247:443
-      - US-185.122.130.18-0350
-      - US-216.106.176.112-0629
-      - "[www.v2nodes.com] ss-US-1626... #1"
-      - CA-178.93.212.135-0168
-      - 134.195.198.163:443
-      - 美国 - 紐華克 - 1
-      - US-185.122.130.27-5345
-      - US-185.116.173.9-0625
-      - CA-178.93.212.117-0162
-      - 67.220.73.147:52014
-      - US-167.88.63.29-0624
-      - US-185.155.103.9-0298
-      - 173.232.186.16:52014
-      - 未知90 47.0MB/s
-      - MX-151.242.20.27-0245
-      - MX-151.242.20.36-0195
-      - MX-151.242.20.18-0193
-      - US-185.155.103.209-0212
-      - 31.56.102.34:52014
-      - "@ConfigV2RayNG  👑 6"
-      - MX-151.242.20.9-0316
-      - US-23.108.41.72-0163
-      - US_speednode_0271
-      - ConfigV2RayNG 6
-      - ProxyPool | 🇺🇸 美国 | USA 14
-      - US-67.220.74.31-0633
-      - ⛸️31@ConfigV2RayNG
-      - 64.50.179.7:52014
-      - 69.33.238.34:52014
-      - "Channel id: @ConfigV2RayNG 🇺🇸 2"
-      - UA-178.93.231.18-0190
-      - ConfigV2RayNG  👑 9
-      - CA-137.184.174.93-5493
-      - 176.116.35.16:52014
-      - 47.253.226.114:443
-      - 5.161.29.23:443
-      - TW-136.176.200.18-5471
-      - TW-136.176.200.9-5470
-      - 日本 - 東京都 - 1
-      - 未知107
-      - JP-82.47.148.18-5304
-      - imaginary-warren.video-streams.org:443
-      - 149.40.57.134:19999
-      - JP-82.47.148.9-5303
-      - "@ConfigV2RayNG"
-      - US-38.99.82.25-0634
-      - guessable-turnpikes.cdn-content.com:443
+      - US 001 | ⬇️ 58.27MB/s
+      - US 002 | ⬇️ 46.15MB/s
+      - GB 001 | ⬇️ 31.68MB/s
+      - US 003 | ⬇️ 31.42MB/s
+      - GB 002 | ⬇️ 30.54MB/s
+      - US 004 | ⬇️ 30.53MB/s
+      - US 005 | ⬇️ 30.39MB/s
+      - US 006 | ⬇️ 28.96MB/s
+      - US 007 | ⬇️ 21.61MB/s
+      - US 008 | ⬇️ 21.46MB/s
+      - US 009 | ⬇️ 17.64MB/s
+      - US 010 | ⬇️ 17.38MB/s
+      - US 011 | ⬇️ 17.11MB/s
+      - US 012 | ⬇️ 17.10MB/s
+      - US 013 | ⬇️ 16.66MB/s
+      - US 014 | ⬇️ 16.60MB/s
+      - US 015 | ⬇️ 15.12MB/s
+      - US 016 | ⬇️ 14.87MB/s
+      - US 017 | ⬇️ 14.46MB/s
+      - US 018 | ⬇️ 14.42MB/s
+      - US 019 | ⬇️ 14.38MB/s
+      - US 020 | ⬇️ 14.18MB/s
+      - US 021 | ⬇️ 13.95MB/s
+      - US 022 | ⬇️ 12.78MB/s
+      - US 023 | ⬇️ 12.69MB/s
+      - US 024 | ⬇️ 12.26MB/s
+      - US 025 | ⬇️ 12.06MB/s
+      - US 026 | ⬇️ 11.89MB/s
+      - US 027 | ⬇️ 11.77MB/s
+      - US 028 | ⬇️ 11.46MB/s
+      - MX 001 | ⬇️ 11.38MB/s
+      - MX 002 | ⬇️ 11.33MB/s
+      - CA 001 | ⬇️ 11.17MB/s
+      - MX 003 | ⬇️ 11.11MB/s
+      - MX 004 | ⬇️ 11.11MB/s
+      - CA 002 | ⬇️ 10.97MB/s
+      - CA 003 | ⬇️ 10.97MB/s
+      - CA 004 | ⬇️ 10.92MB/s
+      - CA 005 | ⬇️ 10.91MB/s
+      - CA 006 | ⬇️ 10.90MB/s
+      - CA 007 | ⬇️ 10.90MB/s
+      - CA 008 | ⬇️ 10.77MB/s
+      - CA 009 | ⬇️ 10.74MB/s
+      - US 029 | ⬇️ 10.74MB/s
+      - US 030 | ⬇️ 10.58MB/s
+      - US 031 | ⬇️ 10.55MB/s
+      - US 032 | ⬇️ 10.53MB/s
+      - US 033 | ⬇️ 10.45MB/s
+      - CA 010 | ⬇️ 10.42MB/s
+      - CA 011 | ⬇️ 10.41MB/s
+      - US 034 | ⬇️ 10.34MB/s
+      - US 035 | ⬇️ 10.30MB/s
+      - US 036 | ⬇️ 9.96MB/s
+      - US 037 | ⬇️ 9.77MB/s
+      - US 038 | ⬇️ 9.75MB/s
+      - US 039 | ⬇️ 9.68MB/s
+      - US 040 | ⬇️ 9.66MB/s
+      - CA 012 | ⬇️ 9.48MB/s
+      - US 041 | ⬇️ 9.40MB/s
+      - US 042 | ⬇️ 9.39MB/s
+      - US 043 | ⬇️ 9.33MB/s
+      - CA 013 | ⬇️ 9.33MB/s
+      - US 044 | ⬇️ 9.33MB/s
+      - US 045 | ⬇️ 9.26MB/s
+      - CA 014 | ⬇️ 9.21MB/s
+      - MX 005 | ⬇️ 8.91MB/s
+      - US 046 | ⬇️ 8.91MB/s
+      - CA 015 | ⬇️ 8.86MB/s
+      - CA 016 | ⬇️ 8.83MB/s
+      - US 047 | ⬇️ 8.80MB/s
+      - CA 017 | ⬇️ 8.73MB/s
+      - US 048 | ⬇️ 8.70MB/s
+      - CA 018 | ⬇️ 8.66MB/s
+      - CA 019 | ⬇️ 8.56MB/s
+      - CA 020 | ⬇️ 8.50MB/s
+      - US 049 | ⬇️ 8.46MB/s
+      - CA 021 | ⬇️ 8.46MB/s
+      - CA 022 | ⬇️ 8.44MB/s
+      - CA 023 | ⬇️ 8.43MB/s
+      - US 050 | ⬇️ 8.41MB/s
+      - US 051 | ⬇️ 8.37MB/s
+      - CA 024 | ⬇️ 8.35MB/s
+      - CA 025 | ⬇️ 8.32MB/s
+      - GB 003 | ⬇️ 8.21MB/s
+      - CA 026 | ⬇️ 8.20MB/s
+      - US 052 | ⬇️ 8.12MB/s
+      - HK 001 | ⬇️ 6.94MB/s
+      - US 053 | ⬇️ 6.88MB/s
+      - US 054 | ⬇️ 6.59MB/s
+      - JP 001 | ⬇️ 6.41MB/s
+      - ConfigV2RayNG 7
+      - JP-163.8.44.9-5299
+      - JP-149.88.103.207-5396
+      - 日本 | JPN 5
+      - JP-82.47.148.18-5328
+      - TW-136.176.200.18-0352
+      - 172.99.190.209:19999
+      - GB-172.99.190.149-0559
+      - JP-82.47.148.9-5329
+      - DE-151.242.31.99-5401
+      - DE-151.242.31.180-5430
+      - DE-151.242.31.135-5411
+      - DE-151.242.31.189-5416
+      - DE-151.242.31.27-0297
+      - "[www.v2nodes.com] ss-GB-1625... #4"
+      - US48 3.6MB/s
+      - DE-151.242.31.18-0269
+      - TW-136.176.200.9-0333
+      - DE-151.242.31.63-0306
+      - NL-217.217.212.36-0268
+      - JP-163.8.44.18-5300
+      - JP-82.47.148.27-5327
+      - DE-151.242.31.108-0276
+      - NL-217.217.212.54-0241
+      - UA-188.191.111.49-0255
+      - DE-151.242.31.144-5398
+      - 89.222.112.204:19999
+      - UA-188.191.111.39-0252
+      - "[www.v2nodes.com] ss-NL-1565..."
+      - "[www.v2nodes.com] ss-GB-1616..."
   - name: 📲 电报信息
     type: select
     proxies:
       - 🔰 节点选择
       - 🎯 全球直连
-      - US 001 | ⬇️ 40.73MB/s
-      - US 002 | ⬇️ 30.95MB/s
-      - US 003 | ⬇️ 30.77MB/s
-      - US 004 | ⬇️ 29.15MB/s
-      - US 005 | ⬇️ 28.47MB/s
-      - CA 001 | ⬇️ 27.78MB/s
-      - US 006 | ⬇️ 27.73MB/s
-      - US 007 | ⬇️ 25.95MB/s
-      - US 008 | ⬇️ 25.51MB/s
-      - US 009 | ⬇️ 23.56MB/s
-      - US 010 | ⬇️ 23.03MB/s
-      - US 011 | ⬇️ 22.86MB/s
-      - US 012 | ⬇️ 22.82MB/s
-      - US 013 | ⬇️ 22.80MB/s
-      - US 014 | ⬇️ 22.46MB/s
-      - US 015 | ⬇️ 20.75MB/s
-      - US 016 | ⬇️ 20.68MB/s
-      - US 017 | ⬇️ 20.43MB/s
-      - GB 001 | ⬇️ 20.18MB/s
-      - US 018 | ⬇️ 19.71MB/s
-      - US 019 | ⬇️ 18.87MB/s
-      - US 020 | ⬇️ 18.29MB/s
-      - US 021 | ⬇️ 18.02MB/s
-      - US 022 | ⬇️ 15.96MB/s
-      - US 023 | ⬇️ 15.85MB/s
-      - US 024 | ⬇️ 15.38MB/s
-      - US 025 | ⬇️ 14.68MB/s
-      - US 026 | ⬇️ 13.30MB/s
-      - US 027 | ⬇️ 12.87MB/s
-      - US 028 | ⬇️ 12.71MB/s
-      - US 029 | ⬇️ 12.08MB/s
-      - US 030 | ⬇️ 11.98MB/s
-      - US 031 | ⬇️ 11.97MB/s
-      - US 032 | ⬇️ 11.91MB/s
-      - US 033 | ⬇️ 11.58MB/s
-      - US 034 | ⬇️ 11.46MB/s
-      - CA 002 | ⬇️ 11.38MB/s
-      - CA 003 | ⬇️ 11.36MB/s
-      - CA 004 | ⬇️ 11.32MB/s
-      - US 035 | ⬇️ 11.31MB/s
-      - US 036 | ⬇️ 11.26MB/s
-      - CA 005 | ⬇️ 11.25MB/s
-      - US 037 | ⬇️ 11.20MB/s
-      - CA 006 | ⬇️ 11.14MB/s
-      - US 038 | ⬇️ 11.05MB/s
-      - "[www.v2nodes.com] ss-CA-1626..."
-      - CA-178.93.212.162-0194
-      - CA-178.93.212.171-0333
-      - CA-178.93.212.207-0206
-      - US-40.27.216.72-0174
-      - CA-178.93.212.108-0164
-      - US-158.173.6.9-0187
-      - US-173.244.56.6-5474
-      - CA-178.93.212.180-0240
-      - 216.106.178.238:52014
-      - CA-178.93.212.63-0340
-      - CA-178.93.212.27-0227
-      - CA-178.93.212.225-0183
-      - CA-178.93.212.90-0331
-      - CA-178.93.212.72-0512
-      - CA-178.93.212.198-0309
-      - CA-158.173.16.9-0192
-      - CA-178.93.212.99-0175
-      - CA-178.93.212.81-0278
-      - US-62.169.132.9-0160
-      - "[www.v2nodes.com] ss-US-1627... #2"
-      - CA-178.93.212.216-0177
-      - "[www.v2nodes.com] ss-CA-1625... #4"
-      - CA-178.93.212.144-0170
-      - 67.220.73.247:443
-      - US-185.122.130.18-0350
-      - US-216.106.176.112-0629
-      - "[www.v2nodes.com] ss-US-1626... #1"
-      - CA-178.93.212.135-0168
-      - 134.195.198.163:443
-      - 美国 - 紐華克 - 1
-      - US-185.122.130.27-5345
-      - US-185.116.173.9-0625
-      - CA-178.93.212.117-0162
-      - 67.220.73.147:52014
-      - US-167.88.63.29-0624
-      - US-185.155.103.9-0298
-      - 173.232.186.16:52014
-      - 未知90 47.0MB/s
-      - MX-151.242.20.27-0245
-      - MX-151.242.20.36-0195
-      - MX-151.242.20.18-0193
-      - US-185.155.103.209-0212
-      - 31.56.102.34:52014
-      - "@ConfigV2RayNG  👑 6"
-      - MX-151.242.20.9-0316
-      - US-23.108.41.72-0163
-      - US_speednode_0271
-      - ConfigV2RayNG 6
-      - ProxyPool | 🇺🇸 美国 | USA 14
-      - US-67.220.74.31-0633
-      - ⛸️31@ConfigV2RayNG
-      - 64.50.179.7:52014
-      - 69.33.238.34:52014
-      - "Channel id: @ConfigV2RayNG 🇺🇸 2"
-      - UA-178.93.231.18-0190
-      - ConfigV2RayNG  👑 9
-      - CA-137.184.174.93-5493
-      - 176.116.35.16:52014
-      - 47.253.226.114:443
-      - 5.161.29.23:443
-      - TW-136.176.200.18-5471
-      - TW-136.176.200.9-5470
-      - 日本 - 東京都 - 1
-      - 未知107
-      - JP-82.47.148.18-5304
-      - imaginary-warren.video-streams.org:443
-      - 149.40.57.134:19999
-      - JP-82.47.148.9-5303
-      - "@ConfigV2RayNG"
-      - US-38.99.82.25-0634
-      - guessable-turnpikes.cdn-content.com:443
+      - US 001 | ⬇️ 58.27MB/s
+      - US 002 | ⬇️ 46.15MB/s
+      - GB 001 | ⬇️ 31.68MB/s
+      - US 003 | ⬇️ 31.42MB/s
+      - GB 002 | ⬇️ 30.54MB/s
+      - US 004 | ⬇️ 30.53MB/s
+      - US 005 | ⬇️ 30.39MB/s
+      - US 006 | ⬇️ 28.96MB/s
+      - US 007 | ⬇️ 21.61MB/s
+      - US 008 | ⬇️ 21.46MB/s
+      - US 009 | ⬇️ 17.64MB/s
+      - US 010 | ⬇️ 17.38MB/s
+      - US 011 | ⬇️ 17.11MB/s
+      - US 012 | ⬇️ 17.10MB/s
+      - US 013 | ⬇️ 16.66MB/s
+      - US 014 | ⬇️ 16.60MB/s
+      - US 015 | ⬇️ 15.12MB/s
+      - US 016 | ⬇️ 14.87MB/s
+      - US 017 | ⬇️ 14.46MB/s
+      - US 018 | ⬇️ 14.42MB/s
+      - US 019 | ⬇️ 14.38MB/s
+      - US 020 | ⬇️ 14.18MB/s
+      - US 021 | ⬇️ 13.95MB/s
+      - US 022 | ⬇️ 12.78MB/s
+      - US 023 | ⬇️ 12.69MB/s
+      - US 024 | ⬇️ 12.26MB/s
+      - US 025 | ⬇️ 12.06MB/s
+      - US 026 | ⬇️ 11.89MB/s
+      - US 027 | ⬇️ 11.77MB/s
+      - US 028 | ⬇️ 11.46MB/s
+      - MX 001 | ⬇️ 11.38MB/s
+      - MX 002 | ⬇️ 11.33MB/s
+      - CA 001 | ⬇️ 11.17MB/s
+      - MX 003 | ⬇️ 11.11MB/s
+      - MX 004 | ⬇️ 11.11MB/s
+      - CA 002 | ⬇️ 10.97MB/s
+      - CA 003 | ⬇️ 10.97MB/s
+      - CA 004 | ⬇️ 10.92MB/s
+      - CA 005 | ⬇️ 10.91MB/s
+      - CA 006 | ⬇️ 10.90MB/s
+      - CA 007 | ⬇️ 10.90MB/s
+      - CA 008 | ⬇️ 10.77MB/s
+      - CA 009 | ⬇️ 10.74MB/s
+      - US 029 | ⬇️ 10.74MB/s
+      - US 030 | ⬇️ 10.58MB/s
+      - US 031 | ⬇️ 10.55MB/s
+      - US 032 | ⬇️ 10.53MB/s
+      - US 033 | ⬇️ 10.45MB/s
+      - CA 010 | ⬇️ 10.42MB/s
+      - CA 011 | ⬇️ 10.41MB/s
+      - US 034 | ⬇️ 10.34MB/s
+      - US 035 | ⬇️ 10.30MB/s
+      - US 036 | ⬇️ 9.96MB/s
+      - US 037 | ⬇️ 9.77MB/s
+      - US 038 | ⬇️ 9.75MB/s
+      - US 039 | ⬇️ 9.68MB/s
+      - US 040 | ⬇️ 9.66MB/s
+      - CA 012 | ⬇️ 9.48MB/s
+      - US 041 | ⬇️ 9.40MB/s
+      - US 042 | ⬇️ 9.39MB/s
+      - US 043 | ⬇️ 9.33MB/s
+      - CA 013 | ⬇️ 9.33MB/s
+      - US 044 | ⬇️ 9.33MB/s
+      - US 045 | ⬇️ 9.26MB/s
+      - CA 014 | ⬇️ 9.21MB/s
+      - MX 005 | ⬇️ 8.91MB/s
+      - US 046 | ⬇️ 8.91MB/s
+      - CA 015 | ⬇️ 8.86MB/s
+      - CA 016 | ⬇️ 8.83MB/s
+      - US 047 | ⬇️ 8.80MB/s
+      - CA 017 | ⬇️ 8.73MB/s
+      - US 048 | ⬇️ 8.70MB/s
+      - CA 018 | ⬇️ 8.66MB/s
+      - CA 019 | ⬇️ 8.56MB/s
+      - CA 020 | ⬇️ 8.50MB/s
+      - US 049 | ⬇️ 8.46MB/s
+      - CA 021 | ⬇️ 8.46MB/s
+      - CA 022 | ⬇️ 8.44MB/s
+      - CA 023 | ⬇️ 8.43MB/s
+      - US 050 | ⬇️ 8.41MB/s
+      - US 051 | ⬇️ 8.37MB/s
+      - CA 024 | ⬇️ 8.35MB/s
+      - CA 025 | ⬇️ 8.32MB/s
+      - GB 003 | ⬇️ 8.21MB/s
+      - CA 026 | ⬇️ 8.20MB/s
+      - US 052 | ⬇️ 8.12MB/s
+      - HK 001 | ⬇️ 6.94MB/s
+      - US 053 | ⬇️ 6.88MB/s
+      - US 054 | ⬇️ 6.59MB/s
+      - JP 001 | ⬇️ 6.41MB/s
+      - ConfigV2RayNG 7
+      - JP-163.8.44.9-5299
+      - JP-149.88.103.207-5396
+      - 日本 | JPN 5
+      - JP-82.47.148.18-5328
+      - TW-136.176.200.18-0352
+      - 172.99.190.209:19999
+      - GB-172.99.190.149-0559
+      - JP-82.47.148.9-5329
+      - DE-151.242.31.99-5401
+      - DE-151.242.31.180-5430
+      - DE-151.242.31.135-5411
+      - DE-151.242.31.189-5416
+      - DE-151.242.31.27-0297
+      - "[www.v2nodes.com] ss-GB-1625... #4"
+      - US48 3.6MB/s
+      - DE-151.242.31.18-0269
+      - TW-136.176.200.9-0333
+      - DE-151.242.31.63-0306
+      - NL-217.217.212.36-0268
+      - JP-163.8.44.18-5300
+      - JP-82.47.148.27-5327
+      - DE-151.242.31.108-0276
+      - NL-217.217.212.54-0241
+      - UA-188.191.111.49-0255
+      - DE-151.242.31.144-5398
+      - 89.222.112.204:19999
+      - UA-188.191.111.39-0252
+      - "[www.v2nodes.com] ss-NL-1565..."
+      - "[www.v2nodes.com] ss-GB-1616..."
   - name: 🍎 苹果服务
     type: select
     proxies:
       - 🔰 节点选择
       - 🎯 全球直连
       - ♻️ 自动选择
-      - US 001 | ⬇️ 40.73MB/s
-      - US 002 | ⬇️ 30.95MB/s
-      - US 003 | ⬇️ 30.77MB/s
-      - US 004 | ⬇️ 29.15MB/s
-      - US 005 | ⬇️ 28.47MB/s
-      - CA 001 | ⬇️ 27.78MB/s
-      - US 006 | ⬇️ 27.73MB/s
-      - US 007 | ⬇️ 25.95MB/s
-      - US 008 | ⬇️ 25.51MB/s
-      - US 009 | ⬇️ 23.56MB/s
-      - US 010 | ⬇️ 23.03MB/s
-      - US 011 | ⬇️ 22.86MB/s
-      - US 012 | ⬇️ 22.82MB/s
-      - US 013 | ⬇️ 22.80MB/s
-      - US 014 | ⬇️ 22.46MB/s
-      - US 015 | ⬇️ 20.75MB/s
-      - US 016 | ⬇️ 20.68MB/s
-      - US 017 | ⬇️ 20.43MB/s
-      - GB 001 | ⬇️ 20.18MB/s
-      - US 018 | ⬇️ 19.71MB/s
-      - US 019 | ⬇️ 18.87MB/s
-      - US 020 | ⬇️ 18.29MB/s
-      - US 021 | ⬇️ 18.02MB/s
-      - US 022 | ⬇️ 15.96MB/s
-      - US 023 | ⬇️ 15.85MB/s
-      - US 024 | ⬇️ 15.38MB/s
-      - US 025 | ⬇️ 14.68MB/s
-      - US 026 | ⬇️ 13.30MB/s
-      - US 027 | ⬇️ 12.87MB/s
-      - US 028 | ⬇️ 12.71MB/s
-      - US 029 | ⬇️ 12.08MB/s
-      - US 030 | ⬇️ 11.98MB/s
-      - US 031 | ⬇️ 11.97MB/s
-      - US 032 | ⬇️ 11.91MB/s
-      - US 033 | ⬇️ 11.58MB/s
-      - US 034 | ⬇️ 11.46MB/s
-      - CA 002 | ⬇️ 11.38MB/s
-      - CA 003 | ⬇️ 11.36MB/s
-      - CA 004 | ⬇️ 11.32MB/s
-      - US 035 | ⬇️ 11.31MB/s
-      - US 036 | ⬇️ 11.26MB/s
-      - CA 005 | ⬇️ 11.25MB/s
-      - US 037 | ⬇️ 11.20MB/s
-      - CA 006 | ⬇️ 11.14MB/s
-      - US 038 | ⬇️ 11.05MB/s
-      - "[www.v2nodes.com] ss-CA-1626..."
-      - CA-178.93.212.162-0194
-      - CA-178.93.212.171-0333
-      - CA-178.93.212.207-0206
-      - US-40.27.216.72-0174
-      - CA-178.93.212.108-0164
-      - US-158.173.6.9-0187
-      - US-173.244.56.6-5474
-      - CA-178.93.212.180-0240
-      - 216.106.178.238:52014
-      - CA-178.93.212.63-0340
-      - CA-178.93.212.27-0227
-      - CA-178.93.212.225-0183
-      - CA-178.93.212.90-0331
-      - CA-178.93.212.72-0512
-      - CA-178.93.212.198-0309
-      - CA-158.173.16.9-0192
-      - CA-178.93.212.99-0175
-      - CA-178.93.212.81-0278
-      - US-62.169.132.9-0160
-      - "[www.v2nodes.com] ss-US-1627... #2"
-      - CA-178.93.212.216-0177
-      - "[www.v2nodes.com] ss-CA-1625... #4"
-      - CA-178.93.212.144-0170
-      - 67.220.73.247:443
-      - US-185.122.130.18-0350
-      - US-216.106.176.112-0629
-      - "[www.v2nodes.com] ss-US-1626... #1"
-      - CA-178.93.212.135-0168
-      - 134.195.198.163:443
-      - 美国 - 紐華克 - 1
-      - US-185.122.130.27-5345
-      - US-185.116.173.9-0625
-      - CA-178.93.212.117-0162
-      - 67.220.73.147:52014
-      - US-167.88.63.29-0624
-      - US-185.155.103.9-0298
-      - 173.232.186.16:52014
-      - 未知90 47.0MB/s
-      - MX-151.242.20.27-0245
-      - MX-151.242.20.36-0195
-      - MX-151.242.20.18-0193
-      - US-185.155.103.209-0212
-      - 31.56.102.34:52014
-      - "@ConfigV2RayNG  👑 6"
-      - MX-151.242.20.9-0316
-      - US-23.108.41.72-0163
-      - US_speednode_0271
-      - ConfigV2RayNG 6
-      - ProxyPool | 🇺🇸 美国 | USA 14
-      - US-67.220.74.31-0633
-      - ⛸️31@ConfigV2RayNG
-      - 64.50.179.7:52014
-      - 69.33.238.34:52014
-      - "Channel id: @ConfigV2RayNG 🇺🇸 2"
-      - UA-178.93.231.18-0190
-      - ConfigV2RayNG  👑 9
-      - CA-137.184.174.93-5493
-      - 176.116.35.16:52014
-      - 47.253.226.114:443
-      - 5.161.29.23:443
-      - TW-136.176.200.18-5471
-      - TW-136.176.200.9-5470
-      - 日本 - 東京都 - 1
-      - 未知107
-      - JP-82.47.148.18-5304
-      - imaginary-warren.video-streams.org:443
-      - 149.40.57.134:19999
-      - JP-82.47.148.9-5303
-      - "@ConfigV2RayNG"
-      - US-38.99.82.25-0634
-      - guessable-turnpikes.cdn-content.com:443
+      - US 001 | ⬇️ 58.27MB/s
+      - US 002 | ⬇️ 46.15MB/s
+      - GB 001 | ⬇️ 31.68MB/s
+      - US 003 | ⬇️ 31.42MB/s
+      - GB 002 | ⬇️ 30.54MB/s
+      - US 004 | ⬇️ 30.53MB/s
+      - US 005 | ⬇️ 30.39MB/s
+      - US 006 | ⬇️ 28.96MB/s
+      - US 007 | ⬇️ 21.61MB/s
+      - US 008 | ⬇️ 21.46MB/s
+      - US 009 | ⬇️ 17.64MB/s
+      - US 010 | ⬇️ 17.38MB/s
+      - US 011 | ⬇️ 17.11MB/s
+      - US 012 | ⬇️ 17.10MB/s
+      - US 013 | ⬇️ 16.66MB/s
+      - US 014 | ⬇️ 16.60MB/s
+      - US 015 | ⬇️ 15.12MB/s
+      - US 016 | ⬇️ 14.87MB/s
+      - US 017 | ⬇️ 14.46MB/s
+      - US 018 | ⬇️ 14.42MB/s
+      - US 019 | ⬇️ 14.38MB/s
+      - US 020 | ⬇️ 14.18MB/s
+      - US 021 | ⬇️ 13.95MB/s
+      - US 022 | ⬇️ 12.78MB/s
+      - US 023 | ⬇️ 12.69MB/s
+      - US 024 | ⬇️ 12.26MB/s
+      - US 025 | ⬇️ 12.06MB/s
+      - US 026 | ⬇️ 11.89MB/s
+      - US 027 | ⬇️ 11.77MB/s
+      - US 028 | ⬇️ 11.46MB/s
+      - MX 001 | ⬇️ 11.38MB/s
+      - MX 002 | ⬇️ 11.33MB/s
+      - CA 001 | ⬇️ 11.17MB/s
+      - MX 003 | ⬇️ 11.11MB/s
+      - MX 004 | ⬇️ 11.11MB/s
+      - CA 002 | ⬇️ 10.97MB/s
+      - CA 003 | ⬇️ 10.97MB/s
+      - CA 004 | ⬇️ 10.92MB/s
+      - CA 005 | ⬇️ 10.91MB/s
+      - CA 006 | ⬇️ 10.90MB/s
+      - CA 007 | ⬇️ 10.90MB/s
+      - CA 008 | ⬇️ 10.77MB/s
+      - CA 009 | ⬇️ 10.74MB/s
+      - US 029 | ⬇️ 10.74MB/s
+      - US 030 | ⬇️ 10.58MB/s
+      - US 031 | ⬇️ 10.55MB/s
+      - US 032 | ⬇️ 10.53MB/s
+      - US 033 | ⬇️ 10.45MB/s
+      - CA 010 | ⬇️ 10.42MB/s
+      - CA 011 | ⬇️ 10.41MB/s
+      - US 034 | ⬇️ 10.34MB/s
+      - US 035 | ⬇️ 10.30MB/s
+      - US 036 | ⬇️ 9.96MB/s
+      - US 037 | ⬇️ 9.77MB/s
+      - US 038 | ⬇️ 9.75MB/s
+      - US 039 | ⬇️ 9.68MB/s
+      - US 040 | ⬇️ 9.66MB/s
+      - CA 012 | ⬇️ 9.48MB/s
+      - US 041 | ⬇️ 9.40MB/s
+      - US 042 | ⬇️ 9.39MB/s
+      - US 043 | ⬇️ 9.33MB/s
+      - CA 013 | ⬇️ 9.33MB/s
+      - US 044 | ⬇️ 9.33MB/s
+      - US 045 | ⬇️ 9.26MB/s
+      - CA 014 | ⬇️ 9.21MB/s
+      - MX 005 | ⬇️ 8.91MB/s
+      - US 046 | ⬇️ 8.91MB/s
+      - CA 015 | ⬇️ 8.86MB/s
+      - CA 016 | ⬇️ 8.83MB/s
+      - US 047 | ⬇️ 8.80MB/s
+      - CA 017 | ⬇️ 8.73MB/s
+      - US 048 | ⬇️ 8.70MB/s
+      - CA 018 | ⬇️ 8.66MB/s
+      - CA 019 | ⬇️ 8.56MB/s
+      - CA 020 | ⬇️ 8.50MB/s
+      - US 049 | ⬇️ 8.46MB/s
+      - CA 021 | ⬇️ 8.46MB/s
+      - CA 022 | ⬇️ 8.44MB/s
+      - CA 023 | ⬇️ 8.43MB/s
+      - US 050 | ⬇️ 8.41MB/s
+      - US 051 | ⬇️ 8.37MB/s
+      - CA 024 | ⬇️ 8.35MB/s
+      - CA 025 | ⬇️ 8.32MB/s
+      - GB 003 | ⬇️ 8.21MB/s
+      - CA 026 | ⬇️ 8.20MB/s
+      - US 052 | ⬇️ 8.12MB/s
+      - HK 001 | ⬇️ 6.94MB/s
+      - US 053 | ⬇️ 6.88MB/s
+      - US 054 | ⬇️ 6.59MB/s
+      - JP 001 | ⬇️ 6.41MB/s
+      - ConfigV2RayNG 7
+      - JP-163.8.44.9-5299
+      - JP-149.88.103.207-5396
+      - 日本 | JPN 5
+      - JP-82.47.148.18-5328
+      - TW-136.176.200.18-0352
+      - 172.99.190.209:19999
+      - GB-172.99.190.149-0559
+      - JP-82.47.148.9-5329
+      - DE-151.242.31.99-5401
+      - DE-151.242.31.180-5430
+      - DE-151.242.31.135-5411
+      - DE-151.242.31.189-5416
+      - DE-151.242.31.27-0297
+      - "[www.v2nodes.com] ss-GB-1625... #4"
+      - US48 3.6MB/s
+      - DE-151.242.31.18-0269
+      - TW-136.176.200.9-0333
+      - DE-151.242.31.63-0306
+      - NL-217.217.212.36-0268
+      - JP-163.8.44.18-5300
+      - JP-82.47.148.27-5327
+      - DE-151.242.31.108-0276
+      - NL-217.217.212.54-0241
+      - UA-188.191.111.49-0255
+      - DE-151.242.31.144-5398
+      - 89.222.112.204:19999
+      - UA-188.191.111.39-0252
+      - "[www.v2nodes.com] ss-NL-1565..."
+      - "[www.v2nodes.com] ss-GB-1616..."
   - name: 🎯 全球直连
     type: select
     proxies:
@@ -1012,123 +1036,126 @@ proxy-groups:
       - 🔰 节点选择
       - 🎯 全球直连
       - ♻️ 自动选择
-      - US 001 | ⬇️ 40.73MB/s
-      - US 002 | ⬇️ 30.95MB/s
-      - US 003 | ⬇️ 30.77MB/s
-      - US 004 | ⬇️ 29.15MB/s
-      - US 005 | ⬇️ 28.47MB/s
-      - CA 001 | ⬇️ 27.78MB/s
-      - US 006 | ⬇️ 27.73MB/s
-      - US 007 | ⬇️ 25.95MB/s
-      - US 008 | ⬇️ 25.51MB/s
-      - US 009 | ⬇️ 23.56MB/s
-      - US 010 | ⬇️ 23.03MB/s
-      - US 011 | ⬇️ 22.86MB/s
-      - US 012 | ⬇️ 22.82MB/s
-      - US 013 | ⬇️ 22.80MB/s
-      - US 014 | ⬇️ 22.46MB/s
-      - US 015 | ⬇️ 20.75MB/s
-      - US 016 | ⬇️ 20.68MB/s
-      - US 017 | ⬇️ 20.43MB/s
-      - GB 001 | ⬇️ 20.18MB/s
-      - US 018 | ⬇️ 19.71MB/s
-      - US 019 | ⬇️ 18.87MB/s
-      - US 020 | ⬇️ 18.29MB/s
-      - US 021 | ⬇️ 18.02MB/s
-      - US 022 | ⬇️ 15.96MB/s
-      - US 023 | ⬇️ 15.85MB/s
-      - US 024 | ⬇️ 15.38MB/s
-      - US 025 | ⬇️ 14.68MB/s
-      - US 026 | ⬇️ 13.30MB/s
-      - US 027 | ⬇️ 12.87MB/s
-      - US 028 | ⬇️ 12.71MB/s
-      - US 029 | ⬇️ 12.08MB/s
-      - US 030 | ⬇️ 11.98MB/s
-      - US 031 | ⬇️ 11.97MB/s
-      - US 032 | ⬇️ 11.91MB/s
-      - US 033 | ⬇️ 11.58MB/s
-      - US 034 | ⬇️ 11.46MB/s
-      - CA 002 | ⬇️ 11.38MB/s
-      - CA 003 | ⬇️ 11.36MB/s
-      - CA 004 | ⬇️ 11.32MB/s
-      - US 035 | ⬇️ 11.31MB/s
-      - US 036 | ⬇️ 11.26MB/s
-      - CA 005 | ⬇️ 11.25MB/s
-      - US 037 | ⬇️ 11.20MB/s
-      - CA 006 | ⬇️ 11.14MB/s
-      - US 038 | ⬇️ 11.05MB/s
-      - "[www.v2nodes.com] ss-CA-1626..."
-      - CA-178.93.212.162-0194
-      - CA-178.93.212.171-0333
-      - CA-178.93.212.207-0206
-      - US-40.27.216.72-0174
-      - CA-178.93.212.108-0164
-      - US-158.173.6.9-0187
-      - US-173.244.56.6-5474
-      - CA-178.93.212.180-0240
-      - 216.106.178.238:52014
-      - CA-178.93.212.63-0340
-      - CA-178.93.212.27-0227
-      - CA-178.93.212.225-0183
-      - CA-178.93.212.90-0331
-      - CA-178.93.212.72-0512
-      - CA-178.93.212.198-0309
-      - CA-158.173.16.9-0192
-      - CA-178.93.212.99-0175
-      - CA-178.93.212.81-0278
-      - US-62.169.132.9-0160
-      - "[www.v2nodes.com] ss-US-1627... #2"
-      - CA-178.93.212.216-0177
-      - "[www.v2nodes.com] ss-CA-1625... #4"
-      - CA-178.93.212.144-0170
-      - 67.220.73.247:443
-      - US-185.122.130.18-0350
-      - US-216.106.176.112-0629
-      - "[www.v2nodes.com] ss-US-1626... #1"
-      - CA-178.93.212.135-0168
-      - 134.195.198.163:443
-      - 美国 - 紐華克 - 1
-      - US-185.122.130.27-5345
-      - US-185.116.173.9-0625
-      - CA-178.93.212.117-0162
-      - 67.220.73.147:52014
-      - US-167.88.63.29-0624
-      - US-185.155.103.9-0298
-      - 173.232.186.16:52014
-      - 未知90 47.0MB/s
-      - MX-151.242.20.27-0245
-      - MX-151.242.20.36-0195
-      - MX-151.242.20.18-0193
-      - US-185.155.103.209-0212
-      - 31.56.102.34:52014
-      - "@ConfigV2RayNG  👑 6"
-      - MX-151.242.20.9-0316
-      - US-23.108.41.72-0163
-      - US_speednode_0271
-      - ConfigV2RayNG 6
-      - ProxyPool | 🇺🇸 美国 | USA 14
-      - US-67.220.74.31-0633
-      - ⛸️31@ConfigV2RayNG
-      - 64.50.179.7:52014
-      - 69.33.238.34:52014
-      - "Channel id: @ConfigV2RayNG 🇺🇸 2"
-      - UA-178.93.231.18-0190
-      - ConfigV2RayNG  👑 9
-      - CA-137.184.174.93-5493
-      - 176.116.35.16:52014
-      - 47.253.226.114:443
-      - 5.161.29.23:443
-      - TW-136.176.200.18-5471
-      - TW-136.176.200.9-5470
-      - 日本 - 東京都 - 1
-      - 未知107
-      - JP-82.47.148.18-5304
-      - imaginary-warren.video-streams.org:443
-      - 149.40.57.134:19999
-      - JP-82.47.148.9-5303
-      - "@ConfigV2RayNG"
-      - US-38.99.82.25-0634
-      - guessable-turnpikes.cdn-content.com:443
+      - US 001 | ⬇️ 58.27MB/s
+      - US 002 | ⬇️ 46.15MB/s
+      - GB 001 | ⬇️ 31.68MB/s
+      - US 003 | ⬇️ 31.42MB/s
+      - GB 002 | ⬇️ 30.54MB/s
+      - US 004 | ⬇️ 30.53MB/s
+      - US 005 | ⬇️ 30.39MB/s
+      - US 006 | ⬇️ 28.96MB/s
+      - US 007 | ⬇️ 21.61MB/s
+      - US 008 | ⬇️ 21.46MB/s
+      - US 009 | ⬇️ 17.64MB/s
+      - US 010 | ⬇️ 17.38MB/s
+      - US 011 | ⬇️ 17.11MB/s
+      - US 012 | ⬇️ 17.10MB/s
+      - US 013 | ⬇️ 16.66MB/s
+      - US 014 | ⬇️ 16.60MB/s
+      - US 015 | ⬇️ 15.12MB/s
+      - US 016 | ⬇️ 14.87MB/s
+      - US 017 | ⬇️ 14.46MB/s
+      - US 018 | ⬇️ 14.42MB/s
+      - US 019 | ⬇️ 14.38MB/s
+      - US 020 | ⬇️ 14.18MB/s
+      - US 021 | ⬇️ 13.95MB/s
+      - US 022 | ⬇️ 12.78MB/s
+      - US 023 | ⬇️ 12.69MB/s
+      - US 024 | ⬇️ 12.26MB/s
+      - US 025 | ⬇️ 12.06MB/s
+      - US 026 | ⬇️ 11.89MB/s
+      - US 027 | ⬇️ 11.77MB/s
+      - US 028 | ⬇️ 11.46MB/s
+      - MX 001 | ⬇️ 11.38MB/s
+      - MX 002 | ⬇️ 11.33MB/s
+      - CA 001 | ⬇️ 11.17MB/s
+      - MX 003 | ⬇️ 11.11MB/s
+      - MX 004 | ⬇️ 11.11MB/s
+      - CA 002 | ⬇️ 10.97MB/s
+      - CA 003 | ⬇️ 10.97MB/s
+      - CA 004 | ⬇️ 10.92MB/s
+      - CA 005 | ⬇️ 10.91MB/s
+      - CA 006 | ⬇️ 10.90MB/s
+      - CA 007 | ⬇️ 10.90MB/s
+      - CA 008 | ⬇️ 10.77MB/s
+      - CA 009 | ⬇️ 10.74MB/s
+      - US 029 | ⬇️ 10.74MB/s
+      - US 030 | ⬇️ 10.58MB/s
+      - US 031 | ⬇️ 10.55MB/s
+      - US 032 | ⬇️ 10.53MB/s
+      - US 033 | ⬇️ 10.45MB/s
+      - CA 010 | ⬇️ 10.42MB/s
+      - CA 011 | ⬇️ 10.41MB/s
+      - US 034 | ⬇️ 10.34MB/s
+      - US 035 | ⬇️ 10.30MB/s
+      - US 036 | ⬇️ 9.96MB/s
+      - US 037 | ⬇️ 9.77MB/s
+      - US 038 | ⬇️ 9.75MB/s
+      - US 039 | ⬇️ 9.68MB/s
+      - US 040 | ⬇️ 9.66MB/s
+      - CA 012 | ⬇️ 9.48MB/s
+      - US 041 | ⬇️ 9.40MB/s
+      - US 042 | ⬇️ 9.39MB/s
+      - US 043 | ⬇️ 9.33MB/s
+      - CA 013 | ⬇️ 9.33MB/s
+      - US 044 | ⬇️ 9.33MB/s
+      - US 045 | ⬇️ 9.26MB/s
+      - CA 014 | ⬇️ 9.21MB/s
+      - MX 005 | ⬇️ 8.91MB/s
+      - US 046 | ⬇️ 8.91MB/s
+      - CA 015 | ⬇️ 8.86MB/s
+      - CA 016 | ⬇️ 8.83MB/s
+      - US 047 | ⬇️ 8.80MB/s
+      - CA 017 | ⬇️ 8.73MB/s
+      - US 048 | ⬇️ 8.70MB/s
+      - CA 018 | ⬇️ 8.66MB/s
+      - CA 019 | ⬇️ 8.56MB/s
+      - CA 020 | ⬇️ 8.50MB/s
+      - US 049 | ⬇️ 8.46MB/s
+      - CA 021 | ⬇️ 8.46MB/s
+      - CA 022 | ⬇️ 8.44MB/s
+      - CA 023 | ⬇️ 8.43MB/s
+      - US 050 | ⬇️ 8.41MB/s
+      - US 051 | ⬇️ 8.37MB/s
+      - CA 024 | ⬇️ 8.35MB/s
+      - CA 025 | ⬇️ 8.32MB/s
+      - GB 003 | ⬇️ 8.21MB/s
+      - CA 026 | ⬇️ 8.20MB/s
+      - US 052 | ⬇️ 8.12MB/s
+      - HK 001 | ⬇️ 6.94MB/s
+      - US 053 | ⬇️ 6.88MB/s
+      - US 054 | ⬇️ 6.59MB/s
+      - JP 001 | ⬇️ 6.41MB/s
+      - ConfigV2RayNG 7
+      - JP-163.8.44.9-5299
+      - JP-149.88.103.207-5396
+      - 日本 | JPN 5
+      - JP-82.47.148.18-5328
+      - TW-136.176.200.18-0352
+      - 172.99.190.209:19999
+      - GB-172.99.190.149-0559
+      - JP-82.47.148.9-5329
+      - DE-151.242.31.99-5401
+      - DE-151.242.31.180-5430
+      - DE-151.242.31.135-5411
+      - DE-151.242.31.189-5416
+      - DE-151.242.31.27-0297
+      - "[www.v2nodes.com] ss-GB-1625... #4"
+      - US48 3.6MB/s
+      - DE-151.242.31.18-0269
+      - TW-136.176.200.9-0333
+      - DE-151.242.31.63-0306
+      - NL-217.217.212.36-0268
+      - JP-163.8.44.18-5300
+      - JP-82.47.148.27-5327
+      - DE-151.242.31.108-0276
+      - NL-217.217.212.54-0241
+      - UA-188.191.111.49-0255
+      - DE-151.242.31.144-5398
+      - 89.222.112.204:19999
+      - UA-188.191.111.39-0252
+      - "[www.v2nodes.com] ss-NL-1565..."
+      - "[www.v2nodes.com] ss-GB-1616..."
 rules:
   - DOMAIN-SUFFIX,local,🎯 全球直连
   - IP-CIDR,192.168.0.0/16,🎯 全球直连,no-resolve
